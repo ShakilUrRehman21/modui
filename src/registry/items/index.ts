@@ -43,6 +43,7 @@ import { interactiveReactionPillBarItem } from './interactive-reaction-pill-bar'
 import { interactiveSourceCitationsItem } from './interactive-source-citations';
 import { prismaticBorderBeamButtonItem } from './prismatic-border-beam-button';
 import { interactivePopoutFolderItem } from './interactive-popout-folder';
+import { interactivePixelTransitionCardItem } from './interactive-pixel-transition-card';
 
 export const allRegistryItems: ComponentRegistryItem[] = [
   animatedButtonItem,
@@ -89,4 +90,5 @@ export const allRegistryItems: ComponentRegistryItem[] = [
   interactiveSourceCitationsItem,
   prismaticBorderBeamButtonItem,
   interactivePopoutFolderItem,
+  interactivePixelTransitionCardItem,
 ];

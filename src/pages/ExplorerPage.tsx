@@ -44,6 +44,7 @@ import { InteractiveReactionPillBar } from '../components/ui/reaction-pill-bar';
 import { InteractiveSourceCitations } from '../components/ui/source-citations';
 import { PrismaticBorderBeamButton } from '../components/ui/prismatic-border-beam-button';
 import { InteractivePopoutFolder } from '../components/ui/popout-folder';
+import { InteractivePixelTransitionCard } from '../components/ui/pixel-transition-card';
 import { trackPreviewOpen } from '../lib/analytics';
 import './ExplorerPage.css';
 
@@ -1053,6 +1054,28 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                         defaultOpen={true}
                         soundEnabled={false}
                         variant={isDark ? 'obsidian-glass' : 'cobalt-studio'}
+                      />
+                    </div>
+                  )}
+
+                  {comp.slug === 'interactive-pixel-transition-card' && (
+                    <div
+                      className="modui-card-preview-surface"
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        padding: '10px 12px',
+                      }}
+                    >
+                      <InteractivePixelTransitionCard
+                        compact={true}
+                        gridSize={6}
+                        pattern="ripple"
+                        soundEnabled={false}
+                        variant={isDark ? 'obsidian-matrix' : 'porcelain-ink'}
                       />
                     </div>
                   )}

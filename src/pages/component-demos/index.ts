@@ -49,6 +49,7 @@ export const COMPONENT_DEMOS: Record<string, React.LazyExoticComponent<React.Com
   'interactive-source-citations': React.lazy(() => import('./InteractiveSourceCitationsDemo')),
   'prismatic-border-beam-button': React.lazy(() => import('./PrismaticBorderBeamButtonDemo')),
   'interactive-popout-folder': React.lazy(() => import('./InteractivePopoutFolderDemo')),
+  'interactive-pixel-transition-card': React.lazy(() => import('./InteractivePixelTransitionCardDemo')),
 };
 
 export default COMPONENT_DEMOS;

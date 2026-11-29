@@ -80,6 +80,8 @@ The following candidates have been rejected by the user and **must never be prop
 71. Liquid Ferrofluid Iridescent Button (`IridescentMercuryButton`)
 72. Animated Bi-Directional Integration Beam (`AnimatedIntegrationBeam`)
 73. Horizontal / Vertical Hover-Expand Gallery (`HoverExpandGallery`)
+74. Swinging 3D Physics Lanyard Badge (`InteractiveLanyardBadge`)
+75. Animated Sequencing CLI Terminal Runner (`InteractiveCliTerminalRunner`)
 - **Zero Repeat Rule**: Once a candidate is rejected or passed over in a batch, add it to the blacklist and NEVER propose or re-suggest it again.
 ## 3. Architecture & Project Constraints
 - **Zero External Style Dependencies**: Pure standard CSS custom properties and native React 19 APIs. No Tailwind classes inside component source code.
@@ -88,5 +90,5 @@ The following candidates have been rejected by the user and **must never be prop
 - **Git Push Rule**: Never push to remote repository without explicit user command ("push").
 
 ## 4. Approved Queue for Future Primitives
-*(Empty queue — generate fresh candidates compliant with 73-item blacklist)*
+*(Empty queue — generate fresh candidates compliant with 75-item blacklist)*
 
