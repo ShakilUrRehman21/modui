@@ -1,0 +1,297 @@
+/* ============================================================
+   ReactorBorderPeelButton — Corner-peel spring button
+   ============================================================ */
+
+/* -- custom properties ------------------------------------ */
+.reactor-border-peel-btn {
+  --reactor-peel-distance: 6px;
+  --reactor-glow-intensity: 1;
+
+  /* Default Dark Tokens (chromatic-split) */
+  --reactor-bg: #0b0f19;
+  --reactor-border: rgba(255, 255, 255, 0.16);
+  --reactor-text: #f1f5f9;
+  --reactor-corner-tl: #a78bfa;
+  --reactor-corner-tr: #818cf8;
+  --reactor-corner-bl: #c084fc;
+  --reactor-corner-br: #e879f9;
+  --reactor-glow-from: rgba(167, 139, 250, 0.22);
+  --reactor-glow-to: rgba(232, 121, 249, 0.22);
+  --reactor-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  --reactor-hover-shadow: 0 8px 28px rgba(0, 0, 0, 0.55), 0 0 24px rgba(167, 139, 250, 0.35);
+  --reactor-radius: 12px;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--reactor-border);
+  border-radius: var(--reactor-radius);
+  background: var(--reactor-bg);
+  color: var(--reactor-text);
+  box-shadow: var(--reactor-shadow);
+  cursor: pointer;
+  outline: none;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition:
+    color 0.2s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.25s ease;
+  -webkit-user-select: none;
+  user-select: none;
+  overflow: visible;
+}
+
+/* -- light theme adjustments ------------------------------ */
+:root:not([data-theme="dark"]) .reactor-border-peel-btn,
+[data-theme="light"] .reactor-border-peel-btn {
+  --reactor-bg: #ffffff;
+  --reactor-border: rgba(15, 23, 42, 0.18);
+  --reactor-text: #0f172a;
+  --reactor-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+  --reactor-hover-shadow: 0 8px 24px rgba(15, 23, 42, 0.12), 0 0 20px rgba(147, 51, 234, 0.2);
+}
+
+/* -- sizes ------------------------------------------------ */
+.reactor-size-sm {
+  padding: 9px 18px;
+  font-size: 13px;
+  --reactor-radius: 10px;
+}
+.reactor-size-md {
+  padding: 13px 28px;
+  font-size: 14px;
+}
+.reactor-size-lg {
+  padding: 16px 36px;
+  font-size: 15px;
+  --reactor-radius: 14px;
+}
+.reactor-compact {
+  padding: 8px 14px;
+  font-size: 12px;
+  --reactor-radius: 8px;
+}
+
+/* -- variants --------------------------------------------- */
+.reactor-variant-chromatic-split {
+  --reactor-corner-tl: #9333ea;
+  --reactor-corner-tr: #6366f1;
+  --reactor-corner-bl: #c026d3;
+  --reactor-corner-br: #ec4899;
+  --reactor-glow-from: rgba(147, 51, 234, 0.18);
+  --reactor-glow-to: rgba(236, 72, 153, 0.18);
+}
+
+.reactor-variant-neon-ice {
+  --reactor-corner-tl: #0891b2;
+  --reactor-corner-tr: #0284c7;
+  --reactor-corner-bl: #06b6d4;
+  --reactor-corner-br: #38bdf8;
+  --reactor-glow-from: rgba(6, 182, 212, 0.18);
+  --reactor-glow-to: rgba(56, 189, 248, 0.18);
+}
+
+.reactor-variant-solar-fracture {
+  --reactor-corner-tl: #d97706;
+  --reactor-corner-tr: #dc2626;
+  --reactor-corner-bl: #ea580c;
+  --reactor-corner-br: #f59e0b;
+  --reactor-glow-from: rgba(234, 88, 12, 0.18);
+  --reactor-glow-to: rgba(220, 38, 38, 0.18);
+}
+
+.reactor-variant-phantom-edges {
+  --reactor-corner-tl: #475569;
+  --reactor-corner-tr: #334155;
+  --reactor-corner-bl: #64748b;
+  --reactor-corner-br: #1e293b;
+  --reactor-glow-from: rgba(100, 116, 139, 0.15);
+  --reactor-glow-to: rgba(51, 65, 85, 0.15);
+}
+
+/* In dark mode, ensure vibrant colors pop */
+[data-theme="dark"] .reactor-variant-chromatic-split {
+  --reactor-corner-tl: #a78bfa;
+  --reactor-corner-tr: #818cf8;
+  --reactor-corner-bl: #c084fc;
+  --reactor-corner-br: #e879f9;
+  --reactor-glow-from: rgba(167, 139, 250, 0.25);
+  --reactor-glow-to: rgba(232, 121, 249, 0.25);
+}
+
+[data-theme="dark"] .reactor-variant-neon-ice {
+  --reactor-corner-tl: #22d3ee;
+  --reactor-corner-tr: #38bdf8;
+  --reactor-corner-bl: #67e8f9;
+  --reactor-corner-br: #a5f3fc;
+  --reactor-glow-from: rgba(34, 211, 238, 0.22);
+  --reactor-glow-to: rgba(56, 189, 248, 0.22);
+}
+
+[data-theme="dark"] .reactor-variant-solar-fracture {
+  --reactor-corner-tl: #f59e0b;
+  --reactor-corner-tr: #ef4444;
+  --reactor-corner-bl: #fb923c;
+  --reactor-corner-br: #fbbf24;
+  --reactor-glow-from: rgba(245, 158, 11, 0.22);
+  --reactor-glow-to: rgba(239, 68, 68, 0.22);
+}
+
+[data-theme="dark"] .reactor-variant-phantom-edges {
+  --reactor-corner-tl: rgba(255, 255, 255, 0.7);
+  --reactor-corner-tr: rgba(255, 255, 255, 0.5);
+  --reactor-corner-bl: rgba(255, 255, 255, 0.6);
+  --reactor-corner-br: rgba(255, 255, 255, 0.4);
+  --reactor-glow-from: rgba(255, 255, 255, 0.08);
+  --reactor-glow-to: rgba(255, 255, 255, 0.05);
+}
+
+/* -- corner brackets -------------------------------------- */
+.reactor-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(0, 0);
+  transition:
+    transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.22s ease,
+    border-color 0.25s ease;
+  z-index: 2;
+}
+.reactor-corner-tl {
+  top: -2px;
+  left: -2px;
+  border-top: 2.5px solid var(--reactor-corner-tl);
+  border-left: 2.5px solid var(--reactor-corner-tl);
+  border-top-left-radius: 5px;
+}
+.reactor-corner-tr {
+  top: -2px;
+  right: -2px;
+  border-top: 2.5px solid var(--reactor-corner-tr);
+  border-right: 2.5px solid var(--reactor-corner-tr);
+  border-top-right-radius: 5px;
+}
+.reactor-corner-bl {
+  bottom: -2px;
+  left: -2px;
+  border-bottom: 2.5px solid var(--reactor-corner-bl);
+  border-left: 2.5px solid var(--reactor-corner-bl);
+  border-bottom-left-radius: 5px;
+}
+.reactor-corner-br {
+  bottom: -2px;
+  right: -2px;
+  border-bottom: 2.5px solid var(--reactor-corner-br);
+  border-right: 2.5px solid var(--reactor-corner-br);
+  border-bottom-right-radius: 5px;
+}
+
+/* -- peeled state: corners fly outward -------------------- */
+.reactor-peeled .reactor-corner {
+  opacity: 1;
+}
+.reactor-peeled .reactor-corner-tl {
+  transform: translate(
+    calc(-1 * var(--reactor-peel-distance)),
+    calc(-1 * var(--reactor-peel-distance))
+  );
+}
+.reactor-peeled .reactor-corner-tr {
+  transform: translate(
+    var(--reactor-peel-distance),
+    calc(-1 * var(--reactor-peel-distance))
+  );
+}
+.reactor-peeled .reactor-corner-bl {
+  transform: translate(
+    calc(-1 * var(--reactor-peel-distance)),
+    var(--reactor-peel-distance)
+  );
+}
+.reactor-peeled .reactor-corner-br {
+  transform: translate(
+    var(--reactor-peel-distance),
+    var(--reactor-peel-distance)
+  );
+}
+
+/* -- background glow -------------------------------------- */
+.reactor-bg-glow {
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--reactor-radius);
+  background: linear-gradient(
+    135deg,
+    var(--reactor-glow-from),
+    var(--reactor-glow-to)
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.reactor-peeled .reactor-bg-glow {
+  opacity: var(--reactor-glow-intensity);
+}
+
+/* -- hover glow on the border ----------------------------- */
+.reactor-peeled {
+  border-color: var(--reactor-corner-tl);
+  box-shadow: var(--reactor-hover-shadow);
+}
+
+/* -- content ---------------------------------------------- */
+.reactor-content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.reactor-icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.reactor-icon-trailing {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reactor-peeled .reactor-icon-trailing {
+  transform: translate(3px, -3px);
+}
+
+/* -- active/pressed --------------------------------------- */
+.reactor-border-peel-btn:active:not(.reactor-disabled) {
+  transform: scale(0.97) !important;
+}
+
+/* -- focus ------------------------------------------------ */
+.reactor-border-peel-btn:focus-visible {
+  outline: 2px solid var(--reactor-corner-tl);
+  outline-offset: 3px;
+}
+
+/* -- disabled --------------------------------------------- */
+.reactor-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* -- reduced motion --------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .reactor-corner,
+  .reactor-bg-glow,
+  .reactor-icon-trailing,
+  .reactor-border-peel-btn {
+    transition-duration: 0.01ms !important;
+  }
+}

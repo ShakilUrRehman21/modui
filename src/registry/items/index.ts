@@ -44,6 +44,7 @@ import { interactiveSourceCitationsItem } from './interactive-source-citations';
 import { prismaticBorderBeamButtonItem } from './prismatic-border-beam-button';
 import { interactivePopoutFolderItem } from './interactive-popout-folder';
 import { interactivePixelTransitionCardItem } from './interactive-pixel-transition-card';
+import { reactorBorderPeelButtonItem } from './reactor-border-peel-button';
 
 export const allRegistryItems: ComponentRegistryItem[] = [
   animatedButtonItem,
@@ -91,4 +92,5 @@ export const allRegistryItems: ComponentRegistryItem[] = [
   prismaticBorderBeamButtonItem,
   interactivePopoutFolderItem,
   interactivePixelTransitionCardItem,
+  reactorBorderPeelButtonItem,
 ];

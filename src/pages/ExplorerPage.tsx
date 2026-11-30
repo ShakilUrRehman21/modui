@@ -45,6 +45,7 @@ import { InteractiveSourceCitations } from '../components/ui/source-citations';
 import { PrismaticBorderBeamButton } from '../components/ui/prismatic-border-beam-button';
 import { InteractivePopoutFolder } from '../components/ui/popout-folder';
 import { InteractivePixelTransitionCard } from '../components/ui/pixel-transition-card';
+import { ReactorBorderPeelButton } from '../components/ui/reactor-border-peel-button';
 import { trackPreviewOpen } from '../lib/analytics';
 import './ExplorerPage.css';
 
@@ -1077,6 +1078,29 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                         soundEnabled={false}
                         variant={isDark ? 'obsidian-matrix' : 'porcelain-ink'}
                       />
+                    </div>
+                  )}
+
+                  {comp.slug === 'reactor-border-peel-button' && (
+                    <div
+                      className="modui-card-preview-surface"
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        padding: '10px 12px',
+                      }}
+                    >
+                      <ReactorBorderPeelButton
+                        compact={true}
+                        peelDistance={5}
+                        soundEnabled={false}
+                        variant={isDark ? 'chromatic-split' : 'phantom-edges'}
+                      >
+                        Reactor CTA
+                      </ReactorBorderPeelButton>
                     </div>
                   )}
 

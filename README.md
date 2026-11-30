@@ -24,10 +24,11 @@ ModUI is an open-source collection of production-grade, highly interactive React
 
 ---
 
-## Published Modules (45 Primitives)
+## Published Modules (46 Primitives)
 
 | Component | Category | Highlights | Source Directory |
 | :--- | :--- | :--- | :--- |
+| **Reactor Border Peel Button** | Buttons and Actions | Modern CTA button with decorative corner brackets that peel outward with spring physics on hover to reveal a chromatic glowing frame underneath, 3D magnetic cursor tilt, and Web Audio metallic split haptics | `src/components/ui/reactor-border-peel-button` |
 | **Interactive Pixel Transition Card** | 3D & Interactive Showcase | Staggered pixel-mosaic reveal card inspired by React Bits PixelTransition with random, diagonal, and ripple waves, configurable pixel shapes, and Web Audio shimmer arpeggios | `src/components/ui/pixel-transition-card` |
 | **Interactive Popout Image Folder** | 3D & Interactive Showcase | 3D tactile image folder inspired by React Bits & Apple Finder where hovering or clicking parts the front pocket to fan out photo cards, and clicking any image opens a full-screen lightbox viewer | `src/components/ui/popout-folder` |
 | **Prismatic Border Beam Button** | Buttons and Actions | Flagship SaaS hero CTA featuring an orbiting `@property` conic-gradient prismatic energy beam, cursor-reactive specular glass spotlight, 3D magnetic tilt, radial click pulse rings, and synthesized Web Audio crystal chimes | `src/components/ui/prismatic-border-beam-button` |
