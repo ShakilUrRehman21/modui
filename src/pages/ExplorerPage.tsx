@@ -46,6 +46,7 @@ import { PrismaticBorderBeamButton } from '../components/ui/prismatic-border-bea
 import { InteractivePopoutFolder } from '../components/ui/popout-folder';
 import { InteractivePixelTransitionCard } from '../components/ui/pixel-transition-card';
 import { ReactorBorderPeelButton } from '../components/ui/reactor-border-peel-button';
+import { InteractiveCursorSparkTrail } from '../components/ui/cursor-spark-trail';
 import { trackPreviewOpen } from '../lib/analytics';
 import './ExplorerPage.css';
 
@@ -1101,6 +1102,26 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                       >
                         Reactor CTA
                       </ReactorBorderPeelButton>
+                    </div>
+                  )}
+
+                  {comp.slug === 'cursor-spark-trail' && (
+                    <div
+                      className="modui-card-preview-surface"
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        padding: '10px 12px',
+                      }}
+                    >
+                      <InteractiveCursorSparkTrail
+                        compact={true}
+                        soundEnabled={false}
+                        variant={isDark ? 'prism-cyan' : 'monochrome'}
+                      />
                     </div>
                   )}
 

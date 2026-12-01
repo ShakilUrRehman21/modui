@@ -45,6 +45,7 @@ import { prismaticBorderBeamButtonItem } from './prismatic-border-beam-button';
 import { interactivePopoutFolderItem } from './interactive-popout-folder';
 import { interactivePixelTransitionCardItem } from './interactive-pixel-transition-card';
 import { reactorBorderPeelButtonItem } from './reactor-border-peel-button';
+import { cursorSparkTrailItem } from './cursor-spark-trail';
 
 export const allRegistryItems: ComponentRegistryItem[] = [
   animatedButtonItem,
@@ -93,4 +94,5 @@ export const allRegistryItems: ComponentRegistryItem[] = [
   interactivePopoutFolderItem,
   interactivePixelTransitionCardItem,
   reactorBorderPeelButtonItem,
+  cursorSparkTrailItem,
 ];
