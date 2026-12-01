@@ -1,0 +1,86 @@
+/* ============================================================
+   InteractiveCursorSparkTrail — Pointer ribbon & click burst
+   ============================================================ */
+
+.cursor-spark-trail-surface {
+  --cst-bg: #09090b;
+  --cst-border: rgba(255, 255, 255, 0.1);
+  --cst-text: #fafafa;
+  --cst-muted: #71717a;
+  --cst-radius: 14px;
+
+  position: relative;
+  width: 100%;
+  min-height: 260px;
+  border-radius: var(--cst-radius);
+  background: var(--cst-bg);
+  border: 1px solid var(--cst-border);
+  color: var(--cst-text);
+  overflow: hidden;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease;
+}
+
+.cursor-spark-trail-surface:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+:root:not([data-theme="dark"]) .cursor-spark-trail-surface,
+[data-theme="light"] .cursor-spark-trail-surface {
+  --cst-bg: #0f172a;
+  --cst-border: rgba(15, 23, 42, 0.2);
+}
+
+.cursor-spark-compact {
+  min-height: 120px;
+  --cst-radius: 10px;
+}
+
+.cursor-spark-trail-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cursor-spark-trail-content {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+  text-align: center;
+  padding: 16px;
+}
+
+.cursor-spark-trail-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.cursor-spark-trail-title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--cst-text);
+}
+
+.cursor-spark-trail-sub {
+  font-size: 12px;
+  color: var(--cst-muted);
+}
+
+.cursor-spark-compact .cursor-spark-trail-title {
+  font-size: 13px;
+}
+
+.cursor-spark-compact .cursor-spark-trail-sub {
+  font-size: 11px;
+}
