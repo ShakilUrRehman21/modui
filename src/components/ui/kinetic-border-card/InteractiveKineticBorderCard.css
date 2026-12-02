@@ -1,0 +1,187 @@
+/* ============================================================
+   InteractiveKineticBorderCard — Pointer-tracked luminous card
+   ============================================================ */
+
+.kinetic-border-card {
+  --kbc-x: 50%;
+  --kbc-y: 50%;
+  --kbc-radius-glow: 180px;
+  --kbc-outer-bg: rgba(255, 255, 255, 0.08);
+  --kbc-inner-bg: #0c0d11;
+  --kbc-trace-color: rgba(255, 255, 255, 0.72);
+  --kbc-spot-color: rgba(255, 255, 255, 0.08);
+  --kbc-text: #fafafa;
+  --kbc-muted: #94a3b8;
+  --kbc-badge-color: #a1a1aa;
+  --kbc-radius: 16px;
+
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  min-height: 200px;
+  padding: 1.5px;
+  border-radius: var(--kbc-radius);
+  background: var(--kbc-outer-bg);
+  cursor: pointer;
+  outline: none;
+  overflow: hidden;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.kinetic-border-card:focus-visible {
+  outline: 2px solid var(--kbc-trace-color);
+  outline-offset: 3px;
+}
+
+/* -- light theme surface ---------------------------------- */
+:root:not([data-theme="dark"]) .kinetic-border-card,
+[data-theme="light"] .kinetic-border-card {
+  --kbc-outer-bg: rgba(15, 23, 42, 0.12);
+  --kbc-inner-bg: #ffffff;
+  --kbc-text: #0f172a;
+  --kbc-muted: #475569;
+  --kbc-badge-color: #64748b;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+}
+
+:root:not([data-theme="dark"]) .kbc-variant-obsidian-silver,
+[data-theme="light"] .kbc-variant-obsidian-silver {
+  --kbc-trace-color: rgba(15, 23, 42, 0.85);
+  --kbc-spot-color: rgba(15, 23, 42, 0.05);
+}
+
+/* -- variants --------------------------------------------- */
+.kbc-variant-indigo-prism {
+  --kbc-trace-color: #818cf8;
+  --kbc-spot-color: rgba(99, 102, 241, 0.14);
+}
+.kbc-variant-emerald-edge {
+  --kbc-trace-color: #34d399;
+  --kbc-spot-color: rgba(16, 185, 129, 0.14);
+}
+.kbc-variant-amber-flare {
+  --kbc-trace-color: #fbbf24;
+  --kbc-spot-color: rgba(245, 158, 11, 0.14);
+}
+
+/* -- compact mode ----------------------------------------- */
+.kbc-compact {
+  min-height: 112px;
+  max-width: 240px;
+  --kbc-radius: 12px;
+}
+
+/* -- border trace layer ----------------------------------- */
+.kbc-border-trace {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    var(--kbc-radius-glow) circle at var(--kbc-x) var(--kbc-y),
+    var(--kbc-trace-color),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.kbc-hovered .kbc-border-trace,
+.kbc-pulsing .kbc-border-trace {
+  opacity: 1;
+}
+
+/* -- inner surface ---------------------------------------- */
+.kbc-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  border-radius: calc(var(--kbc-radius) - 1.5px);
+  background: var(--kbc-inner-bg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  overflow: hidden;
+}
+
+.kbc-compact .kbc-inner {
+  padding: 12px 14px;
+  gap: 6px;
+}
+
+.kbc-inner-spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    calc(var(--kbc-radius-glow) * 1.1) circle at var(--kbc-x) var(--kbc-y),
+    var(--kbc-spot-color),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.kbc-hovered .kbc-inner-spotlight,
+.kbc-pulsing .kbc-inner-spotlight {
+  opacity: 1;
+}
+
+.kbc-header,
+.kbc-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.kbc-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--kbc-badge-color);
+  margin-bottom: 6px;
+}
+
+.kbc-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--kbc-text);
+}
+
+.kbc-compact .kbc-title {
+  font-size: 14px;
+}
+
+.kbc-desc {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--kbc-muted);
+}
+
+.kbc-footer {
+  font-size: 12px;
+  color: var(--kbc-muted);
+}
+
+.kbc-compact .kbc-footer {
+  font-size: 11px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kinetic-border-card,
+  .kbc-border-trace,
+  .kbc-inner-spotlight {
+    transition-duration: 0.01ms !important;
+  }
+}

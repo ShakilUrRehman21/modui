@@ -24,10 +24,11 @@ ModUI is an open-source collection of production-grade, highly interactive React
 
 ---
 
-## Published Modules (47 Primitives)
+## Published Modules (48 Primitives)
 
 | Component | Category | Highlights | Source Directory |
 | :--- | :--- | :--- | :--- |
+| **Interactive Kinetic Border Card** | 3D & Interactive Showcase | Linear-inspired feature card with a pointer-tracking luminous border trace, subtle inner radial illumination, 3D micro-tilt, and Web Audio crystalline click chimes | `src/components/ui/kinetic-border-card` |
 | **Interactive Cursor Spark Trail** | 3D & Interactive Showcase | 60fps HTML5 Canvas pointer-velocity vector ribbon combined with shockwave rings, radial geometric spark bursts on click, and Web Audio crystalline pop haptics | `src/components/ui/cursor-spark-trail` |
 | **Reactor Border Peel Button** | Buttons and Actions | Modern CTA button with decorative corner brackets that peel outward with spring physics on hover to reveal a chromatic glowing frame underneath, 3D magnetic cursor tilt, and Web Audio metallic split haptics | `src/components/ui/reactor-border-peel-button` |
 | **Interactive Pixel Transition Card** | 3D & Interactive Showcase | Staggered pixel-mosaic reveal card inspired by React Bits PixelTransition with random, diagonal, and ripple waves, configurable pixel shapes, and Web Audio shimmer arpeggios | `src/components/ui/pixel-transition-card` |
