@@ -47,6 +47,7 @@ import { InteractivePopoutFolder } from '../components/ui/popout-folder';
 import { InteractivePixelTransitionCard } from '../components/ui/pixel-transition-card';
 import { ReactorBorderPeelButton } from '../components/ui/reactor-border-peel-button';
 import { InteractiveCursorSparkTrail } from '../components/ui/cursor-spark-trail';
+import { InteractiveKineticBorderCard } from '../components/ui/kinetic-border-card';
 import { trackPreviewOpen } from '../lib/analytics';
 import './ExplorerPage.css';
 
@@ -1121,6 +1122,26 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                         compact={true}
                         soundEnabled={false}
                         variant={isDark ? 'prism-cyan' : 'monochrome'}
+                      />
+                    </div>
+                  )}
+
+                  {comp.slug === 'kinetic-border-card' && (
+                    <div
+                      className="modui-card-preview-surface"
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        padding: '10px 12px',
+                      }}
+                    >
+                      <InteractiveKineticBorderCard
+                        compact={true}
+                        soundEnabled={false}
+                        variant={isDark ? 'indigo-prism' : 'obsidian-silver'}
                       />
                     </div>
                   )}

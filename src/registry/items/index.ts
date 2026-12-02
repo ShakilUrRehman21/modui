@@ -46,6 +46,7 @@ import { interactivePopoutFolderItem } from './interactive-popout-folder';
 import { interactivePixelTransitionCardItem } from './interactive-pixel-transition-card';
 import { reactorBorderPeelButtonItem } from './reactor-border-peel-button';
 import { cursorSparkTrailItem } from './cursor-spark-trail';
+import { kineticBorderCardItem } from './kinetic-border-card';
 
 export const allRegistryItems: ComponentRegistryItem[] = [
   animatedButtonItem,
@@ -95,4 +96,5 @@ export const allRegistryItems: ComponentRegistryItem[] = [
   interactivePixelTransitionCardItem,
   reactorBorderPeelButtonItem,
   cursorSparkTrailItem,
+  kineticBorderCardItem,
 ];
