@@ -4,13 +4,15 @@
 
 ModUI is an open-source collection of production-grade, highly interactive React primitives designed with expressive physics-informed motion, synthesized Web Audio haptics, and zero external style dependencies. Every component is designed to be copied directly into your codebase with complete source ownership.
 
-[![Live Demo](https://img.shields.io/badge/Demo-modui--six.vercel.app-blue.svg)](https://modui-six.vercel.app/)
+[![Live Demo](https://img.shields.io/badge/Demo-modui.online-blue.svg)](https://modui.online/)
 [![GitHub Repo](https://img.shields.io/badge/GitHub-ShakilUrRehman21%2Fmodui-181717.svg?logo=github)](https://github.com/ShakilUrRehman21/modui)
 [![React](https://img.shields.io/badge/React-19.0-61dafb.svg?logo=react)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178c6.svg?logo=typescript)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-8.3-646cff.svg?logo=vite)](https://vitejs.dev/)
 [![Vitest](https://img.shields.io/badge/Vitest-326%20Passing-green.svg?logo=vitest)](https://vitest.dev/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+![ModUI — Tactile React UI primitives built for fluid motion](public/og-image.png)
 
 ---
 
