@@ -198,7 +198,11 @@
   padding-top: 0.06em;
 }
 
-.modui-footer-wordmark > span { grid-area: 1 / 1; }
+.modui-footer-wordmark > span {
+  grid-area: 1 / 1;
+  width: 100%;
+  text-align: center;
+}
 
 .modui-footer-wordmark-base {
   color: transparent;
