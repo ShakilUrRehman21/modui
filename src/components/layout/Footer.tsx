@@ -12,12 +12,14 @@ const GITHUB_URL = 'https://github.com/ShakilUrRehman21/modui';
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const wordmarkRef = useRef<HTMLDivElement>(null);
+  const fillRef = useRef<HTMLSpanElement>(null);
 
   // The oversized wordmark fills with colour around the pointer
   const handleWordmarkMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const el = wordmarkRef.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
+    const fill = fillRef.current;
+    if (!el || !fill) return;
+    const r = fill.getBoundingClientRect();
     el.style.setProperty('--wx', `${e.clientX - r.left}px`);
     el.style.setProperty('--wy', `${e.clientY - r.top}px`);
   };
@@ -117,7 +119,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         aria-hidden="true"
       >
         <span className="modui-footer-wordmark-base">ModUI</span>
-        <span className="modui-footer-wordmark-fill">ModUI</span>
+        <span ref={fillRef} className="modui-footer-wordmark-fill">ModUI</span>
       </div>
 
       <div className="modui-container modui-footer-sub">
