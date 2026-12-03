@@ -116,8 +116,8 @@
   display: flex;
   justify-content: space-between;
   gap: 3rem;
-  padding-top: 3rem;
-  padding-bottom: 1.5rem;
+  padding-top: 4.5rem;
+  padding-bottom: 2rem;
 }
 
 .modui-footer-brand {
@@ -191,7 +191,7 @@
   margin-top: 1rem;
   user-select: none;
   line-height: 0.8;
-  font-size: clamp(4.5rem, 18vw, 15rem);
+  font-size: clamp(5rem, 24vw, 22rem);
   font-weight: 760;
   letter-spacing: -0.06em;
   overflow: hidden;
