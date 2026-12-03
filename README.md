@@ -32,10 +32,10 @@
 | **Interactive Kinetic Border Card** | 3D & Showcase | Pointer-tracked luminous border trace, inner radial glow, 3D micro-tilt | [Open](https://modui.online/components/kinetic-border-card) |
 | **Interactive Cursor Spark Trail** | 3D & Showcase | 60fps HTML5 Canvas pointer-velocity ribbon + click shockwave & spark bursts | [Open](https://modui.online/components/cursor-spark-trail) |
 | **Reactor Border Peel Button** | Buttons & Actions | Corner brackets peel outward with spring physics to reveal a glowing frame | [Open](https://modui.online/components/reactor-border-peel-button) |
-| **Interactive Pixel Transition Card** | 3D & Showcase | Staggered pixel-mosaic reveal with random, diagonal, and ripple waves | [Open](https://modui.online/components/pixel-transition-card) |
-| **Interactive Popout Image Folder** | 3D & Showcase | 3D tactile folder that fans out photo cards with a centered lightbox viewer | [Open](https://modui.online/components/popout-folder) |
+| **Interactive Pixel Transition Card** | 3D & Showcase | Staggered pixel-mosaic reveal with random, diagonal, and ripple waves | [Open](https://modui.online/components/interactive-pixel-transition-card) |
+| **Interactive Popout Image Folder** | 3D & Showcase | 3D tactile folder that fans out photo cards with a centered lightbox viewer | [Open](https://modui.online/components/interactive-popout-folder) |
 | **Prismatic Border Beam Button** | Buttons & Actions | Orbiting `@property` conic-gradient energy beam and specular glass spotlight | [Open](https://modui.online/components/prismatic-border-beam-button) |
-| **Interactive Signature Pad** | Buttons & Actions | Velocity-sensitive calligraphic ink canvas with SVG/PNG export | [Open](https://modui.online/components/signature-pad) |
+| **Interactive Signature Pad** | Buttons & Actions | Velocity-sensitive calligraphic ink canvas with SVG/PNG export | [Open](https://modui.online/components/interactive-signature-pad) |
 | **Cylindrical Carousel** | 3D & Showcase | 3D cylindrical perspective stage with drag inertia and autoplay | [Open](https://modui.online/components/cylindrical-carousel) |
 
 > Browse the full catalog of **46 primitives** at **[modui.online/components](https://modui.online/components)**.
@@ -89,6 +89,15 @@ npm run dev
 | `npm run lint` | Run `oxlint` static analysis |
 
 ---
+
+## Contributing
+
+Contributions, new interactive primitives, and bug fixes are welcome:
+
+1. **Fork** the repository and create a branch (`git checkout -b feat/my-primitive`).
+2. Follow ModUI's core rules: **zero external CSS dependencies** (pure CSS custom properties) and **native Web Audio API** for any sound haptics.
+3. Run `npm test` and `npm run build` to verify all tests, TypeScript checks, and SEO prerendering pass.
+4. Open a **Pull Request** with a short description and preview.
 
 ## License
 
