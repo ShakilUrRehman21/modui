@@ -145,7 +145,6 @@
   color: var(--accent-primary) !important;
   background: rgba(54, 92, 245, 0.08) !important;
   font-weight: 600;
-  border-left: 3px solid var(--accent-primary);
 }
 
 .modui-docs-nav-item--active .modui-docs-nav-num {
@@ -891,20 +890,6 @@
   color: var(--text-primary) !important;
   font-weight: 580;
 }
-
-.modui-docs-nav-item--active::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 22%;
-  bottom: 22%;
-  width: 2.5px;
-  border-radius: 2px;
-  background: var(--accent-primary);
-  animation: modui-nav-tick 360ms var(--ease-spring);
-}
-
-@keyframes modui-nav-tick { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 
 .modui-docs-nav-num {
   font-family: var(--font-mono);
