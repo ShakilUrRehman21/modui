@@ -1,11 +1,12 @@
 # ModUI
 
-> **46 zero-dependency React 19 UI primitives with spring physics and Web Audio haptics.**
+> **46 zero-dependency React 19 UI primitives with spring physics, pure CSS custom properties, and synthesized Web Audio haptics.**
 
 [![Live Demo](https://img.shields.io/badge/Demo-modui.online-5C7CFF.svg)](https://modui.online/)
 [![GitHub](https://img.shields.io/badge/GitHub-ShakilUrRehman21%2Fmodui-181717.svg?logo=github)](https://github.com/ShakilUrRehman21/modui)
 [![React 19](https://img.shields.io/badge/React-19-61dafb.svg?logo=react)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178c6.svg?logo=typescript)](https://www.typescriptlang.org/)
+[![Vitest](https://img.shields.io/badge/Vitest-Tested-22c55e.svg?logo=vitest)](https://vitest.dev/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-zinc.svg)](https://opensource.org/licenses/MIT)
 
 ![ModUI — Tactile React UI primitives built for fluid motion](public/og-image.png)
@@ -14,23 +15,55 @@
 
 ---
 
-## Why ModUI
+## Architecture & Principles
 
-- **Zero CSS Dependencies:** Pure CSS custom properties and spring cubic-beziers — no Tailwind or CSS-in-JS runtime required.
-- **Copy-Paste Ownership:** Every primitive is a self-contained `.tsx` + `.css` pair you drop directly into your repo.
-- **Web Audio Haptics:** Optional synthesized tactile sound effects using native Web Audio API oscillators (zero audio files).
-- **React 19 + Accessible:** Strict TypeScript, `forwardRef` imperative handles, keyboard navigation, and `prefers-reduced-motion` support.
+- **Zero Runtime Style Dependencies:** Built strictly with standard CSS custom properties and native React 19 APIs. No Tailwind, no Emotion, no styled-components, and no vendor lock-in.
+- **Copy-Paste Source Ownership:** Every primitive is a self-contained `.tsx` and `.css` pair. Drop it into your repo, customize the tokens, and own every line.
+- **Physics-Informed Motion:** Spring cubic-beziers, magnetic pointer tracking, 3D perspective transforms, and GPU-composited animations (`transform` & `opacity`).
+- **Synthesized Web Audio Haptics:** Optional real-time acoustic feedback generated via native Web Audio API oscillators — zero external audio files.
+- **Accessible by Default:** Semantic HTML, visible `:focus-visible` rings, ARIA attributes, keyboard navigation, and `prefers-reduced-motion` support.
 
 ---
 
-## Quick Example
+## Featured Primitives
+
+| Component | Category | Highlights | Live Demo |
+| :--- | :--- | :--- | :--- |
+| **Interactive Kinetic Border Card** | 3D & Showcase | Pointer-tracked luminous border trace, inner radial glow, 3D micro-tilt | [Open](https://modui.online/components/kinetic-border-card) |
+| **Interactive Cursor Spark Trail** | 3D & Showcase | 60fps HTML5 Canvas pointer-velocity ribbon + click shockwave & spark bursts | [Open](https://modui.online/components/cursor-spark-trail) |
+| **Reactor Border Peel Button** | Buttons & Actions | Corner brackets peel outward with spring physics to reveal a glowing frame | [Open](https://modui.online/components/reactor-border-peel-button) |
+| **Interactive Pixel Transition Card** | 3D & Showcase | Staggered pixel-mosaic reveal with random, diagonal, and ripple waves | [Open](https://modui.online/components/pixel-transition-card) |
+| **Interactive Popout Image Folder** | 3D & Showcase | 3D tactile folder that fans out photo cards with a centered lightbox viewer | [Open](https://modui.online/components/popout-folder) |
+| **Prismatic Border Beam Button** | Buttons & Actions | Orbiting `@property` conic-gradient energy beam and specular glass spotlight | [Open](https://modui.online/components/prismatic-border-beam-button) |
+| **Interactive Signature Pad** | Buttons & Actions | Velocity-sensitive calligraphic ink canvas with SVG/PNG export | [Open](https://modui.online/components/signature-pad) |
+| **Cylindrical Carousel** | 3D & Showcase | 3D cylindrical perspective stage with drag inertia and autoplay | [Open](https://modui.online/components/cylindrical-carousel) |
+
+> Browse the full catalog of **46 primitives** at **[modui.online/components](https://modui.online/components)**.
+
+---
+
+## Quick Usage
+
+Copy a component's `.tsx` and `.css` files into your project and import directly:
 
 ```tsx
-import { ReactorBorderPeelButton } from '@/components/ui/reactor-border-peel-button';
+import { useRef } from 'react';
+import {
+  ReactorBorderPeelButton,
+  type ReactorBorderPeelButtonHandle,
+} from '@/components/ui/reactor-border-peel-button';
 
 export function HeroCTA() {
+  const btnRef = useRef<ReactorBorderPeelButtonHandle>(null);
+
   return (
-    <ReactorBorderPeelButton variant="chromatic-split" size="lg" magnetic soundEnabled>
+    <ReactorBorderPeelButton
+      ref={btnRef}
+      variant="chromatic-split"
+      size="lg"
+      magnetic
+      soundEnabled
+    >
       Explore Components
     </ReactorBorderPeelButton>
   );
@@ -47,6 +80,15 @@ cd modui
 npm install
 npm run dev
 ```
+
+| Script | Description |
+| :--- | :--- |
+| `npm run dev` | Start Vite development server |
+| `npm run build` | TypeScript check, Vite production bundle, and SEO prerender (`49` routes) |
+| `npm test` | Run Vitest component test suite |
+| `npm run lint` | Run `oxlint` static analysis |
+
+---
 
 ## License
 
