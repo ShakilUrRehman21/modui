@@ -49,6 +49,8 @@ export const ProximityHeadline: React.FC<ProximityHeadlineProps> = ({
   const headRef = useRef<HTMLHeadingElement>(null);
   const [phraseIdx, setPhraseIdx] = useState(0);
   const [prevIdx, setPrevIdx] = useState<number | null>(null);
+  const phraseIdxRef = useRef(0);
+  const hasRotatedRef = useRef(false);
 
   // Phrase rotation (paused for reduced motion and while the tab is hidden)
   useEffect(() => {
@@ -57,12 +59,14 @@ export const ProximityHeadline: React.FC<ProximityHeadlineProps> = ({
     let exitTimer = 0;
     const id = window.setInterval(() => {
       if (document.hidden) return;
-      setPhraseIdx((i) => {
-        setPrevIdx(i);
-        return (i + 1) % phrases.length;
-      });
+      const current = phraseIdxRef.current;
+      const next = (current + 1) % phrases.length;
+      phraseIdxRef.current = next;
+      hasRotatedRef.current = true;
+      setPrevIdx(current);
+      setPhraseIdx(next);
       window.clearTimeout(exitTimer);
-      exitTimer = window.setTimeout(() => setPrevIdx(null), 700);
+      exitTimer = window.setTimeout(() => setPrevIdx(null), 460);
     }, interval);
     return () => {
       window.clearInterval(id);
@@ -149,7 +153,7 @@ export const ProximityHeadline: React.FC<ProximityHeadlineProps> = ({
             </span>
           )}
           <span className="modui-ph-phrase modui-ph-phrase--in modui-ph-live" key={`in-${phraseIdx}`}>
-            {splitChars(phrases[phraseIdx], `p${phraseIdx}`, prevIdx === null ? leadLength + prefixLength : 0)}
+            {splitChars(phrases[phraseIdx], `p${phraseIdx}`, hasRotatedRef.current ? 0 : leadLength + prefixLength)}
           </span>
         </span>
       </span>

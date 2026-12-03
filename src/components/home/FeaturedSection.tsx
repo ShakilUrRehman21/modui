@@ -77,8 +77,7 @@ export const FeaturedSection: React.FC<FeaturedSectionProps> = ({ onNavigate, th
           <div className="modui-gallery-header-text modui-reveal">
             <h2 className="modui-section-title modui-gallery-title">Three to start with.</h2>
             <p className="modui-section-lede">
-              Our most ambitious pieces, running live. Drag, hover and scroll inside each one —
-              then open it to read the source.
+              Live interactive previews — drag, hover, or inspect source.
             </p>
           </div>
           <a
@@ -209,8 +208,6 @@ export const FeaturedSection: React.FC<FeaturedSectionProps> = ({ onNavigate, th
                       )}
                     </button>
                   </div>
-
-                  <p className="modui-card-desc">{comp.description}</p>
 
                   <div className="modui-card-footer">
                     <a

@@ -24,7 +24,7 @@ ModUI is an open-source collection of production-grade, highly interactive React
 
 ---
 
-## Published Modules (48 Primitives)
+## Published Modules (46 Primitives)
 
 | Component | Category | Highlights | Source Directory |
 | :--- | :--- | :--- | :--- |
@@ -63,8 +63,6 @@ ModUI is an open-source collection of production-grade, highly interactive React
 | **Filmstrip Gallery** | 3D & Showcase | Continuous 35mm cinematographic film reel gallery, calibrated sprocket perforations, pointer drag momentum scrub, frame elevation micro-interactions, full-bleed lightbox modal inspection, and synthesized analog ratchet & shutter haptics | `src/components/ui/filmstrip` |
 | **Chromatic Prism Specimen Card** | 3D & Showcase | Optical quartz crystal card, 3D perspective gyro tilt, dynamic incident glare vector, subpixel RGB chromatic dispersion, millimeter vernier rule, and crystal chime haptics | `src/components/ui/prism` |
 | **Mechanical Aperture Iris Lens** | 3D & Showcase | Precision optical camera iris, interlocking curved blades, rotary knurled ring drag, standard f-stops (f/1.4 - f/22), synthesized Web Audio brass leaf ratchet ticks, and dynamic SVG polygon clipping | `src/components/ui/aperture` |
-| **Neural Cloth Mesh** | 3D & Showcase | 2D physical Verlet integration particle lattice, elastic structural constraints, 3D facet normal lighting, pointer turbulence wake, and harmonic breeze whoosh | `src/components/ui/cloth` |
-| **Caustic Ripple Surface** | 3D & Showcase | 2D discrete wave propagation, real-time sunlight caustic light refraction, ambient idle raindrops, and synthesized acoustic droplet haptics | `src/components/ui/caustic-surface` |
 | **Cyber Stream Matrix** | Typography & Motion | Generative 2D canvas stream, pointer shockwave repulsion physics, click particle bursts, and Web Audio synthesizer chirps | `src/components/ui/matrix` |
 | **Rotary Jog Wheel** | Buttons and Actions | Circular scrub physics (`atan2`), momentum inertia deceleration, detent notch snapping, and synthesized micro-haptic audio ticks | `src/components/ui/rotary` |
 | **Radial Orbit Hub** | Buttons and Actions | Radial action launcher, circular satellite bloom, rotational velocity momentum, default-closed tactile core, and haptic tones | `src/components/ui/radial-hub` |

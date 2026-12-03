@@ -10,8 +10,6 @@ import { fluidElasticAccordionItem } from './fluid-elastic-accordion';
 import { beforeAfterSliderItem } from './before-after-slider';
 import { rotaryJogWheelItem } from './rotary-jog-wheel';
 import { cyberStreamMatrixItem } from './cyber-stream-matrix';
-import { causticRippleSurfaceItem } from './caustic-ripple-surface';
-import { neuralClothMeshItem } from './neural-cloth-mesh';
 import { apertureIrisLensItem } from './aperture-iris-lens';
 import { chromaticPrismCardItem } from './chromatic-prism-card';
 import { filmstripGalleryItem } from './filmstrip-gallery';
@@ -60,8 +58,6 @@ export const allRegistryItems: ComponentRegistryItem[] = [
   beforeAfterSliderItem,
   rotaryJogWheelItem,
   cyberStreamMatrixItem,
-  causticRippleSurfaceItem,
-  neuralClothMeshItem,
   apertureIrisLensItem,
   chromaticPrismCardItem,
   filmstripGalleryItem,

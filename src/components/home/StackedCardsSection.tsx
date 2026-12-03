@@ -26,8 +26,7 @@ const SPEC_ITEMS: SpecItem[] = [
     headerCategory: 'Foundation',
     statusText: 'Production Ready',
     title: 'React 19 and plain CSS',
-    description:
-      'No animation runtime and no styling library. Motion is computed with CSS transforms and native React state, so your bundle only grows by what you paste.',
+    description: 'Zero animation runtime. Pure CSS transforms and native React state.',
     metricLabel: 'Bundle impact',
     metricDetail: 'No 3rd-party baggage',
     metricValue: '0 KB',
@@ -39,8 +38,7 @@ const SPEC_ITEMS: SpecItem[] = [
     headerCategory: 'Ownership',
     statusText: '100% Owned',
     title: 'Paste it, then make it yours',
-    description:
-      'Each component is a .tsx and a .css file. Change the tokens, the breakpoints or the ARIA labels — there is no upstream package to fight.',
+    description: 'Self-contained .tsx and .css files you fully own and customize.',
     metricLabel: 'Code you can read',
     metricDetail: 'Full inspection rights',
     metricValue: '100%',
@@ -52,8 +50,7 @@ const SPEC_ITEMS: SpecItem[] = [
     headerCategory: 'Performance',
     statusText: 'Silky Smooth',
     title: 'Smooth on every frame',
-    description:
-      'Animations stick to transform and opacity, which the GPU composites without reflowing layout — even while you scroll fast.',
+    description: 'Transform and opacity only — smooth 60fps on every frame.',
     metricLabel: 'Refresh target',
     metricDetail: 'Zero dropped frames',
     metricValue: '60 FPS',
@@ -148,7 +145,7 @@ export const StackedCardsSection: React.FC<StackedCardsSectionProps> = () => {
                   type="button"
                   role="tab"
                   aria-selected={activeStep === idx}
-                  className={`modui-step-pill ${activeStep === idx ? 'modui-step-pill--active' : ''}`}
+                  className={`modui-step-pill ${activeStep === idx ? 'modui-step-pill--active' : ''} ${idx < activeStep ? 'modui-step-pill--done' : ''}`}
                   onClick={() => scrollToCard(idx)}
                 >
                   <span className="modui-step-dot" aria-hidden="true" />
