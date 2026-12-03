@@ -59,7 +59,13 @@
   animation: modui-drift-b 32s ease-in-out infinite alternate;
 }
 
-[data-theme="dark"] .modui-aurora-blob { opacity: 0.38; }
+[data-theme="dark"] .modui-aurora-blob { opacity: 0.14; }
+[data-theme="dark"] .modui-aurora-blob--a {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.14), transparent 65%);
+}
+[data-theme="dark"] .modui-aurora-blob--b {
+  background: radial-gradient(circle, rgba(161, 161, 170, 0.12), transparent 65%);
+}
 
 @keyframes modui-drift-a {
   to { transform: translate(-90px, 70px) scale(1.12); }
