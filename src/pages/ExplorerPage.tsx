@@ -11,8 +11,6 @@ import { FluidElasticAccordion } from '../components/ui/accordion';
 import { BeforeAfterSlider } from '../components/ui/slider';
 import { RotaryJogWheel } from '../components/ui/rotary';
 import { CyberStreamMatrix } from '../components/ui/matrix';
-import { CausticRippleSurface } from '../components/ui/caustic-surface';
-import { NeuralClothMesh } from '../components/ui/cloth';
 import { ApertureIrisLens } from '../components/ui/aperture';
 import { ChromaticPrismCard } from '../components/ui/prism';
 import { FilmstripGallery } from '../components/ui/filmstrip';
@@ -326,15 +324,15 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                     <div className="modui-card-preview-surface">
                       <CylindricalCarousel
                         items={[
-                          { id: '1', title: 'Spatial Studio', tag: 'Core', color: '#365CF5', badge: 'v2.1' },
-                          { id: '2', title: 'Neural Canvas', tag: 'WebGL', color: '#FF735E', badge: 'New' },
-                          { id: '3', title: 'Haptic Rotary', tag: 'Dial', color: '#10B981' },
-                          { id: '4', title: 'Vector Scope', tag: 'Audio', color: '#F1E99B' },
+                          { id: '1', title: 'Spatial', tag: 'Core', color: '#27272A' },
+                          { id: '2', title: 'Motion', tag: 'UI', color: '#3F3F46' },
+                          { id: '3', title: 'Haptics', tag: 'Audio', color: '#18181B' },
+                          { id: '4', title: 'Vector', tag: '3D', color: '#52525B' },
                         ]}
-                        radius={110}
-                        cardWidth={110}
-                        cardHeight={130}
-                        perspective={420}
+                        radius={88}
+                        cardWidth={92}
+                        cardHeight={112}
+                        perspective={380}
                         tiltAngle={-4}
                         showControls={false}
                         showIndicators={false}
@@ -455,7 +453,7 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                             ),
                           },
                         ]}
-                        radius={52}
+                        radius={42}
                         defaultOpen={true}
                         variant={isDark ? 'dark' : 'glass'}
                         showLabels={false}
@@ -490,7 +488,7 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                         mode="drag"
                         soundEnabled={false}
                         initialPosition={50}
-                        showLabels={true}
+                        showLabels={false}
                         style={{ width: '100%', height: '100%' }}
                       />
                     </div>
@@ -519,37 +517,6 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                         speed={0.6}
                         density={1}
                         glow={true}
-                        soundEnabled={false}
-                        style={{ width: '100%', height: '100%' }}
-                      />
-                    </div>
-                  )}
-
-                  {comp.slug === 'caustic-ripple-surface' && (
-                    <div className="modui-card-preview-surface">
-                      <CausticRippleSurface
-                        variant={isDark ? 'dark-obsidian' : 'porcelain'}
-                        compact={true}
-                        damping={0.97}
-                        refractionStrength={2.2}
-                        dropletRadius={3}
-                        rainEnabled={true}
-                        rainInterval={2400}
-                        soundEnabled={false}
-                        style={{ width: '100%', height: '100%' }}
-                      />
-                    </div>
-                  )}
-
-                  {comp.slug === 'neural-cloth-mesh' && (
-                    <div className="modui-card-preview-surface">
-                      <NeuralClothMesh
-                        variant={isDark ? 'dark-obsidian' : 'studio-silk'}
-                        renderMode="wireframe"
-                        pinMode="curtain"
-                        gravity={0.12}
-                        windStrength={0.02}
-                        compact={true}
                         soundEnabled={false}
                         style={{ width: '100%', height: '100%' }}
                       />
@@ -802,20 +769,8 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                   )}
 
                   {comp.slug === 'magnetic-spotlight-reveal' && (
-                    <div
-                      className="modui-card-preview-surface"
-                      style={{
-                        padding: '12px 14px',
-                        width: '100%',
-                        height: '100%',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                      }}
-                    >
-                      <div style={{ width: '100%', maxWidth: '360px' }}>
-                        <MagneticSpotlightReveal compact={true} radius={55} />
-                      </div>
+                    <div className="modui-card-preview-surface">
+                      <MagneticSpotlightReveal compact={true} radius={48} />
                     </div>
                   )}
 
@@ -1200,7 +1155,6 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                       {comp.name}
                     </a>
                   </h3>
-                  <p className="modui-card-description">{comp.description}</p>
 
                   <div className="modui-card-action-bar">
                     <span className="modui-card-cta-link" style={{ marginLeft: 'auto' }}>

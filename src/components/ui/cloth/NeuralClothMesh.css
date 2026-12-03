@@ -169,8 +169,7 @@
   box-shadow: none;
 }
 
-.modui-cloth-mesh--compact .modui-cloth-mesh__content { padding: 12px; gap: 5px; }
-.modui-cloth-mesh--compact .modui-cloth-mesh__headline { font-size: 14px; }
+.modui-cloth-mesh--compact .modui-cloth-mesh__content,
 .modui-cloth-mesh--compact .modui-cloth-mesh__subheadline,
 .modui-cloth-mesh--compact .modui-cloth-mesh__badge-tag { display: none; }
 

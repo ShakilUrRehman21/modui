@@ -65,8 +65,7 @@ export const SandboxSection: React.FC<SandboxSectionProps> = ({ onNavigate }) =>
               From browsing to shipping in three steps.
             </h2>
             <p className="modui-section-lede modui-sandbox-desc">
-              Every component is self-contained, so it drops into any Next.js, Vite or Remix project.
-              A couple of components use two small peer packages — install them once.
+              Drop any component directly into Next.js, Vite, or Remix.
             </p>
 
             {/* 3-Step Copy & Own Workflow */}
@@ -75,21 +74,21 @@ export const SandboxSection: React.FC<SandboxSectionProps> = ({ onNavigate }) =>
                 <div className="modui-step-number">01</div>
                 <div className="modui-step-text">
                   <strong className="modui-step-label">Pick a component.</strong>{' '}
-                  <span className="modui-step-desc">Open any card in the catalogue to try its variants live.</span>
+                  <span className="modui-step-desc">Test variants live.</span>
                 </div>
               </div>
               <div className="modui-step-row">
                 <div className="modui-step-number">02</div>
                 <div className="modui-step-text">
                   <strong className="modui-step-label">Copy the source.</strong>{' '}
-                  <span className="modui-step-desc">Grab the .tsx, the .css and a usage example from the tabs.</span>
+                  <span className="modui-step-desc">Grab the .tsx and .css.</span>
                 </div>
               </div>
               <div className="modui-step-row">
                 <div className="modui-step-number">03</div>
                 <div className="modui-step-text">
                   <strong className="modui-step-label">Make it yours.</strong>{' '}
-                  <span className="modui-step-desc">Paste both files into your repo and adjust the tokens.</span>
+                  <span className="modui-step-desc">Adjust tokens and ship.</span>
                 </div>
               </div>
             </div>

@@ -259,7 +259,8 @@
 }
 
 .modui-caustic-surface--compact .modui-caustic-hud,
-.modui-caustic-surface--compact .modui-caustic-content { display: none; }
+.modui-caustic-surface--compact .modui-caustic-content,
+.modui-caustic-surface--compact .modui-caustic-compact-content { display: none; }
 
 .modui-caustic-compact-content {
   position: absolute;

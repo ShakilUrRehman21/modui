@@ -193,20 +193,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate, children }
             LEFT COLUMN: Editorial Brand Narrative & Typewriter Headline
             ==================================================================== */}
         <div className="modui-hero-left">
-          <a
-            href="/components"
-            className="modui-hero-chip"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('/components');
-            }}
-          >
-            <span className="modui-pulse-indicator" aria-hidden="true" />
-            <span>{COMPONENT_REGISTRY.length} components, all open source</span>
-            <span className="modui-hero-chip-sep" aria-hidden="true" />
-            <span className="modui-hero-chip-link">Browse</span>
-          </a>
-
           <ProximityHeadline
             className="modui-hero-headline"
             lead="A little more life"
@@ -216,8 +202,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate, children }
           />
 
           <p className="modui-hero-support">
-            React components with spring physics, tactile sound and motion that answers the cursor.
-            Copy the source into your project and own every line — there is no package to install.
+            Tactile React 19 primitives with spring physics and Web Audio haptics.
           </p>
 
           <div className="modui-hero-actions">
@@ -253,7 +238,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate, children }
           </div>
 
           <ul className="modui-hero-specs-row" aria-label="What you get">
-            {['No runtime dependencies', 'Source you own', 'React 19 and plain CSS'].map((label) => (
+            {['Zero dependencies', 'Copy-paste source', 'React 19 + CSS'].map((label) => (
               <li key={label} className="modui-spec-chip">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <polyline points="20 6 9 17 4 12" />

@@ -37,10 +37,20 @@ function arrayField(src, key) {
   return [...m[1].matchAll(/(['"])((?:\\.|(?!\1)[^\\])*)\1/g)].map((x) => x[2]);
 }
 
+function readActiveSlugs() {
+  const indexSrc = readFileSync(join(ROOT, 'src/registry/items/index.ts'), 'utf8');
+  const slugs = new Set();
+  for (const m of indexSrc.matchAll(/from\s+['"]\.\/([^'"]+)['"]/g)) {
+    slugs.add(m[1]);
+  }
+  return slugs;
+}
+
 function readRegistry() {
   const dir = join(ROOT, 'src/registry/items');
+  const activeFiles = readActiveSlugs();
   return readdirSync(dir)
-    .filter((f) => f.endsWith('.ts') && f !== 'index.ts')
+    .filter((f) => f.endsWith('.ts') && f !== 'index.ts' && activeFiles.has(f.replace(/\.ts$/, '')))
     .map((f) => {
       const src = readFileSync(join(dir, f), 'utf8');
       return {
@@ -49,6 +59,7 @@ function readRegistry() {
         description: field(src, 'description'),
         category: field(src, 'category'),
         tags: arrayField(src, 'tags'),
+        features: arrayField(src, 'features'),
         status: field(src, 'status'),
         updatedAt: field(src, 'updatedAt') || field(src, 'publishedAt'),
       };
@@ -100,14 +111,33 @@ function buildRoutes(components) {
       changefreq: 'weekly',
       title: 'ModUI — Crafted React UI Components, Audio DSP & Micro-Interactions',
       description: `ModUI is a collection of ${total} modular React components — Web Audio DSP, 3D interactions and spring physics — with zero runtime CSS dependencies. Copy the source, own the code.`,
-      body: `<h1>ModUI</h1><p>${total} crafted React components you copy into your own codebase. No package to install, no runtime CSS dependency.</p>`,
+      body:
+        `<h1>ModUI</h1><p>${total} crafted React components you copy into your own codebase. No package to install, no runtime CSS dependency.</p>` +
+        `<nav><a href="/components">Browse all ${total} components</a> · <a href="/docs">Documentation</a></nav>` +
+        `<ul>${components.map((c) => `<li><a href="/components/${c.slug}">${esc(c.name)}</a></li>`).join('')}</ul>`,
     },
     {
       path: '/components',
       priority: '0.9',
       changefreq: 'weekly',
       title: `Component Catalog — ${total} Interactive React Primitives | ModUI`,
-      description: `Browse all ${total} production-ready React components: audio decks, 3D carousels, spring-physics accordions, film galleries and machined controls. TypeScript, accessible, copy-paste.`,
+      description: `Browse all ${total} production-ready React components: 3D carousels, spring-physics accordions, kinetic buttons and Web Audio controls. TypeScript, accessible, copy-paste.`,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: 'ModUI Component Catalog',
+        url: `${BASE_URL}/components`,
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: total,
+          itemListElement: components.map((c, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: c.name,
+            url: `${BASE_URL}/components/${c.slug}`,
+          })),
+        },
+      },
       body:
         `<h1>Component catalog</h1><p>All ${total} ModUI components.</p><ul>` +
         components
@@ -141,6 +171,7 @@ function buildRoutes(components) {
         `<h1>${esc(c.name)}</h1>` +
         `<p>${esc(c.description)}</p>` +
         `<p>Category: ${esc(c.category)}</p>` +
+        (c.features.length > 0 ? `<h2>Key Features</h2><ul>${c.features.map((ft) => `<li>${esc(ft)}</li>`).join('')}</ul>` : '') +
         `<ul>${c.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` +
         `<p>React + TypeScript source you copy into your project. MIT licensed.</p>`,
     });

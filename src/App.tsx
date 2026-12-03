@@ -81,15 +81,12 @@ export function App() {
 
   // Theme state: 'light' | 'dark' with localStorage & OS system preference sync
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    if (typeof window === 'undefined') return 'light';
+    if (typeof window === 'undefined') return 'dark';
     const saved = localStorage.getItem('modui-theme');
     if (saved === 'light' || saved === 'dark') {
       return saved;
     }
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      return 'dark';
-    }
-    return 'light';
+    return 'dark';
   });
 
   // Apply theme to document root and synchronize color-scheme
@@ -168,7 +165,7 @@ export function App() {
     if (cleanPath === '/' || cleanPath === '') {
       updatePageSeo({
         title: 'ModUI — Crafted React UI Components, Audio DSP & Micro-Interactions',
-        description: 'ModUI is a thoughtfully crafted collection of 21+ modular React components, Web Audio DSP, and expressive interactions with zero runtime CSS dependencies.',
+        description: `ModUI is a thoughtfully crafted collection of ${COMPONENT_REGISTRY.length} modular React components, Web Audio haptics, and expressive interactions with zero runtime CSS dependencies.`,
         canonicalPath: '/',
         keywords: [
           'react components',
@@ -183,8 +180,8 @@ export function App() {
       });
     } else if (cleanPath === '/components') {
       updatePageSeo({
-        title: 'Components Catalog — 21+ Interactive React Primitives | ModUI',
-        description: 'Explore all 21 production-ready React components with zero CSS dependencies. Featuring audio players, 3D cylindrical carousels, spring physics accordions, and interactive dials.',
+        title: `Components Catalog — ${COMPONENT_REGISTRY.length} Interactive React Primitives | ModUI`,
+        description: `Explore all ${COMPONENT_REGISTRY.length} production-ready React components with zero CSS dependencies. Featuring 3D carousels, spring physics, Web Audio haptics, and kinetic interactions.`,
         canonicalPath: '/components',
         keywords: [
           'react component catalog',

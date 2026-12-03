@@ -44,9 +44,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         <div className="modui-footer-cta-card modui-reveal">
           <div className="modui-footer-cta-content">
             <h3 className="modui-footer-cta-title">Give your next interface a little more life.</h3>
-            <p className="modui-footer-cta-desc">
-              All {COMPONENT_REGISTRY.length} components are MIT licensed. Copy one in, and keep what works.
-            </p>
           </div>
           <div className="modui-footer-cta-actions">
             <a

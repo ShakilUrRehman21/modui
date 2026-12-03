@@ -84,6 +84,15 @@
   z-index: 1;
 }
 
+.modui-step-pill--done {
+  color: var(--text-primary);
+}
+
+.modui-step-pill--done .modui-step-dot {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary);
+}
+
 .modui-step-pill--active {
   color: var(--text-primary);
   font-variation-settings: 'wght' 620;
@@ -154,8 +163,8 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--color-success);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-success) 20%, transparent);
+  background: var(--accent-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 22%, transparent);
 }
 
 .modui-spec-deck-card-title {

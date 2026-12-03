@@ -16,8 +16,6 @@ export const COMPONENT_DEMOS: Record<string, React.LazyExoticComponent<React.Com
   'before-after-slider': React.lazy(() => import('./BeforeAfterSliderDemo')),
   'rotary-jog-wheel': React.lazy(() => import('./RotaryJogWheelDemo')),
   'cyber-stream-matrix': React.lazy(() => import('./CyberStreamMatrixDemo')),
-  'caustic-ripple-surface': React.lazy(() => import('./CausticRippleSurfaceDemo')),
-  'neural-cloth-mesh': React.lazy(() => import('./NeuralClothMeshDemo')),
   'aperture-iris-lens': React.lazy(() => import('./ApertureIrisLensDemo')),
   'chromatic-prism-card': React.lazy(() => import('./ChromaticPrismCardDemo')),
   'filmstrip-gallery': React.lazy(() => import('./FilmstripGalleryDemo')),
