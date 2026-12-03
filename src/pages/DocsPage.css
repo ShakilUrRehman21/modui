@@ -731,7 +731,7 @@
     top: calc(72px + 8px);
     z-index: 35;
     padding: 0.35rem 0.45rem;
-    border-radius: 9999px;
+    border-radius: var(--radius-md);
     background: rgba(255, 255, 255, 0.94);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
@@ -772,7 +772,7 @@
     white-space: nowrap;
     width: auto;
     padding: 0.4rem 0.85rem;
-    border-radius: 9999px;
+    border-radius: var(--radius-sm);
     background: var(--bg-surface-subtle);
     border: 1px solid var(--border-default);
     font-size: 0.8125rem;

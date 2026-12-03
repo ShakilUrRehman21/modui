@@ -219,26 +219,7 @@
   padding-bottom: 0.08em;
 }
 
-/* underline that draws in with each new phrase (remounts per phrase) */
 .modui-ph-phrase--in { position: relative; }
-
-.modui-ph-phrase--in::after {
-  content: '';
-  position: absolute;
-  left: 0.02em;
-  right: 0.1em;
-  bottom: -0.04em;
-  height: 0.07em;
-  border-radius: 1em;
-  background: var(--gradient-brand);
-  transform-origin: left center;
-  animation: modui-underline 1100ms var(--ease-out-expo) 640ms backwards;
-}
-
-@keyframes modui-underline {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
 
 .modui-ph-phrase { display: inline-block; white-space: nowrap; }
 
