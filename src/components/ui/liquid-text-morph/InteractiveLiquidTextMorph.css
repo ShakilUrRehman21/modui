@@ -1,0 +1,99 @@
+/* ============================================================
+   InteractiveLiquidTextMorph — Hover-triggered liquid morph
+   ============================================================ */
+
+.liquid-text-morph {
+  --ltm-color: #fafafa;
+  --ltm-hint: #71717a;
+  --ltm-bg: transparent;
+  --ltm-font-size: clamp(2.25rem, 5vw, 3.5rem);
+
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 240px;
+  min-height: 110px;
+  padding: 16px 28px;
+  background: var(--ltm-bg);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.liquid-text-morph:focus-visible {
+  outline: 2px solid var(--ltm-color);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+:root:not([data-theme="dark"]) .ltm-variant-obsidian-white,
+[data-theme="light"] .ltm-variant-obsidian-white {
+  --ltm-color: #09090b;
+}
+
+.ltm-variant-cobalt-glow {
+  --ltm-color: #5c7cff;
+}
+
+.ltm-variant-emerald-mint {
+  --ltm-color: #34d399;
+}
+
+.ltm-variant-porcelain-ink {
+  --ltm-color: #09090b;
+}
+
+.ltm-compact {
+  min-width: 160px;
+  min-height: 76px;
+  padding: 8px 14px;
+  --ltm-font-size: 1.85rem;
+}
+
+.ltm-svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.ltm-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 1.3em;
+  font-size: var(--ltm-font-size);
+}
+
+.ltm-word {
+  position: absolute;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: var(--ltm-color);
+  white-space: nowrap;
+}
+
+.ltm-word-next {
+  opacity: 0;
+}
+
+.ltm-hint {
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ltm-hint);
+  opacity: 0.75;
+  transition: opacity 0.2s ease;
+}
+
+.liquid-text-morph:hover .ltm-hint {
+  opacity: 1;
+}
