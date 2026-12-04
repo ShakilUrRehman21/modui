@@ -1,6 +1,6 @@
 # ModUI
 
-> **46 zero-dependency React 19 UI primitives with spring physics, pure CSS custom properties, and synthesized Web Audio haptics.**
+> **47 zero-dependency React 19 UI primitives with spring physics, pure CSS custom properties, and synthesized Web Audio haptics.**
 
 [![Live Demo](https://img.shields.io/badge/Demo-modui.online-5C7CFF.svg)](https://modui.online/)
 [![GitHub](https://img.shields.io/badge/GitHub-ShakilUrRehman21%2Fmodui-181717.svg?logo=github)](https://github.com/ShakilUrRehman21/modui)
@@ -11,7 +11,7 @@
 
 ![ModUI — Tactile React UI primitives built for fluid motion](public/og-image.png)
 
-### [Explore all 46 interactive components → modui.online/components](https://modui.online/components)
+### [Explore all 47 interactive components → modui.online/components](https://modui.online/components)
 
 ---
 
@@ -29,6 +29,7 @@
 
 | Component | Category | Highlights | Live Demo |
 | :--- | :--- | :--- | :--- |
+| **Interactive Liquid Text Morph** | Typography & Motion | Hover-triggered SVG threshold cross-dissolve where words melt and reform | [Open](https://modui.online/components/liquid-text-morph) |
 | **Interactive Kinetic Border Card** | 3D & Showcase | Pointer-tracked luminous border trace, inner radial glow, 3D micro-tilt | [Open](https://modui.online/components/kinetic-border-card) |
 | **Interactive Cursor Spark Trail** | 3D & Showcase | 60fps HTML5 Canvas pointer-velocity ribbon + click shockwave & spark bursts | [Open](https://modui.online/components/cursor-spark-trail) |
 | **Reactor Border Peel Button** | Buttons & Actions | Corner brackets peel outward with spring physics to reveal a glowing frame | [Open](https://modui.online/components/reactor-border-peel-button) |

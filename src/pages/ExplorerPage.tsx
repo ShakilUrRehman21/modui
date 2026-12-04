@@ -46,6 +46,7 @@ import { InteractivePixelTransitionCard } from '../components/ui/pixel-transitio
 import { ReactorBorderPeelButton } from '../components/ui/reactor-border-peel-button';
 import { InteractiveCursorSparkTrail } from '../components/ui/cursor-spark-trail';
 import { InteractiveKineticBorderCard } from '../components/ui/kinetic-border-card';
+import { InteractiveLiquidTextMorph } from '../components/ui/liquid-text-morph';
 import { trackPreviewOpen } from '../lib/analytics';
 import './ExplorerPage.css';
 
@@ -1097,6 +1098,16 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                         compact={true}
                         soundEnabled={false}
                         variant={isDark ? 'indigo-prism' : 'obsidian-silver'}
+                      />
+                    </div>
+                  )}
+
+                  {comp.slug === 'liquid-text-morph' && (
+                    <div className="modui-card-preview-surface">
+                      <InteractiveLiquidTextMorph
+                        compact={true}
+                        soundEnabled={false}
+                        variant={isDark ? 'obsidian-white' : 'porcelain-ink'}
                       />
                     </div>
                   )}

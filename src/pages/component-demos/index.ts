@@ -51,6 +51,7 @@ export const COMPONENT_DEMOS: Record<string, React.LazyExoticComponent<React.Com
   'reactor-border-peel-button': React.lazy(() => import('./ReactorBorderPeelButtonDemo')),
   'cursor-spark-trail': React.lazy(() => import('./InteractiveCursorSparkTrailDemo')),
   'kinetic-border-card': React.lazy(() => import('./InteractiveKineticBorderCardDemo')),
+  'liquid-text-morph': React.lazy(() => import('./InteractiveLiquidTextMorphDemo')),
 };
 
 export default COMPONENT_DEMOS;

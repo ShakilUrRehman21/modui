@@ -45,6 +45,7 @@ import { interactivePixelTransitionCardItem } from './interactive-pixel-transiti
 import { reactorBorderPeelButtonItem } from './reactor-border-peel-button';
 import { cursorSparkTrailItem } from './cursor-spark-trail';
 import { kineticBorderCardItem } from './kinetic-border-card';
+import { liquidTextMorphItem } from './liquid-text-morph';
 
 export const allRegistryItems: ComponentRegistryItem[] = [
   animatedButtonItem,
@@ -93,4 +94,5 @@ export const allRegistryItems: ComponentRegistryItem[] = [
   reactorBorderPeelButtonItem,
   cursorSparkTrailItem,
   kineticBorderCardItem,
+  liquidTextMorphItem,
 ];
