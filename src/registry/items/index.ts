@@ -46,6 +46,7 @@ import { reactorBorderPeelButtonItem } from './reactor-border-peel-button';
 import { cursorSparkTrailItem } from './cursor-spark-trail';
 import { kineticBorderCardItem } from './kinetic-border-card';
 import { liquidTextMorphItem } from './liquid-text-morph';
+import { magneticVectorGridItem } from './magnetic-vector-grid';
 
 export const allRegistryItems: ComponentRegistryItem[] = [
   animatedButtonItem,
@@ -95,4 +96,5 @@ export const allRegistryItems: ComponentRegistryItem[] = [
   cursorSparkTrailItem,
   kineticBorderCardItem,
   liquidTextMorphItem,
+  magneticVectorGridItem,
 ];
