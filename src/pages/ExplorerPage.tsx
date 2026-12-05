@@ -47,6 +47,7 @@ import { ReactorBorderPeelButton } from '../components/ui/reactor-border-peel-bu
 import { InteractiveCursorSparkTrail } from '../components/ui/cursor-spark-trail';
 import { InteractiveKineticBorderCard } from '../components/ui/kinetic-border-card';
 import { InteractiveLiquidTextMorph } from '../components/ui/liquid-text-morph';
+import { InteractiveMagneticVectorGrid } from '../components/ui/magnetic-vector-grid';
 import { trackPreviewOpen } from '../lib/analytics';
 import './ExplorerPage.css';
 
@@ -1108,6 +1109,16 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                         compact={true}
                         soundEnabled={false}
                         variant={isDark ? 'obsidian-white' : 'porcelain-ink'}
+                      />
+                    </div>
+                  )}
+
+                  {comp.slug === 'magnetic-vector-grid' && (
+                    <div className="modui-card-preview-surface">
+                      <InteractiveMagneticVectorGrid
+                        compact={true}
+                        soundEnabled={false}
+                        variant={isDark ? 'cobalt-field' : 'porcelain-ink'}
                       />
                     </div>
                   )}

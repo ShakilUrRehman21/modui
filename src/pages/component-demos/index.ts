@@ -52,6 +52,7 @@ export const COMPONENT_DEMOS: Record<string, React.LazyExoticComponent<React.Com
   'cursor-spark-trail': React.lazy(() => import('./InteractiveCursorSparkTrailDemo')),
   'kinetic-border-card': React.lazy(() => import('./InteractiveKineticBorderCardDemo')),
   'liquid-text-morph': React.lazy(() => import('./InteractiveLiquidTextMorphDemo')),
+  'magnetic-vector-grid': React.lazy(() => import('./InteractiveMagneticVectorGridDemo')),
 };
 
 export default COMPONENT_DEMOS;
