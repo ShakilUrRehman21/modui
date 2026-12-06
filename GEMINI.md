@@ -92,7 +92,7 @@ The following candidates have been rejected by the user and **must never be prop
 - **Zero External Style Dependencies**: Pure standard CSS custom properties and native React 19 APIs. No Tailwind classes inside component source code.
 - **Zero External Audio Assets**: All acoustic haptics must use native Web Audio API oscillators.
 - **Naming Rule**: NEVER mention or use "ModUI 2.0" anywhere.
-- **Git Push Rule**: Never push to remote repository without explicit user command ("push").
+- **Git Push Rule**: Always push completed primitive commits to the remote repository (`git push`) without waiting for explicit approval.
 
 ## 4. Approved Queue for Future Primitives
 *(Empty queue — generate fresh candidates compliant with 75-item blacklist)*
