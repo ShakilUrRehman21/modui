@@ -82,7 +82,12 @@ The following candidates have been rejected by the user and **must never be prop
 73. Horizontal / Vertical Hover-Expand Gallery (`HoverExpandGallery`)
 74. Swinging 3D Physics Lanyard Badge (`InteractiveLanyardBadge`)
 75. Animated Sequencing CLI Terminal Runner (`InteractiveCliTerminalRunner`)
+76. Code Copy Block (`InteractiveCodeCopyBlock`), Billing Toggle (`InteractiveBillingToggle`), Media Lightbox (`InteractiveMediaLightbox`)
+77. Diff Viewer (`InteractiveDiffViewer`), Split Pane Layout (`InteractiveSplitPaneLayout`), Column Visibility Menu (`InteractiveColumnVisibilityMenu`)
+78. Kanban Swimlane (`InteractiveKanbanSwimlane`), JSON Schema Inspector (`InteractiveJsonSchemaInspector`), Step Onboarding Wizard (`InteractiveStepOnboardingWizard`)
+79. Comparison Curtain (`InteractiveComparisonCurtain`), Gravity Pill Stage (`InteractiveGravityPillStage`)
 - **Zero Repeat Rule**: Once a candidate is rejected or passed over in a batch, add it to the blacklist and NEVER propose or re-suggest it again.
+- **Caliber Rule**: Always inspect existing primitives in `src/components/ui/` and benchmark against **21st.dev**, **React Bits**, **Magic UI**, **Aceternity UI**, and **Skiper UI**. Every proposed component must combine real product/landing-page utility with signature tactile/kinetic craft — never suggest plain CRUD widgets, basic toggles, or duplicates of existing ModUI primitives.
 ## 3. Architecture & Project Constraints
 - **Zero External Style Dependencies**: Pure standard CSS custom properties and native React 19 APIs. No Tailwind classes inside component source code.
 - **Zero External Audio Assets**: All acoustic haptics must use native Web Audio API oscillators.
