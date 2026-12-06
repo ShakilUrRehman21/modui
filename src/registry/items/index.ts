@@ -47,6 +47,7 @@ import { cursorSparkTrailItem } from './cursor-spark-trail';
 import { kineticBorderCardItem } from './kinetic-border-card';
 import { liquidTextMorphItem } from './liquid-text-morph';
 import { magneticVectorGridItem } from './magnetic-vector-grid';
+import { rippleTileGridItem } from './ripple-tile-grid';
 
 export const allRegistryItems: ComponentRegistryItem[] = [
   animatedButtonItem,
@@ -97,4 +98,5 @@ export const allRegistryItems: ComponentRegistryItem[] = [
   kineticBorderCardItem,
   liquidTextMorphItem,
   magneticVectorGridItem,
+  rippleTileGridItem,
 ];

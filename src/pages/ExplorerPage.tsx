@@ -48,6 +48,7 @@ import { InteractiveCursorSparkTrail } from '../components/ui/cursor-spark-trail
 import { InteractiveKineticBorderCard } from '../components/ui/kinetic-border-card';
 import { InteractiveLiquidTextMorph } from '../components/ui/liquid-text-morph';
 import { InteractiveMagneticVectorGrid } from '../components/ui/magnetic-vector-grid';
+import { InteractiveRippleTileGrid } from '../components/ui/ripple-tile-grid';
 import { trackPreviewOpen } from '../lib/analytics';
 import './ExplorerPage.css';
 
@@ -1119,6 +1120,16 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                         compact={true}
                         soundEnabled={false}
                         variant={isDark ? 'cobalt-field' : 'porcelain-ink'}
+                      />
+                    </div>
+                  )}
+
+                  {comp.slug === 'ripple-tile-grid' && (
+                    <div className="modui-card-preview-surface">
+                      <InteractiveRippleTileGrid
+                        compact={true}
+                        soundEnabled={false}
+                        variant={isDark ? 'cobalt-grid' : 'porcelain-ink'}
                       />
                     </div>
                   )}
