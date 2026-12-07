@@ -207,7 +207,8 @@
   border: 1px solid var(--border-default);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
-  transform-style: preserve-3d;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
   transition:
     transform 520ms var(--ease-out-expo),
     box-shadow 520ms var(--ease-out-expo),
@@ -244,6 +245,7 @@
 .modui-card-preview-stage {
   position: relative;
   height: 216px;
+  contain: layout paint style;
   display: flex;
   align-items: center;
   justify-content: center;

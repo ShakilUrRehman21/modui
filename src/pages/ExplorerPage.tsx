@@ -59,6 +59,31 @@ interface ExplorerPageProps {
   theme?: 'light' | 'dark';
 }
 
+function LazyPreviewStage({ children }: { children: React.ReactNode }) {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: '220px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={stageRef} className="modui-card-preview-stage">
+      {inView ? children : null}
+    </div>
+  );
+}
+
 export const ExplorerPage: React.FC<ExplorerPageProps> = ({
   initialCategory,
   onNavigate,
@@ -250,8 +275,8 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
               >
                 <div className="modui-card-glare" aria-hidden="true" />
 
-                {/* 1. Hero Live Component Preview Canvas */}
-                <div className="modui-card-preview-stage">
+                {/* 1. Hero Live Component Preview Canvas (viewport-virtualized) */}
+                <LazyPreviewStage>
                   {comp.slug === 'animated-button' && (
                     <div className="modui-card-preview-viewport">
                       <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center' }}>
@@ -1176,7 +1201,7 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                       />
                     </div>
                   )}
-                </div>
+                </LazyPreviewStage>
 
                 {/* 2. Structured Card Information */}
                 <div className="modui-card-content">
