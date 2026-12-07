@@ -48,6 +48,7 @@ import { kineticBorderCardItem } from './kinetic-border-card';
 import { liquidTextMorphItem } from './liquid-text-morph';
 import { magneticVectorGridItem } from './magnetic-vector-grid';
 import { rippleTileGridItem } from './ripple-tile-grid';
+import { focusCardGridItem } from './focus-card-grid';
 
 export const allRegistryItems: ComponentRegistryItem[] = [
   animatedButtonItem,
@@ -99,4 +100,5 @@ export const allRegistryItems: ComponentRegistryItem[] = [
   liquidTextMorphItem,
   magneticVectorGridItem,
   rippleTileGridItem,
+  focusCardGridItem,
 ];
