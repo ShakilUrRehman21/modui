@@ -49,6 +49,7 @@ import { InteractiveKineticBorderCard } from '../components/ui/kinetic-border-ca
 import { InteractiveLiquidTextMorph } from '../components/ui/liquid-text-morph';
 import { InteractiveMagneticVectorGrid } from '../components/ui/magnetic-vector-grid';
 import { InteractiveRippleTileGrid } from '../components/ui/ripple-tile-grid';
+import { InteractiveFocusCardGrid } from '../components/ui/focus-card-grid';
 import { trackPreviewOpen } from '../lib/analytics';
 import './ExplorerPage.css';
 
@@ -1130,6 +1131,16 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                         compact={true}
                         soundEnabled={false}
                         variant={isDark ? 'cobalt-grid' : 'porcelain-ink'}
+                      />
+                    </div>
+                  )}
+
+                  {comp.slug === 'focus-card-grid' && (
+                    <div className="modui-card-preview-surface">
+                      <InteractiveFocusCardGrid
+                        compact={true}
+                        soundEnabled={false}
+                        variant={isDark ? 'cobalt-focus' : 'porcelain-ink'}
                       />
                     </div>
                   )}

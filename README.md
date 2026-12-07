@@ -29,6 +29,7 @@
 
 | Component | Category | Highlights | Live Demo |
 | :--- | :--- | :--- | :--- |
+| **Interactive Focus Card Grid** | 3D & Interactive Showcase | Multi-card showcase grid with luminous focus isolation and sibling blur | [Open](https://modui.online/components/focus-card-grid) |
 | **Interactive Ripple Tile Grid** | 3D & Interactive Showcase | Tactile micro-tile mosaic with trailing hover glow and diamond shockwaves | [Open](https://modui.online/components/ripple-tile-grid) |
 | **Interactive Magnetic Vector Grid** | 3D & Interactive Showcase | Cursor-tracking HTML5 Canvas vector matrix with radial shockwaves | [Open](https://modui.online/components/magnetic-vector-grid) |
 | **Interactive Liquid Text Morph** | Typography & Motion | Hover-triggered SVG threshold cross-dissolve where words melt and reform | [Open](https://modui.online/components/liquid-text-morph) |
@@ -41,7 +42,7 @@
 | **Interactive Signature Pad** | Buttons & Actions | Velocity-sensitive calligraphic ink canvas with SVG/PNG export | [Open](https://modui.online/components/interactive-signature-pad) |
 | **Cylindrical Carousel** | 3D & Showcase | 3D cylindrical perspective stage with drag inertia and autoplay | [Open](https://modui.online/components/cylindrical-carousel) |
 
-> Browse the full catalog of **49 primitives** at **[modui.online/components](https://modui.online/components)**.
+> Browse the full catalog of **50 primitives** at **[modui.online/components](https://modui.online/components)**.
 
 ---
 
