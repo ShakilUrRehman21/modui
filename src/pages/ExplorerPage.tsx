@@ -50,6 +50,7 @@ import { InteractiveLiquidTextMorph } from '../components/ui/liquid-text-morph';
 import { InteractiveMagneticVectorGrid } from '../components/ui/magnetic-vector-grid';
 import { InteractiveRippleTileGrid } from '../components/ui/ripple-tile-grid';
 import { InteractiveFocusCardGrid } from '../components/ui/focus-card-grid';
+import { InteractiveTrueFocusText } from '../components/ui/true-focus-text';
 import { trackPreviewOpen } from '../lib/analytics';
 import './ExplorerPage.css';
 
@@ -1166,6 +1167,16 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                         compact={true}
                         soundEnabled={false}
                         variant={isDark ? 'cobalt-focus' : 'porcelain-ink'}
+                      />
+                    </div>
+                  )}
+
+                  {comp.slug === 'true-focus-text' && (
+                    <div className="modui-card-preview-surface">
+                      <InteractiveTrueFocusText
+                        compact={true}
+                        soundEnabled={false}
+                        variant={isDark ? 'cobalt-reticle' : 'porcelain-ink'}
                       />
                     </div>
                   )}

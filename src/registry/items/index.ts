@@ -49,6 +49,7 @@ import { liquidTextMorphItem } from './liquid-text-morph';
 import { magneticVectorGridItem } from './magnetic-vector-grid';
 import { rippleTileGridItem } from './ripple-tile-grid';
 import { focusCardGridItem } from './focus-card-grid';
+import { trueFocusTextItem } from './true-focus-text';
 
 export const allRegistryItems: ComponentRegistryItem[] = [
   animatedButtonItem,
@@ -101,4 +102,5 @@ export const allRegistryItems: ComponentRegistryItem[] = [
   magneticVectorGridItem,
   rippleTileGridItem,
   focusCardGridItem,
+  trueFocusTextItem,
 ];
