@@ -55,6 +55,7 @@ export const COMPONENT_DEMOS: Record<string, React.LazyExoticComponent<React.Com
   'magnetic-vector-grid': React.lazy(() => import('./InteractiveMagneticVectorGridDemo')),
   'ripple-tile-grid': React.lazy(() => import('./InteractiveRippleTileGridDemo')),
   'focus-card-grid': React.lazy(() => import('./InteractiveFocusCardGridDemo')),
+  'true-focus-text': React.lazy(() => import('./InteractiveTrueFocusTextDemo')),
 };
 
 export default COMPONENT_DEMOS;
