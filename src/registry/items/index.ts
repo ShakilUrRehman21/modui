@@ -50,6 +50,7 @@ import { magneticVectorGridItem } from './magnetic-vector-grid';
 import { rippleTileGridItem } from './ripple-tile-grid';
 import { focusCardGridItem } from './focus-card-grid';
 import { trueFocusTextItem } from './true-focus-text';
+import { unfoldShowcase3dItem } from './unfold-showcase-3d';
 
 export const allRegistryItems: ComponentRegistryItem[] = [
   animatedButtonItem,
@@ -103,4 +104,5 @@ export const allRegistryItems: ComponentRegistryItem[] = [
   rippleTileGridItem,
   focusCardGridItem,
   trueFocusTextItem,
+  unfoldShowcase3dItem,
 ];

@@ -1,0 +1,191 @@
+/* ==========================================================================
+   Interactive3DUnfoldShowcase — Isometric 3D unfolding product showcase frame
+   Pure standard CSS custom properties; zero external runtime dependencies.
+   ========================================================================== */
+
+.unfold-showcase-stage {
+  --us3d-bg: #08090d;
+  --us3d-frame-bg: linear-gradient(160deg, #151620, #0c0d12);
+  --us3d-tile-bg: rgba(255, 255, 255, 0.03);
+  --us3d-border: rgba(92, 124, 255, 0.45);
+  --us3d-tile-border: rgba(255, 255, 255, 0.12);
+  --us3d-accent: #5c7cff;
+  --us3d-ok: #34d399;
+  --us3d-text: #f4f4f6;
+  --us3d-muted: #8e8e9a;
+
+  position: relative;
+  width: 100%;
+  height: 310px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: radial-gradient(
+    circle at 50% 15%,
+    rgba(92, 124, 255, 0.14),
+    var(--us3d-bg) 72%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  perspective: 1100px;
+  overflow: hidden;
+  cursor: ns-resize;
+  user-select: none;
+  outline: none;
+}
+
+.unfold-showcase-stage:focus-visible {
+  border-color: var(--us3d-accent);
+  box-shadow: 0 0 0 3px rgba(92, 124, 255, 0.28);
+}
+
+.us3d--compact {
+  height: 164px;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.us3d--emerald-matrix {
+  --us3d-border: rgba(52, 211, 153, 0.45);
+  --us3d-accent: #34d399;
+  background: radial-gradient(
+    circle at 50% 15%,
+    rgba(52, 211, 153, 0.14),
+    var(--us3d-bg) 72%
+  );
+}
+
+.us3d--obsidian-silver {
+  --us3d-border: rgba(228, 228, 231, 0.35);
+  --us3d-accent: #e4e4e7;
+  background: radial-gradient(
+    circle at 50% 15%,
+    rgba(255, 255, 255, 0.08),
+    var(--us3d-bg) 72%
+  );
+}
+
+.us3d--porcelain-ink {
+  --us3d-bg: #f1f5f9;
+  --us3d-frame-bg: linear-gradient(160deg, #ffffff, #f8fafc);
+  --us3d-tile-bg: rgba(15, 23, 42, 0.03);
+  --us3d-border: rgba(37, 99, 235, 0.32);
+  --us3d-tile-border: rgba(15, 23, 42, 0.12);
+  --us3d-accent: #2563eb;
+  --us3d-ok: #059669;
+  --us3d-text: #0f172a;
+  --us3d-muted: #475569;
+  background: radial-gradient(
+    circle at 50% 15%,
+    rgba(37, 99, 235, 0.1),
+    var(--us3d-bg) 75%
+  );
+}
+
+.us3d-frame {
+  width: 100%;
+  max-width: 560px;
+  height: 214px;
+  border-radius: 12px;
+  border: 1px solid var(--us3d-border);
+  background: var(--us3d-frame-bg);
+  padding: 18px;
+  box-shadow: 0 30px 60px -22px rgba(0, 0, 0, 0.85);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 14px;
+  will-change: transform;
+}
+
+.us3d--compact .us3d-frame {
+  height: 118px;
+  padding: 10px 12px;
+  gap: 8px;
+  border-radius: 9px;
+}
+
+.us3d-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.us3d-title {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--us3d-accent);
+}
+
+.us3d-status {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  color: var(--us3d-ok);
+}
+
+.us3d--compact .us3d-title,
+.us3d--compact .us3d-status {
+  font-size: 9.5px;
+}
+
+.us3d-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.us3d--compact .us3d-grid {
+  gap: 6px;
+}
+
+.us3d-tile {
+  background: var(--us3d-tile-bg);
+  border: 1px solid var(--us3d-tile-border);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.us3d--compact .us3d-tile {
+  padding: 7px 8px;
+  border-radius: 6px;
+}
+
+.us3d-label {
+  font-size: 11px;
+  color: var(--us3d-muted);
+}
+
+.us3d-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--us3d-text);
+  letter-spacing: -0.02em;
+}
+
+.us3d-value--ok {
+  color: var(--us3d-ok);
+}
+
+.us3d--compact .us3d-label {
+  font-size: 9px;
+}
+
+.us3d--compact .us3d-value {
+  font-size: 13px;
+}
+
+.us3d-body {
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .us3d-frame {
+    transform: none !important;
+  }
+}
