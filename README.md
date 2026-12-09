@@ -29,6 +29,7 @@
 
 | Component | Category | Highlights | Live Demo |
 | :--- | :--- | :--- | :--- |
+| **Interactive 3D Unfold Showcase** | 3D & Interactive Showcase | Isometric 3D console frame that unfolds flat with spring damping on scrub/wheel | [Open](https://modui.online/components/unfold-showcase-3d) |
 | **Interactive True Focus Text** | Typography & Motion | Corner-bracket focus reticle that glides between words with blur isolation | [Open](https://modui.online/components/true-focus-text) |
 | **Interactive Focus Card Grid** | 3D & Interactive Showcase | Multi-card showcase grid with luminous focus isolation and sibling blur | [Open](https://modui.online/components/focus-card-grid) |
 | **Interactive Ripple Tile Grid** | 3D & Interactive Showcase | Tactile micro-tile mosaic with trailing hover glow and diamond shockwaves | [Open](https://modui.online/components/ripple-tile-grid) |
@@ -43,7 +44,7 @@
 | **Interactive Signature Pad** | Buttons & Actions | Velocity-sensitive calligraphic ink canvas with SVG/PNG export | [Open](https://modui.online/components/interactive-signature-pad) |
 | **Cylindrical Carousel** | 3D & Showcase | 3D cylindrical perspective stage with drag inertia and autoplay | [Open](https://modui.online/components/cylindrical-carousel) |
 
-> Browse the full catalog of **51 primitives** at **[modui.online/components](https://modui.online/components)**.
+> Browse the full catalog of **52 primitives** at **[modui.online/components](https://modui.online/components)**.
 
 ---
 
