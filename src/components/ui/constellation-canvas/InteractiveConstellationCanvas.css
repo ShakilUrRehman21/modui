@@ -1,0 +1,90 @@
+/* ==========================================================================
+   InteractiveConstellationCanvas — 60fps geometric node constellation mesh
+   Pure standard CSS custom properties; zero external runtime dependencies.
+   ========================================================================== */
+
+.constellation-canvas-stage {
+  --ccs-bg: #07080b;
+  --ccs-border: rgba(255, 255, 255, 0.1);
+  --ccs-accent: #5c7cff;
+  --ccs-text: #f4f4f6;
+
+  position: relative;
+  width: 100%;
+  height: 280px;
+  border-radius: 12px;
+  border: 1px solid var(--ccs-border);
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(92, 124, 255, 0.1),
+    var(--ccs-bg) 72%
+  );
+  overflow: hidden;
+  cursor: crosshair;
+  user-select: none;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.constellation-canvas-stage:focus-visible {
+  border-color: var(--ccs-accent);
+  box-shadow: 0 0 0 3px rgba(92, 124, 255, 0.28);
+}
+
+.ccs--compact {
+  height: 156px;
+  border-radius: 8px;
+}
+
+.ccs--emerald-mesh {
+  --ccs-accent: #34d399;
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(52, 211, 153, 0.1),
+    var(--ccs-bg) 72%
+  );
+}
+
+.ccs--obsidian-silver {
+  --ccs-accent: #e4e4e7;
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(255, 255, 255, 0.08),
+    var(--ccs-bg) 72%
+  );
+}
+
+.ccs--porcelain-ink {
+  --ccs-bg: #f8fafc;
+  --ccs-border: rgba(15, 23, 42, 0.12);
+  --ccs-accent: #2563eb;
+  --ccs-text: #0f172a;
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(37, 99, 235, 0.08),
+    var(--ccs-bg) 75%
+  );
+}
+
+.ccs-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ccs-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px;
+  color: var(--ccs-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .constellation-canvas-stage {
+    transition: none;
+  }
+}
