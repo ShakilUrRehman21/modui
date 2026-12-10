@@ -52,6 +52,8 @@ import { InteractiveRippleTileGrid } from '../components/ui/ripple-tile-grid';
 import { InteractiveFocusCardGrid } from '../components/ui/focus-card-grid';
 import { InteractiveTrueFocusText } from '../components/ui/true-focus-text';
 import { Interactive3DUnfoldShowcase } from '../components/ui/unfold-showcase-3d';
+import { InteractiveStickyFeatureReveal } from '../components/ui/sticky-feature-reveal';
+import { InteractiveConstellationCanvas } from '../components/ui/constellation-canvas';
 import { trackPreviewOpen } from '../lib/analytics';
 import './ExplorerPage.css';
 
@@ -1188,6 +1190,26 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                         compact={true}
                         soundEnabled={false}
                         variant={isDark ? 'cobalt-console' : 'porcelain-ink'}
+                      />
+                    </div>
+                  )}
+
+                  {comp.slug === 'sticky-feature-reveal' && (
+                    <div className="modui-card-preview-surface" style={{ padding: '12px' }}>
+                      <InteractiveStickyFeatureReveal
+                        compact={true}
+                        soundEnabled={false}
+                        variant={isDark ? 'cobalt-rail' : 'porcelain-ink'}
+                      />
+                    </div>
+                  )}
+
+                  {comp.slug === 'constellation-canvas' && (
+                    <div className="modui-card-preview-surface">
+                      <InteractiveConstellationCanvas
+                        compact={true}
+                        soundEnabled={false}
+                        variant={isDark ? 'cobalt-mesh' : 'porcelain-ink'}
                       />
                     </div>
                   )}

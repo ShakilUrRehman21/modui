@@ -57,6 +57,8 @@ export const COMPONENT_DEMOS: Record<string, React.LazyExoticComponent<React.Com
   'focus-card-grid': React.lazy(() => import('./InteractiveFocusCardGridDemo')),
   'true-focus-text': React.lazy(() => import('./InteractiveTrueFocusTextDemo')),
   'unfold-showcase-3d': React.lazy(() => import('./Interactive3DUnfoldShowcaseDemo')),
+  'sticky-feature-reveal': React.lazy(() => import('./InteractiveStickyFeatureRevealDemo')),
+  'constellation-canvas': React.lazy(() => import('./InteractiveConstellationCanvasDemo')),
 };
 
 export default COMPONENT_DEMOS;

@@ -51,6 +51,8 @@ import { rippleTileGridItem } from './ripple-tile-grid';
 import { focusCardGridItem } from './focus-card-grid';
 import { trueFocusTextItem } from './true-focus-text';
 import { unfoldShowcase3dItem } from './unfold-showcase-3d';
+import { stickyFeatureRevealItem } from './sticky-feature-reveal';
+import { constellationCanvasItem } from './constellation-canvas';
 
 export const allRegistryItems: ComponentRegistryItem[] = [
   animatedButtonItem,
@@ -105,4 +107,6 @@ export const allRegistryItems: ComponentRegistryItem[] = [
   focusCardGridItem,
   trueFocusTextItem,
   unfoldShowcase3dItem,
+  stickyFeatureRevealItem,
+  constellationCanvasItem,
 ];
