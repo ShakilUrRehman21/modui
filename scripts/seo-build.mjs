@@ -271,7 +271,7 @@ const routes = buildRoutes(components);
 const today = new Date().toISOString().slice(0, 10);
 
 for (const route of routes) {
-  const out = route.path === '/' ? join(DIST, 'index.html') : join(DIST, route.path.slice(1), 'index.html');
+  const out = route.path === '/' ? join(DIST, 'index.html') : join(DIST, `${route.path.slice(1)}.html`);
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, renderRoute(shell, route), 'utf8');
 }
