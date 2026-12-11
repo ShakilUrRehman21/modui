@@ -54,6 +54,7 @@ import { InteractiveTrueFocusText } from '../components/ui/true-focus-text';
 import { Interactive3DUnfoldShowcase } from '../components/ui/unfold-showcase-3d';
 import { InteractiveStickyFeatureReveal } from '../components/ui/sticky-feature-reveal';
 import { InteractiveConstellationCanvas } from '../components/ui/constellation-canvas';
+import { InteractiveFloatingTestimonialStack } from '../components/ui/floating-testimonial-stack';
 import { trackPreviewOpen } from '../lib/analytics';
 import './ExplorerPage.css';
 
@@ -1210,6 +1211,16 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                         compact={true}
                         soundEnabled={false}
                         variant={isDark ? 'cobalt-mesh' : 'porcelain-ink'}
+                      />
+                    </div>
+                  )}
+
+                  {comp.slug === 'floating-testimonial-stack' && (
+                    <div className="modui-card-preview-surface" style={{ padding: '14px' }}>
+                      <InteractiveFloatingTestimonialStack
+                        compact={true}
+                        soundEnabled={false}
+                        variant={isDark ? 'cobalt-deck' : 'porcelain-ink'}
                       />
                     </div>
                   )}

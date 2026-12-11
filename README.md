@@ -29,6 +29,7 @@
 
 | Component | Category | Highlights | Live Demo |
 | :--- | :--- | :--- | :--- |
+| **Interactive Floating Testimonial Stack** | 3D & Interactive Showcase | Spring-fanned portrait card deck paired with live quote and attribution switching | [Open](https://modui.online/components/floating-testimonial-stack) |
 | **Interactive Constellation Canvas** | 3D & Interactive Showcase | 60fps HTML5 Canvas geometric constellation with cursor filaments and click bursts | [Open](https://modui.online/components/constellation-canvas) |
 | **Interactive Sticky Feature Reveal** | 3D & Interactive Showcase | Split-pane walkthrough with sliding rail indicator synced to live preview | [Open](https://modui.online/components/sticky-feature-reveal) |
 | **Interactive 3D Unfold Showcase** | 3D & Interactive Showcase | Isometric 3D console frame that unfolds flat with spring damping on scrub/wheel | [Open](https://modui.online/components/unfold-showcase-3d) |
@@ -46,7 +47,7 @@
 | **Interactive Signature Pad** | Buttons & Actions | Velocity-sensitive calligraphic ink canvas with SVG/PNG export | [Open](https://modui.online/components/interactive-signature-pad) |
 | **Cylindrical Carousel** | 3D & Showcase | 3D cylindrical perspective stage with drag inertia and autoplay | [Open](https://modui.online/components/cylindrical-carousel) |
 
-> Browse the full catalog of **54 primitives** at **[modui.online/components](https://modui.online/components)**.
+> Browse the full catalog of **55 primitives** at **[modui.online/components](https://modui.online/components)**.
 
 ---
 
