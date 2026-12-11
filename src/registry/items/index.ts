@@ -53,6 +53,7 @@ import { trueFocusTextItem } from './true-focus-text';
 import { unfoldShowcase3dItem } from './unfold-showcase-3d';
 import { stickyFeatureRevealItem } from './sticky-feature-reveal';
 import { constellationCanvasItem } from './constellation-canvas';
+import { floatingTestimonialStackItem } from './floating-testimonial-stack';
 
 export const allRegistryItems: ComponentRegistryItem[] = [
   animatedButtonItem,
@@ -109,4 +110,5 @@ export const allRegistryItems: ComponentRegistryItem[] = [
   unfoldShowcase3dItem,
   stickyFeatureRevealItem,
   constellationCanvasItem,
+  floatingTestimonialStackItem,
 ];

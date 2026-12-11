@@ -59,6 +59,7 @@ export const COMPONENT_DEMOS: Record<string, React.LazyExoticComponent<React.Com
   'unfold-showcase-3d': React.lazy(() => import('./Interactive3DUnfoldShowcaseDemo')),
   'sticky-feature-reveal': React.lazy(() => import('./InteractiveStickyFeatureRevealDemo')),
   'constellation-canvas': React.lazy(() => import('./InteractiveConstellationCanvasDemo')),
+  'floating-testimonial-stack': React.lazy(() => import('./InteractiveFloatingTestimonialStackDemo')),
 };
 
 export default COMPONENT_DEMOS;

@@ -86,8 +86,10 @@ The following candidates have been rejected by the user and **must never be prop
 77. Diff Viewer (`InteractiveDiffViewer`), Split Pane Layout (`InteractiveSplitPaneLayout`), Column Visibility Menu (`InteractiveColumnVisibilityMenu`)
 78. Kanban Swimlane (`InteractiveKanbanSwimlane`), JSON Schema Inspector (`InteractiveJsonSchemaInspector`), Step Onboarding Wizard (`InteractiveStepOnboardingWizard`)
 79. Comparison Curtain (`InteractiveComparisonCurtain`), Gravity Pill Stage (`InteractiveGravityPillStage`)
+80. Particle Scatter Text (`InteractiveParticleScatterText`), Vanish Prompt Input (`InteractiveVanishPromptInput`), Elastic Wobble Card (`InteractiveElasticWobbleCard`), Contrast Scrub Text (`InteractiveContrastScrubText`)
 - **Zero Repeat Rule**: Once a candidate is rejected or passed over in a batch, add it to the blacklist and NEVER propose or re-suggest it again.
 - **Caliber Rule**: Always inspect existing primitives in `src/components/ui/` and benchmark against **21st.dev**, **React Bits**, **Magic UI**, **Aceternity UI**, and **Skiper UI**. Every proposed component must combine real product/landing-page utility with signature tactile/kinetic craft — never suggest plain CRUD widgets, basic toggles, or duplicates of existing ModUI primitives.
+- **First-Shot Flagship Rule**: Never present barebones or half-baked previews expecting the user to ask for refinements. Deliver full multi-layered polish (60fps spring damping, ambient depth, spotlight/rim lighting, and crisp UI framing) on the very first preview.
 ## 3. Architecture & Project Constraints
 - **Zero External Style Dependencies**: Pure standard CSS custom properties and native React 19 APIs. No Tailwind classes inside component source code.
 - **Zero External Audio Assets**: All acoustic haptics must use native Web Audio API oscillators.
