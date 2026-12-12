@@ -60,6 +60,7 @@ export const COMPONENT_DEMOS: Record<string, React.LazyExoticComponent<React.Com
   'sticky-feature-reveal': React.lazy(() => import('./InteractiveStickyFeatureRevealDemo')),
   'constellation-canvas': React.lazy(() => import('./InteractiveConstellationCanvasDemo')),
   'floating-testimonial-stack': React.lazy(() => import('./InteractiveFloatingTestimonialStackDemo')),
+  'fluid-ink-simulation': React.lazy(() => import('./InteractiveFluidInkSimulationDemo')),
 };
 
 export default COMPONENT_DEMOS;

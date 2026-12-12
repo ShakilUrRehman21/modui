@@ -54,6 +54,7 @@ import { unfoldShowcase3dItem } from './unfold-showcase-3d';
 import { stickyFeatureRevealItem } from './sticky-feature-reveal';
 import { constellationCanvasItem } from './constellation-canvas';
 import { floatingTestimonialStackItem } from './floating-testimonial-stack';
+import { fluidInkSimulationItem } from './fluid-ink-simulation';
 
 export const allRegistryItems: ComponentRegistryItem[] = [
   animatedButtonItem,
@@ -111,4 +112,5 @@ export const allRegistryItems: ComponentRegistryItem[] = [
   stickyFeatureRevealItem,
   constellationCanvasItem,
   floatingTestimonialStackItem,
+  fluidInkSimulationItem,
 ];

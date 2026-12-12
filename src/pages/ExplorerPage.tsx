@@ -55,6 +55,7 @@ import { Interactive3DUnfoldShowcase } from '../components/ui/unfold-showcase-3d
 import { InteractiveStickyFeatureReveal } from '../components/ui/sticky-feature-reveal';
 import { InteractiveConstellationCanvas } from '../components/ui/constellation-canvas';
 import { InteractiveFloatingTestimonialStack } from '../components/ui/floating-testimonial-stack';
+import { InteractiveFluidInkSimulation } from '../components/ui/fluid-ink-simulation';
 import { trackPreviewOpen } from '../lib/analytics';
 import './ExplorerPage.css';
 
@@ -1221,6 +1222,17 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                         compact={true}
                         soundEnabled={false}
                         variant={isDark ? 'cobalt-deck' : 'porcelain-ink'}
+                      />
+                    </div>
+                  )}
+
+                  {comp.slug === 'fluid-ink-simulation' && (
+                    <div className="modui-card-preview-surface">
+                      <InteractiveFluidInkSimulation
+                        compact={true}
+                        density="airy-light"
+                        soundEnabled={false}
+                        variant={isDark ? 'cobalt-mist' : 'porcelain-ink'}
                       />
                     </div>
                   )}
