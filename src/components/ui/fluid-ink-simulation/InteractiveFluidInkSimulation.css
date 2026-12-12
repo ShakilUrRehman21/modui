@@ -1,0 +1,73 @@
+/* ==========================================================================
+   InteractiveFluidInkSimulation — Airy velocity-driven fluid ink wisps
+   Pure standard CSS custom properties; zero external runtime dependencies.
+   ========================================================================== */
+
+.fluid-ink-simulation {
+  --fis-bg: #06070b;
+  --fis-border: rgba(255, 255, 255, 0.1);
+  --fis-accent: #5c7cff;
+  --fis-text: #f4f4f6;
+
+  position: relative;
+  width: 100%;
+  height: 320px;
+  border-radius: 12px;
+  border: 1px solid var(--fis-border);
+  background: var(--fis-bg);
+  overflow: hidden;
+  cursor: crosshair;
+  user-select: none;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.fluid-ink-simulation:focus-visible {
+  border-color: var(--fis-accent);
+  box-shadow: 0 0 0 3px rgba(92, 124, 255, 0.28);
+}
+
+.fis--compact {
+  height: 156px;
+  border-radius: 8px;
+}
+
+.fis--emerald-aurora {
+  --fis-bg: #06090a;
+  --fis-accent: #34d399;
+}
+
+.fis--obsidian-silver {
+  --fis-bg: #09090b;
+  --fis-accent: #e4e4e7;
+}
+
+.fis--porcelain-ink {
+  --fis-bg: #f8fafc;
+  --fis-border: rgba(15, 23, 42, 0.12);
+  --fis-accent: #2563eb;
+  --fis-text: #0f172a;
+}
+
+.fis-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fis-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px;
+  color: var(--fis-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fluid-ink-simulation {
+    transition: none;
+  }
+}
