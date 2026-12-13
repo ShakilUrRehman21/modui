@@ -1,0 +1,90 @@
+/* ==========================================================================
+   Interactive3DDotWaveField — 3D perspective undulating node wave ocean
+   Pure standard CSS custom properties; zero external runtime dependencies.
+   ========================================================================== */
+
+.dot-wave-field {
+  --dwf-bg: #050609;
+  --dwf-border: rgba(255, 255, 255, 0.1);
+  --dwf-accent: #5c7cff;
+  --dwf-text: #f4f4f6;
+
+  position: relative;
+  width: 100%;
+  height: 310px;
+  border-radius: 12px;
+  border: 1px solid var(--dwf-border);
+  background: radial-gradient(
+    circle at 50% 25%,
+    rgba(92, 124, 255, 0.1),
+    var(--dwf-bg) 75%
+  );
+  overflow: hidden;
+  cursor: crosshair;
+  user-select: none;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.dot-wave-field:focus-visible {
+  border-color: var(--dwf-accent);
+  box-shadow: 0 0 0 3px rgba(92, 124, 255, 0.28);
+}
+
+.dwf--compact {
+  height: 156px;
+  border-radius: 8px;
+}
+
+.dwf--emerald-lagoon {
+  --dwf-accent: #34d399;
+  background: radial-gradient(
+    circle at 50% 25%,
+    rgba(52, 211, 153, 0.1),
+    var(--dwf-bg) 75%
+  );
+}
+
+.dwf--obsidian-silver {
+  --dwf-accent: #e4e4e7;
+  background: radial-gradient(
+    circle at 50% 25%,
+    rgba(255, 255, 255, 0.08),
+    var(--dwf-bg) 75%
+  );
+}
+
+.dwf--porcelain-ink {
+  --dwf-bg: #f8fafc;
+  --dwf-border: rgba(15, 23, 42, 0.12);
+  --dwf-accent: #2563eb;
+  --dwf-text: #0f172a;
+  background: radial-gradient(
+    circle at 50% 25%,
+    rgba(37, 99, 235, 0.08),
+    var(--dwf-bg) 75%
+  );
+}
+
+.dwf-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.dwf-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px;
+  color: var(--dwf-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot-wave-field {
+    transition: none;
+  }
+}

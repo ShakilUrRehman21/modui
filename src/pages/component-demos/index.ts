@@ -61,6 +61,7 @@ export const COMPONENT_DEMOS: Record<string, React.LazyExoticComponent<React.Com
   'constellation-canvas': React.lazy(() => import('./InteractiveConstellationCanvasDemo')),
   'floating-testimonial-stack': React.lazy(() => import('./InteractiveFloatingTestimonialStackDemo')),
   'fluid-ink-simulation': React.lazy(() => import('./InteractiveFluidInkSimulationDemo')),
+  'dot-wave-field': React.lazy(() => import('./Interactive3DDotWaveFieldDemo')),
 };
 
 export default COMPONENT_DEMOS;

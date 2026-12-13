@@ -55,6 +55,7 @@ import { stickyFeatureRevealItem } from './sticky-feature-reveal';
 import { constellationCanvasItem } from './constellation-canvas';
 import { floatingTestimonialStackItem } from './floating-testimonial-stack';
 import { fluidInkSimulationItem } from './fluid-ink-simulation';
+import { dotWaveFieldItem } from './dot-wave-field';
 
 export const allRegistryItems: ComponentRegistryItem[] = [
   animatedButtonItem,
@@ -113,4 +114,5 @@ export const allRegistryItems: ComponentRegistryItem[] = [
   constellationCanvasItem,
   floatingTestimonialStackItem,
   fluidInkSimulationItem,
+  dotWaveFieldItem,
 ];
