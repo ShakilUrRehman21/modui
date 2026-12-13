@@ -56,6 +56,7 @@ import { InteractiveStickyFeatureReveal } from '../components/ui/sticky-feature-
 import { InteractiveConstellationCanvas } from '../components/ui/constellation-canvas';
 import { InteractiveFloatingTestimonialStack } from '../components/ui/floating-testimonial-stack';
 import { InteractiveFluidInkSimulation } from '../components/ui/fluid-ink-simulation';
+import { Interactive3DDotWaveField } from '../components/ui/dot-wave-field';
 import { trackPreviewOpen } from '../lib/analytics';
 import './ExplorerPage.css';
 
@@ -1233,6 +1234,17 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                         density="airy-light"
                         soundEnabled={false}
                         variant={isDark ? 'cobalt-mist' : 'porcelain-ink'}
+                      />
+                    </div>
+                  )}
+
+                  {comp.slug === 'dot-wave-field' && (
+                    <div className="modui-card-preview-surface">
+                      <Interactive3DDotWaveField
+                        compact={true}
+                        shape="ring"
+                        soundEnabled={false}
+                        variant={isDark ? 'cobalt-tide' : 'porcelain-ink'}
                       />
                     </div>
                   )}
