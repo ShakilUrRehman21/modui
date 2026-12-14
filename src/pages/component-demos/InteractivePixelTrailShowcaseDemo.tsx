@@ -1,21 +1,22 @@
 import React, { useRef, useState } from 'react';
 import {
-  InteractiveGooeyAuraHero,
-  type GooeyAuraVariant,
-  type InteractiveGooeyAuraHeroHandle,
-} from '../../components/ui/gooey-aura-hero';
+  InteractivePixelTrailShowcase,
+  type PixelTrailVariant,
+  type PixelTrailShape,
+  type InteractivePixelTrailShowcaseHandle,
+} from '../../components/ui/pixel-trail-showcase';
 
 export interface DemoProps {
   theme?: 'light' | 'dark';
 }
 
-export default function InteractiveGooeyAuraHeroDemo({ theme }: DemoProps) {
-  const [variant, setVariant] = useState<GooeyAuraVariant>('cobalt-aura');
-  const [blobCount, setBlobCount] = useState<number>(4);
-  const [stdDeviation, setStdDeviation] = useState<number>(16);
+export default function InteractivePixelTrailShowcaseDemo({ theme }: DemoProps) {
+  const [variant, setVariant] = useState<PixelTrailVariant>('cobalt-pixel');
+  const [shape, setShape] = useState<PixelTrailShape>('rounded');
+  const [pixelSize, setPixelSize] = useState<number>(24);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
-  const auraRef = useRef<InteractiveGooeyAuraHeroHandle>(null);
+  const trailRef = useRef<InteractivePixelTrailShowcaseHandle>(null);
 
   return (
     <>
@@ -31,17 +32,17 @@ export default function InteractiveGooeyAuraHeroDemo({ theme }: DemoProps) {
             alignItems: 'center',
           }}
         >
-          <InteractiveGooeyAuraHero
-            ref={auraRef}
+          <InteractivePixelTrailShowcase
+            ref={trailRef}
             variant={variant}
-            blobCount={blobCount}
-            stdDeviation={stdDeviation}
+            shape={shape}
+            pixelSize={pixelSize}
             soundEnabled={soundEnabled}
           />
 
           <div className="modui-stage-caption" style={{ marginTop: '1.25rem' }}>
             <div className="modui-stage-caption-hint" data-theme={theme}>
-              Glide cursor to merge metaballs &bull; Click or press Enter/Space to pulse
+              Move pointer to paint pixel trail &bull; Click or press Enter/Space to burst
             </div>
           </div>
         </div>
@@ -53,28 +54,28 @@ export default function InteractiveGooeyAuraHeroDemo({ theme }: DemoProps) {
           <select
             className="modui-control-select"
             value={variant}
-            onChange={(e) => setVariant(e.target.value as GooeyAuraVariant)}
+            onChange={(e) => setVariant(e.target.value as PixelTrailVariant)}
           >
-            <option value="cobalt-aura">Cobalt Aura</option>
-            <option value="emerald-aura">Emerald Aura</option>
+            <option value="cobalt-pixel">Cobalt Pixel</option>
+            <option value="emerald-matrix">Emerald Matrix</option>
             <option value="obsidian-silver">Obsidian Silver</option>
             <option value="porcelain-ink">Porcelain Ink</option>
           </select>
         </div>
 
         <div className="modui-control-group">
-          <label className="modui-control-label">Blobs ({blobCount})</label>
+          <label className="modui-control-label">Cell Shape</label>
           <div className="modui-control-buttons">
-            {[3, 4, 6].map((cnt) => (
+            {(['rounded', 'square', 'circle'] as PixelTrailShape[]).map((s) => (
               <button
-                key={cnt}
+                key={s}
                 type="button"
                 className={`modui-control-btn ${
-                  blobCount === cnt ? 'modui-control-btn--active' : ''
+                  shape === s ? 'modui-control-btn--active' : ''
                 }`}
-                onClick={() => setBlobCount(cnt)}
+                onClick={() => setShape(s)}
               >
-                {cnt}
+                {s.charAt(0).toUpperCase() + s.slice(1)}
               </button>
             ))}
           </div>
@@ -82,19 +83,19 @@ export default function InteractiveGooeyAuraHeroDemo({ theme }: DemoProps) {
 
         <div className="modui-control-group">
           <label className="modui-control-label">
-            Tension Blur ({stdDeviation}px)
+            Cell Size ({pixelSize}px)
           </label>
           <div className="modui-control-buttons">
-            {[10, 16, 22].map((blur) => (
+            {[18, 24, 34].map((sz) => (
               <button
-                key={blur}
+                key={sz}
                 type="button"
                 className={`modui-control-btn ${
-                  stdDeviation === blur ? 'modui-control-btn--active' : ''
+                  pixelSize === sz ? 'modui-control-btn--active' : ''
                 }`}
-                onClick={() => setStdDeviation(blur)}
+                onClick={() => setPixelSize(sz)}
               >
-                {blur}px
+                {sz}px
               </button>
             ))}
           </div>
@@ -106,9 +107,9 @@ export default function InteractiveGooeyAuraHeroDemo({ theme }: DemoProps) {
             <button
               type="button"
               className="modui-control-btn"
-              onClick={() => auraRef.current?.pulse()}
+              onClick={() => trailRef.current?.triggerBurst()}
             >
-              Trigger Pulse
+              Center Burst
             </button>
             <button
               type="button"

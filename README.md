@@ -29,7 +29,7 @@
 
 | Component | Category | Highlights | Live Demo |
 | :--- | :--- | :--- | :--- |
-| **Interactive Gooey Aura Hero** | 3D & Interactive Showcase | SVG metaball aura with surface-tension bridges and pointer attraction | [Open](https://modui.online/components/gooey-aura-hero) |
+| **Interactive Pixel Trail Showcase** | 3D & Interactive Showcase | Decaying rounded, square, or circular pixel trails with click bursts | [Open](https://modui.online/components/pixel-trail-showcase) |
 | **Interactive 3D Dot Wave Field** | 3D & Interactive Showcase | 3D undulating ocean of rings, dots, diamonds, or crosses with click sonar | [Open](https://modui.online/components/dot-wave-field) |
 | **Interactive Fluid Ink Simulation** | 3D & Interactive Showcase | Translucent airy-light fluid ink wisps with pointer swirl and click radial bursts | [Open](https://modui.online/components/fluid-ink-simulation) |
 | **Interactive Floating Testimonial Stack** | 3D & Interactive Showcase | Spring-fanned portrait card deck paired with live quote and attribution switching | [Open](https://modui.online/components/floating-testimonial-stack) |
