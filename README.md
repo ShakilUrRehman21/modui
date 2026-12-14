@@ -29,6 +29,7 @@
 
 | Component | Category | Highlights | Live Demo |
 | :--- | :--- | :--- | :--- |
+| **Interactive Gooey Aura Hero** | 3D & Interactive Showcase | SVG metaball aura with surface-tension bridges and pointer attraction | [Open](https://modui.online/components/gooey-aura-hero) |
 | **Interactive 3D Dot Wave Field** | 3D & Interactive Showcase | 3D undulating ocean of rings, dots, diamonds, or crosses with click sonar | [Open](https://modui.online/components/dot-wave-field) |
 | **Interactive Fluid Ink Simulation** | 3D & Interactive Showcase | Translucent airy-light fluid ink wisps with pointer swirl and click radial bursts | [Open](https://modui.online/components/fluid-ink-simulation) |
 | **Interactive Floating Testimonial Stack** | 3D & Interactive Showcase | Spring-fanned portrait card deck paired with live quote and attribution switching | [Open](https://modui.online/components/floating-testimonial-stack) |
@@ -49,7 +50,7 @@
 | **Interactive Signature Pad** | Buttons & Actions | Velocity-sensitive calligraphic ink canvas with SVG/PNG export | [Open](https://modui.online/components/interactive-signature-pad) |
 | **Cylindrical Carousel** | 3D & Showcase | 3D cylindrical perspective stage with drag inertia and autoplay | [Open](https://modui.online/components/cylindrical-carousel) |
 
-> Browse the full catalog of **57 primitives** at **[modui.online/components](https://modui.online/components)**.
+> Browse the full catalog of **58 primitives** at **[modui.online/components](https://modui.online/components)**.
 
 ---
 

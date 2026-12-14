@@ -57,6 +57,7 @@ import { InteractiveConstellationCanvas } from '../components/ui/constellation-c
 import { InteractiveFloatingTestimonialStack } from '../components/ui/floating-testimonial-stack';
 import { InteractiveFluidInkSimulation } from '../components/ui/fluid-ink-simulation';
 import { Interactive3DDotWaveField } from '../components/ui/dot-wave-field';
+import { InteractiveGooeyAuraHero } from '../components/ui/gooey-aura-hero';
 import { trackPreviewOpen } from '../lib/analytics';
 import './ExplorerPage.css';
 
@@ -1245,6 +1246,16 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                         shape="ring"
                         soundEnabled={false}
                         variant={isDark ? 'cobalt-tide' : 'porcelain-ink'}
+                      />
+                    </div>
+                  )}
+
+                  {comp.slug === 'gooey-aura-hero' && (
+                    <div className="modui-card-preview-surface">
+                      <InteractiveGooeyAuraHero
+                        compact={true}
+                        soundEnabled={false}
+                        variant={isDark ? 'cobalt-aura' : 'porcelain-ink'}
                       />
                     </div>
                   )}
