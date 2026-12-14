@@ -1,0 +1,117 @@
+/* ==========================================================================
+   InteractivePixelTrailShowcase — Decaying pixel-grid pointer trail showcase
+   Pure standard CSS custom properties; zero external runtime dependencies.
+   ========================================================================== */
+
+.pixel-trail-showcase {
+  --pts-bg: #07080c;
+  --pts-border: rgba(255, 255, 255, 0.1);
+  --pts-accent: #5c7cff;
+  --pts-text: #f4f4f6;
+  --pts-sub: #9ea4ba;
+
+  position: relative;
+  width: 100%;
+  height: 300px;
+  border-radius: 12px;
+  border: 1px solid var(--pts-border);
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(92, 124, 255, 0.1),
+    var(--pts-bg) 74%
+  );
+  overflow: hidden;
+  cursor: crosshair;
+  user-select: none;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.pixel-trail-showcase:focus-visible {
+  border-color: var(--pts-accent);
+  box-shadow: 0 0 0 3px rgba(92, 124, 255, 0.28);
+}
+
+.pts--compact {
+  height: 156px;
+  border-radius: 8px;
+}
+
+.pts--emerald-matrix {
+  --pts-accent: #34d399;
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(52, 211, 153, 0.1),
+    var(--pts-bg) 74%
+  );
+}
+
+.pts--obsidian-silver {
+  --pts-accent: #e4e4e7;
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(255, 255, 255, 0.08),
+    var(--pts-bg) 74%
+  );
+}
+
+.pts--porcelain-ink {
+  --pts-bg: #f8fafc;
+  --pts-border: rgba(15, 23, 42, 0.12);
+  --pts-accent: #2563eb;
+  --pts-text: #0f172a;
+  --pts-sub: #475569;
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(37, 99, 235, 0.08),
+    var(--pts-bg) 75%
+  );
+}
+
+.pts-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pts-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  pointer-events: none;
+}
+
+.pts--compact .pts-overlay {
+  padding: 12px;
+}
+
+.pts-title {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--pts-text);
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+.pts--compact .pts-title {
+  font-size: 16px;
+}
+
+.pts-sub {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--pts-sub);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-trail-showcase {
+    transition: none;
+  }
+}
