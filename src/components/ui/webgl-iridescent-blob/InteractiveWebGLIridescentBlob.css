@@ -1,0 +1,138 @@
+/* ==========================================================================
+   InteractiveWebGLIridescentBlob — Real-time Three.js GLSL Fresnel shader blob
+   Pure standard CSS custom properties; zero Tailwind utility classes.
+   ========================================================================== */
+
+.webgl-iridescent-blob {
+  --wib-bg: #07080c;
+  --wib-border: rgba(255, 255, 255, 0.1);
+  --wib-accent: #5c7cff;
+  --wib-accent-soft: rgba(92, 124, 255, 0.18);
+  --wib-text: #f4f4f6;
+  --wib-sub: #9ea4ba;
+
+  position: relative;
+  width: 100%;
+  height: 340px;
+  border-radius: 14px;
+  border: 1px solid var(--wib-border);
+  background: radial-gradient(
+    circle at 50% 42%,
+    var(--wib-accent-soft),
+    var(--wib-bg) 74%
+  );
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.webgl-iridescent-blob:active {
+  cursor: grabbing;
+}
+
+.webgl-iridescent-blob:focus-visible {
+  border-color: var(--wib-accent);
+  box-shadow: 0 0 0 3px rgba(92, 124, 255, 0.28);
+}
+
+.wib--compact {
+  height: 156px;
+  border-radius: 8px;
+}
+
+.wib--emerald-aurora {
+  --wib-accent: #34d399;
+  --wib-accent-soft: rgba(52, 211, 153, 0.16);
+}
+
+.wib--obsidian-chrome {
+  --wib-accent: #e4e4e7;
+  --wib-accent-soft: rgba(228, 228, 231, 0.12);
+}
+
+.wib--solar-amber {
+  --wib-accent: #f59e0b;
+  --wib-accent-soft: rgba(245, 158, 11, 0.16);
+}
+
+.wib-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.wib-stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.wib-fallback-orb {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 170px;
+  height: 170px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(255, 255, 255, 0.42),
+    var(--wib-accent) 44%,
+    rgba(10, 12, 20, 0.96) 82%
+  );
+  box-shadow:
+    0 0 48px var(--wib-accent-soft),
+    inset 0 0 24px rgba(255, 255, 255, 0.22);
+  pointer-events: none;
+}
+
+.wib--compact .wib-fallback-orb {
+  width: 96px;
+  height: 96px;
+}
+
+.wib-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  text-align: center;
+  padding: 20px 24px;
+  pointer-events: none;
+}
+
+.wib--compact .wib-overlay {
+  padding: 10px 12px;
+}
+
+.wib-title {
+  margin: 0;
+  font-size: clamp(18px, 2.5vw, 24px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--wib-text);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.65);
+}
+
+.wib--compact .wib-title {
+  font-size: 14px;
+}
+
+.wib-sub {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--wib-sub);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .webgl-iridescent-blob {
+    transition: none;
+  }
+}
