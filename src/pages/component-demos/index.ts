@@ -63,6 +63,7 @@ export const COMPONENT_DEMOS: Record<string, React.LazyExoticComponent<React.Com
   'fluid-ink-simulation': React.lazy(() => import('./InteractiveFluidInkSimulationDemo')),
   'dot-wave-field': React.lazy(() => import('./Interactive3DDotWaveFieldDemo')),
   'pixel-trail-showcase': React.lazy(() => import('./InteractivePixelTrailShowcaseDemo')),
+  'webgl-iridescent-blob': React.lazy(() => import('./InteractiveWebGLIridescentBlobDemo')),
 };
 
 export default COMPONENT_DEMOS;

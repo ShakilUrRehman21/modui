@@ -58,6 +58,7 @@ import { InteractiveFloatingTestimonialStack } from '../components/ui/floating-t
 import { InteractiveFluidInkSimulation } from '../components/ui/fluid-ink-simulation';
 import { Interactive3DDotWaveField } from '../components/ui/dot-wave-field';
 import { InteractivePixelTrailShowcase } from '../components/ui/pixel-trail-showcase';
+import { InteractiveWebGLIridescentBlob } from '../components/ui/webgl-iridescent-blob';
 import { trackPreviewOpen } from '../lib/analytics';
 import './ExplorerPage.css';
 
@@ -1256,6 +1257,16 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                         compact={true}
                         soundEnabled={false}
                         variant={isDark ? 'cobalt-pixel' : 'porcelain-ink'}
+                      />
+                    </div>
+                  )}
+
+                  {comp.slug === 'webgl-iridescent-blob' && (
+                    <div className="modui-card-preview-surface">
+                      <InteractiveWebGLIridescentBlob
+                        compact={true}
+                        soundEnabled={false}
+                        variant="cobalt-prism"
                       />
                     </div>
                   )}

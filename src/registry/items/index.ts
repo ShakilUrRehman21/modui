@@ -57,6 +57,7 @@ import { floatingTestimonialStackItem } from './floating-testimonial-stack';
 import { fluidInkSimulationItem } from './fluid-ink-simulation';
 import { dotWaveFieldItem } from './dot-wave-field';
 import { pixelTrailShowcaseItem } from './pixel-trail-showcase';
+import { webglIridescentBlobItem } from './webgl-iridescent-blob';
 
 export const allRegistryItems: ComponentRegistryItem[] = [
   animatedButtonItem,
@@ -117,4 +118,5 @@ export const allRegistryItems: ComponentRegistryItem[] = [
   fluidInkSimulationItem,
   dotWaveFieldItem,
   pixelTrailShowcaseItem,
+  webglIridescentBlobItem,
 ];
