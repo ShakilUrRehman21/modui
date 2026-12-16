@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import {
   InteractiveLiquidTextMorph,
   type LiquidTextMorphVariant,
@@ -10,11 +10,22 @@ export interface DemoProps {
 }
 
 export default function InteractiveLiquidTextMorphDemo({ theme }: DemoProps) {
-  const [variant, setVariant] = useState<LiquidTextMorphVariant>('obsidian-white');
+  const isDark = theme
+    ? theme === 'dark'
+    : typeof document !== 'undefined' &&
+      document.documentElement.getAttribute('data-theme') === 'dark';
+
+  const [variant, setVariant] = useState<LiquidTextMorphVariant>(() =>
+    isDark ? 'obsidian-white' : 'porcelain-ink'
+  );
   const [morphDuration, setMorphDuration] = useState<number>(520);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
   const morphRef = useRef<InteractiveLiquidTextMorphHandle>(null);
+
+  useEffect(() => {
+    setVariant(isDark ? 'obsidian-white' : 'porcelain-ink');
+  }, [isDark]);
 
   return (
     <>

@@ -20,6 +20,8 @@ export interface QuantumOrbitBeaconProps extends Omit<React.HTMLAttributes<HTMLD
   speed?: number;
   /** Show live telemetry label and metrics */
   showTelemetry?: boolean;
+  /** Show inline state switcher buttons (default: true) */
+  showControls?: boolean;
   /** Custom label override */
   label?: string;
   /** Custom sub-label or latency metric */
@@ -161,6 +163,7 @@ export const QuantumOrbitBeacon: React.FC<QuantumOrbitBeaconProps> = ({
   theme: themeMode = 'auto',
   speed = 1.0,
   showTelemetry = true,
+  showControls = true,
   label: customLabel,
   subLabel: customSubLabel,
   interactive = true,
@@ -441,9 +444,8 @@ export const QuantumOrbitBeacon: React.FC<QuantumOrbitBeaconProps> = ({
 
   return (
     <div
-      className={`modui-quantum-beacon modui-quantum-beacon--${size} modui-quantum-beacon--${currentState} modui-quantum-beacon--theme-${activeTheme} ${
-        compact ? 'modui-quantum-beacon--compact' : ''
-      } ${className}`}
+      className={`modui-quantum-beacon modui-quantum-beacon--${size} modui-quantum-beacon--${currentState} modui-quantum-beacon--theme-${activeTheme} ${compact ? 'modui-quantum-beacon--compact' : ''
+        } ${className}`}
       role="status"
       aria-label={`Status: ${activeLabel} - ${activeSubLabel}`}
       onPointerMove={handlePointerMove}
@@ -482,7 +484,7 @@ export const QuantumOrbitBeacon: React.FC<QuantumOrbitBeaconProps> = ({
             </span>
           </div>
 
-          {!compact && size === 'lg' && (
+          {!compact && size === 'lg' && showControls && (
             <div className="modui-quantum-beacon-controls" aria-label="Status State Presets">
               <button
                 type="button"

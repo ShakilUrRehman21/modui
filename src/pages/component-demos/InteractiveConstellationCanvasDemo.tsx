@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   InteractiveConstellationCanvas,
   type ConstellationCanvasVariant,
@@ -10,28 +10,28 @@ export interface DemoProps {
 }
 
 export default function InteractiveConstellationCanvasDemo({ theme }: DemoProps) {
-  const [variant, setVariant] =
-    useState<ConstellationCanvasVariant>('cobalt-mesh');
+  const isDark = theme
+    ? theme === 'dark'
+    : typeof document !== 'undefined' &&
+      document.documentElement.getAttribute('data-theme') === 'dark';
+
+  const [variant, setVariant] = useState<ConstellationCanvasVariant>(() =>
+    isDark ? 'cobalt-mesh' : 'porcelain-ink'
+  );
   const [nodeCount, setNodeCount] = useState<number>(34);
   const [linkDistance, setLinkDistance] = useState<number>(115);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
   const canvasRef = useRef<InteractiveConstellationCanvasHandle>(null);
 
+  useEffect(() => {
+    setVariant(isDark ? 'cobalt-mesh' : 'porcelain-ink');
+  }, [isDark]);
+
   return (
     <>
-      <div className="modui-canvas-stage">
-        <div
-          style={{
-            width: '100%',
-            maxWidth: '740px',
-            margin: '0 auto',
-            padding: '1.5rem 1rem',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-          }}
-        >
+      <div className="modui-canvas-stage modui-canvas-stage--bleed">
+        <div className="modui-bleed-surface">
           <InteractiveConstellationCanvas
             ref={canvasRef}
             variant={variant}
@@ -39,11 +39,11 @@ export default function InteractiveConstellationCanvasDemo({ theme }: DemoProps)
             linkDistance={linkDistance}
             soundEnabled={soundEnabled}
           />
+        </div>
 
-          <div className="modui-stage-caption" style={{ marginTop: '1.25rem' }}>
-            <div className="modui-stage-caption-hint" data-theme={theme}>
-              Move pointer to weave filaments &bull; Click or press Enter/Space to spawn node bursts
-            </div>
+        <div className="modui-stage-caption">
+          <div className="modui-stage-caption-hint" data-theme={theme}>
+            Move pointer to weave filaments &bull; Click or press Enter/Space to spawn node bursts
           </div>
         </div>
       </div>

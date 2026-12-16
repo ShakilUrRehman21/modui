@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   InteractiveFluidInkSimulation,
   type FluidInkVariant,
@@ -11,37 +11,38 @@ export interface DemoProps {
 }
 
 export default function InteractiveFluidInkSimulationDemo({ theme }: DemoProps) {
-  const [variant, setVariant] = useState<FluidInkVariant>('cobalt-mist');
+  const isDark = theme
+    ? theme === 'dark'
+    : typeof document !== 'undefined' &&
+      document.documentElement.getAttribute('data-theme') === 'dark';
+
+  const [variant, setVariant] = useState<FluidInkVariant>(() =>
+    isDark ? 'cobalt-mist' : 'porcelain-ink'
+  );
   const [density, setDensity] = useState<FluidInkDensity>('airy-light');
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
   const inkRef = useRef<InteractiveFluidInkSimulationHandle>(null);
 
+  useEffect(() => {
+    setVariant(isDark ? 'cobalt-mist' : 'porcelain-ink');
+  }, [isDark]);
+
   return (
     <>
-      <div className="modui-canvas-stage">
-        <div
-          style={{
-            width: '100%',
-            maxWidth: '760px',
-            margin: '0 auto',
-            padding: '1.5rem 1rem',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-          }}
-        >
+      <div className="modui-canvas-stage modui-canvas-stage--bleed">
+        <div className="modui-bleed-surface">
           <InteractiveFluidInkSimulation
             ref={inkRef}
             variant={variant}
             density={density}
             soundEnabled={soundEnabled}
           />
+        </div>
 
-          <div className="modui-stage-caption" style={{ marginTop: '1.25rem' }}>
-            <div className="modui-stage-caption-hint" data-theme={theme}>
-              Glide pointer for swirling ink wisps &bull; Click or press Enter/Space to burst
-            </div>
+        <div className="modui-stage-caption">
+          <div className="modui-stage-caption-hint" data-theme={theme}>
+            Glide pointer for swirling ink wisps &bull; Click or press Enter/Space to burst
           </div>
         </div>
       </div>

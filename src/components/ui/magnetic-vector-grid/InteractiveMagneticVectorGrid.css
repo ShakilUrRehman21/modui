@@ -33,8 +33,9 @@
 }
 
 .mvg--compact {
-  height: 150px;
-  border-radius: 8px;
+  height: 100%;
+  border: none;
+  border-radius: 0;
 }
 
 .mvg--emerald-pulse {

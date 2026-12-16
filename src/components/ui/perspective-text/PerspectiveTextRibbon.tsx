@@ -33,6 +33,8 @@ export interface PerspectiveTextRibbonProps extends Omit<React.HTMLAttributes<HT
   soundEnabled?: boolean;
   /** Compact mode for catalog card previews */
   compact?: boolean;
+  /** Show the built-in bottom control toolbar (default: true) */
+  showControls?: boolean;
   /** Callback fired when velocity changes */
   onVelocityChange?: (velocity: number) => void;
   /** Callback fired when velocity direction is reversed */
@@ -68,6 +70,7 @@ export const PerspectiveTextRibbon: React.FC<PerspectiveTextRibbonProps> = ({
   interactiveScrub = true,
   soundEnabled = true,
   compact = false,
+  showControls = true,
   onVelocityChange,
   onDirectionChange,
   className = '',
@@ -351,8 +354,8 @@ export const PerspectiveTextRibbon: React.FC<PerspectiveTextRibbonProps> = ({
         <div className="modui-ribbon-vignette-right" style={{ pointerEvents: 'none' }} />
       </div>
 
-      {/* Tactile Control Toolbar (Hidden in compact mode) */}
-      {!compact && (
+      {/* Tactile Control Toolbar (Hidden in compact mode or when external workbench controls are used) */}
+      {!compact && showControls && (
         <div className="modui-ribbon-toolbar">
           <div className="modui-ribbon-orientation-tabs" role="tablist" aria-label="Ribbon Perspectives">
             {(['dynamic', 'horizontal'] as const).map((mode) => {

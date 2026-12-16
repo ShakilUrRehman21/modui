@@ -55,7 +55,7 @@ import { stickyFeatureRevealItem } from './sticky-feature-reveal';
 import { constellationCanvasItem } from './constellation-canvas';
 import { floatingTestimonialStackItem } from './floating-testimonial-stack';
 import { fluidInkSimulationItem } from './fluid-ink-simulation';
-import { dotWaveFieldItem } from './dot-wave-field';
+import { webglShaderRibbonPlaneItem } from './webgl-shader-ribbon-plane';
 import { pixelTrailShowcaseItem } from './pixel-trail-showcase';
 import { webglIridescentBlobItem } from './webgl-iridescent-blob';
 
@@ -116,7 +116,7 @@ export const allRegistryItems: ComponentRegistryItem[] = [
   constellationCanvasItem,
   floatingTestimonialStackItem,
   fluidInkSimulationItem,
-  dotWaveFieldItem,
+  webglShaderRibbonPlaneItem,
   pixelTrailShowcaseItem,
   webglIridescentBlobItem,
 ];

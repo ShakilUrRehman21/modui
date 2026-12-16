@@ -29,8 +29,9 @@
 /* Compact version for Explorer card preview */
 .modui-spotlight-canvas-wrapper.modui-spotlight--compact {
   max-width: 100%;
-  height: 180px;
-  border-radius: 10px;
+  height: 100%;
+  border: none;
+  border-radius: 0;
 }
 
 /* Base Layer (Dark Blueprint / Wireframe) */

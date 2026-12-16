@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   InteractiveFocusCardGrid,
   type FocusCardGridVariant,
@@ -11,12 +11,23 @@ export interface DemoProps {
 }
 
 export default function InteractiveFocusCardGridDemo({ theme }: DemoProps) {
-  const [variant, setVariant] = useState<FocusCardGridVariant>('cobalt-focus');
+  const isDark = theme
+    ? theme === 'dark'
+    : typeof document !== 'undefined' &&
+      document.documentElement.getAttribute('data-theme') === 'dark';
+
+  const [variant, setVariant] = useState<FocusCardGridVariant>(() =>
+    isDark ? 'cobalt-focus' : 'porcelain-ink'
+  );
   const [blurAmount, setBlurAmount] = useState<number>(2);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
   const [selectedTitle, setSelectedTitle] = useState<string>('None');
 
   const gridRef = useRef<InteractiveFocusCardGridHandle>(null);
+
+  useEffect(() => {
+    setVariant(isDark ? 'cobalt-focus' : 'porcelain-ink');
+  }, [isDark]);
 
   const handleSelect = (item: FocusCardItem) => {
     setSelectedTitle(item.title);

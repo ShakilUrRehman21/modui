@@ -41,39 +41,27 @@ export default function CipherGlyphMatrixDemo({ theme }: DemoProps) {
 
   return (
     <>
-      <div className="modui-canvas-stage">
-        <div
-          style={{
-            width: '100%',
-            maxWidth: '820px',
-            margin: '0 auto',
-            padding: '1.5rem 0',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-          }}
-        >
-          <div style={{ width: '100%' }}>
-            <CipherGlyphMatrix
-              text={PHRASES}
-              charset={charset}
-              choreography={choreography}
-              variant={variant}
-              theme={theme}
-              speed={speed}
-              iterations={3}
-              soundEnabled={soundEnabled}
-              scrambleOnHover={scrambleOnHover}
-              showHud={true}
-              onScrambleRef={(fn) => {
-                triggerRef.current = fn;
-              }}
-            />
-          </div>
+      <div className="modui-canvas-stage modui-canvas-stage--bleed">
+        <div className="modui-bleed-surface">
+          <CipherGlyphMatrix
+            text={PHRASES}
+            charset={charset}
+            choreography={choreography}
+            variant={variant}
+            theme={theme}
+            speed={speed}
+            iterations={3}
+            soundEnabled={soundEnabled}
+            scrambleOnHover={scrambleOnHover}
+            showHud={true}
+            onScrambleRef={(fn) => {
+              triggerRef.current = fn;
+            }}
+          />
+        </div>
 
-          <div className="modui-stage-caption">
-            <div className="modui-stage-caption-hint">Hover the letters to scramble them. Click to cycle phrases.</div>
-          </div>
+        <div className="modui-stage-caption">
+          <div className="modui-stage-caption-hint">Hover the letters to scramble them. Click to cycle phrases.</div>
         </div>
       </div>
 

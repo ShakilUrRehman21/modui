@@ -41,9 +41,10 @@
 }
 
 .us3d--compact {
-  height: 164px;
+  height: 100%;
   padding: 12px;
-  border-radius: 8px;
+  border: none;
+  border-radius: 0;
 }
 
 .us3d--emerald-matrix {

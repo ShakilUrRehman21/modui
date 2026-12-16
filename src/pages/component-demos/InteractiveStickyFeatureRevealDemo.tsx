@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   InteractiveStickyFeatureReveal,
   type StickyFeatureRevealVariant,
@@ -10,38 +10,38 @@ export interface DemoProps {
 }
 
 export default function InteractiveStickyFeatureRevealDemo({ theme }: DemoProps) {
-  const [variant, setVariant] =
-    useState<StickyFeatureRevealVariant>('cobalt-rail');
+  const isDark = theme
+    ? theme === 'dark'
+    : typeof document !== 'undefined' &&
+      document.documentElement.getAttribute('data-theme') === 'dark';
+
+  const [variant, setVariant] = useState<StickyFeatureRevealVariant>(() =>
+    isDark ? 'cobalt-rail' : 'porcelain-ink'
+  );
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
   const [activeTitle, setActiveTitle] = useState<string>('Anycast Dispatch');
 
   const revealRef = useRef<InteractiveStickyFeatureRevealHandle>(null);
 
+  useEffect(() => {
+    setVariant(isDark ? 'cobalt-rail' : 'porcelain-ink');
+  }, [isDark]);
+
   return (
     <>
-      <div className="modui-canvas-stage">
-        <div
-          style={{
-            width: '100%',
-            maxWidth: '780px',
-            margin: '0 auto',
-            padding: '1.5rem 1rem',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-          }}
-        >
+      <div className="modui-canvas-stage modui-canvas-stage--bleed">
+        <div className="modui-bleed-surface">
           <InteractiveStickyFeatureReveal
             ref={revealRef}
             variant={variant}
             soundEnabled={soundEnabled}
             onStepChange={(item) => setActiveTitle(item.title)}
           />
+        </div>
 
-          <div className="modui-stage-caption" style={{ marginTop: '1.25rem' }}>
-            <div className="modui-stage-caption-hint" data-theme={theme}>
-              Hover, click, or use arrow keys &bull; Active: {activeTitle}
-            </div>
+        <div className="modui-stage-caption">
+          <div className="modui-stage-caption-hint" data-theme={theme}>
+            Hover, click, or use arrow keys &bull; Active: {activeTitle}
           </div>
         </div>
       </div>

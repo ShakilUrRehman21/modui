@@ -18,25 +18,26 @@ export default function PerspectiveTextRibbonDemo({ theme }: DemoProps) {
 
   return (
     <>
-      <div className="modui-canvas-stage">
-        <div style={{ width: '100%', maxWidth: '880px', margin: '0 auto', padding: '1rem 0', display: 'flex', flexDirection: 'column' }}>
-                        <PerspectiveTextRibbon
-                          theme={theme}
-                          orientation={ribbonOrientation}
-                          variant={ribbonVariant}
-                          speed={ribbonSpeed}
-                          direction={ribbonDirection}
-                          pauseOnHover={ribbonPauseOnHover}
-                          interactiveScrub={true}
-                          soundEnabled={ribbonSound}
-                        />
-                        <div className="modui-stage-caption">
-                          3D Orientation: <span className="modui-stage-caption-value">{ribbonOrientation.toUpperCase()}</span> ({ribbonSpeed}x speed)
-                          <div className="modui-stage-caption-hint">
-                            Drag horizontally across the ribbon to scrub with momentum fling. Use Left/Right Arrow keys to step, Space to pause.
-                          </div>
-                        </div>
-                      </div>
+      <div className="modui-canvas-stage modui-canvas-stage--bleed">
+        <div className="modui-bleed-surface">
+          <PerspectiveTextRibbon
+            theme={theme}
+            orientation={ribbonOrientation}
+            variant={ribbonVariant}
+            speed={ribbonSpeed}
+            direction={ribbonDirection}
+            pauseOnHover={ribbonPauseOnHover}
+            interactiveScrub={true}
+            soundEnabled={ribbonSound}
+            showControls={false}
+          />
+        </div>
+        <div className="modui-stage-caption">
+          3D Orientation: <span className="modui-stage-caption-value">{ribbonOrientation.toUpperCase()}</span> ({ribbonSpeed}x speed)
+          <div className="modui-stage-caption-hint">
+            Drag horizontally across the ribbon to scrub with momentum fling. Use Left/Right Arrow keys to step, Space to pause.
+          </div>
+        </div>
       </div>
 
       <div className="modui-controls-panel">

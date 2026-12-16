@@ -22,24 +22,24 @@ export default function CausticRippleSurfaceDemo({ theme }: DemoProps) {
 
   return (
     <>
-      <div className="modui-canvas-stage">
-        <div style={{ width: '100%', maxWidth: '920px', margin: '0 auto', padding: '1rem 0' }}>
-                        <CausticRippleSurface
-                          variant={causticVariant}
-                          damping={causticDamping}
-                          refractionStrength={causticRefraction}
-                          dropletRadius={causticDropletRadius}
-                          rainEnabled={causticRain}
-                          soundEnabled={causticSound}
-                          style={{ width: '100%', height: '480px', borderRadius: '16px' }}
-                        />
-                        <div className="modui-stage-caption">
-                          Clean Fluid Surface: <span className="modui-stage-caption-value">2D Wave Equation & Caustic Refractor</span>
-                          <div className="modui-stage-caption-hint">
-                            Drag cursor to generate smooth wake ripples, click anywhere to drop an acoustic water droplet, or press Spacebar.
-                          </div>
-                        </div>
-                      </div>
+      <div className="modui-canvas-stage modui-canvas-stage--bleed">
+        <div className="modui-bleed-surface">
+          <CausticRippleSurface
+            variant={causticVariant}
+            damping={causticDamping}
+            refractionStrength={causticRefraction}
+            dropletRadius={causticDropletRadius}
+            rainEnabled={causticRain}
+            soundEnabled={causticSound}
+            style={{ width: '100%', height: '480px' }}
+          />
+        </div>
+        <div className="modui-stage-caption">
+          Clean Fluid Surface: <span className="modui-stage-caption-value">2D Wave Equation &amp; Caustic Refractor</span>
+          <div className="modui-stage-caption-hint">
+            Drag cursor to generate smooth wake ripples, click anywhere to drop an acoustic water droplet, or press Spacebar.
+          </div>
+        </div>
       </div>
 
       <div className="modui-controls-panel">

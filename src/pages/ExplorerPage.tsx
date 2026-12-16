@@ -56,7 +56,7 @@ import { InteractiveStickyFeatureReveal } from '../components/ui/sticky-feature-
 import { InteractiveConstellationCanvas } from '../components/ui/constellation-canvas';
 import { InteractiveFloatingTestimonialStack } from '../components/ui/floating-testimonial-stack';
 import { InteractiveFluidInkSimulation } from '../components/ui/fluid-ink-simulation';
-import { Interactive3DDotWaveField } from '../components/ui/dot-wave-field';
+import { InteractiveWebGLShaderRibbonPlane } from '../components/ui/webgl-shader-ribbon-plane';
 import { InteractivePixelTrailShowcase } from '../components/ui/pixel-trail-showcase';
 import { InteractiveWebGLIridescentBlob } from '../components/ui/webgl-iridescent-blob';
 import { trackPreviewOpen } from '../lib/analytics';
@@ -548,7 +548,7 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                   )}
 
                   {comp.slug === 'cyber-stream-matrix' && (
-                    <div className="modui-card-preview-surface">
+                    <div className="modui-card-preview-surface modui-card-preview-surface--bleed">
                       <CyberStreamMatrix
                         variant={isDark ? 'dark-obsidian' : 'studio-light'}
                         charset="hex"
@@ -654,7 +654,7 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                   )}
 
                   {comp.slug === 'spatial-gallery' && (
-                    <div className="modui-card-preview-surface">
+                    <div className="modui-card-preview-surface modui-card-preview-surface--bleed">
                       <SpatialGallery
                         compact={true}
                         soundEnabled={false}
@@ -680,7 +680,7 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                   )}
 
                   {comp.slug === 'point-cloud-morpher' && (
-                    <div className="modui-card-preview-surface">
+                    <div className="modui-card-preview-surface modui-card-preview-surface--bleed">
                       <PointCloudMorpher
                         compact={true}
                         theme={theme}
@@ -696,7 +696,7 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                   )}
 
                   {comp.slug === 'perspective-text-ribbon' && (
-                    <div className="modui-card-preview-surface">
+                    <div className="modui-card-preview-surface modui-card-preview-surface--bleed">
                       <PerspectiveTextRibbon
                         compact={true}
                         theme={theme}
@@ -711,7 +711,7 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                   )}
 
                   {comp.slug === 'quantum-orbit-beacon' && (
-                    <div className="modui-card-preview-surface">
+                    <div className="modui-card-preview-surface modui-card-preview-surface--bleed">
                       <QuantumOrbitBeacon
                         compact={true}
                         theme={theme}
@@ -726,7 +726,7 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                   )}
 
                   {comp.slug === 'cipher-glyph-matrix' && (
-                    <div className="modui-card-preview-surface">
+                    <div className="modui-card-preview-surface modui-card-preview-surface--bleed">
                       <CipherGlyphMatrix
                         text={['QUANTUM_CIPHER', 'SYNAPSE_MATRIX', 'NEURAL_ENCRYPT']}
                         charset="katakana"
@@ -1100,17 +1100,7 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                   )}
 
                   {comp.slug === 'cursor-spark-trail' && (
-                    <div
-                      className="modui-card-preview-surface"
-                      style={{
-                        width: '100%',
-                        height: '100%',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        padding: '10px 12px',
-                      }}
-                    >
+                    <div className="modui-card-preview-surface modui-card-preview-surface--bleed">
                       <InteractiveCursorSparkTrail
                         compact={true}
                         soundEnabled={false}
@@ -1150,7 +1140,7 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                   )}
 
                   {comp.slug === 'magnetic-vector-grid' && (
-                    <div className="modui-card-preview-surface">
+                    <div className="modui-card-preview-surface modui-card-preview-surface--bleed">
                       <InteractiveMagneticVectorGrid
                         compact={true}
                         soundEnabled={false}
@@ -1160,7 +1150,7 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                   )}
 
                   {comp.slug === 'ripple-tile-grid' && (
-                    <div className="modui-card-preview-surface">
+                    <div className="modui-card-preview-surface modui-card-preview-surface--bleed">
                       <InteractiveRippleTileGrid
                         compact={true}
                         soundEnabled={false}
@@ -1190,7 +1180,7 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                   )}
 
                   {comp.slug === 'unfold-showcase-3d' && (
-                    <div className="modui-card-preview-surface">
+                    <div className="modui-card-preview-surface modui-card-preview-surface--bleed">
                       <Interactive3DUnfoldShowcase
                         compact={true}
                         soundEnabled={false}
@@ -1210,7 +1200,7 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                   )}
 
                   {comp.slug === 'constellation-canvas' && (
-                    <div className="modui-card-preview-surface">
+                    <div className="modui-card-preview-surface modui-card-preview-surface--bleed">
                       <InteractiveConstellationCanvas
                         compact={true}
                         soundEnabled={false}
@@ -1230,7 +1220,7 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                   )}
 
                   {comp.slug === 'fluid-ink-simulation' && (
-                    <div className="modui-card-preview-surface">
+                    <div className="modui-card-preview-surface modui-card-preview-surface--bleed">
                       <InteractiveFluidInkSimulation
                         compact={true}
                         density="airy-light"
@@ -1240,19 +1230,18 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                     </div>
                   )}
 
-                  {comp.slug === 'dot-wave-field' && (
-                    <div className="modui-card-preview-surface">
-                      <Interactive3DDotWaveField
+                  {comp.slug === 'webgl-shader-ribbon-plane' && (
+                    <div className="modui-card-preview-surface modui-card-preview-surface--bleed">
+                      <InteractiveWebGLShaderRibbonPlane
                         compact={true}
-                        shape="ring"
                         soundEnabled={false}
-                        variant={isDark ? 'cobalt-tide' : 'porcelain-ink'}
+                        variant={isDark ? 'cobalt-silk' : 'porcelain-silk'}
                       />
                     </div>
                   )}
 
                   {comp.slug === 'pixel-trail-showcase' && (
-                    <div className="modui-card-preview-surface">
+                    <div className="modui-card-preview-surface modui-card-preview-surface--bleed">
                       <InteractivePixelTrailShowcase
                         compact={true}
                         soundEnabled={false}
@@ -1262,17 +1251,17 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                   )}
 
                   {comp.slug === 'webgl-iridescent-blob' && (
-                    <div className="modui-card-preview-surface">
+                    <div className="modui-card-preview-surface modui-card-preview-surface--bleed">
                       <InteractiveWebGLIridescentBlob
                         compact={true}
                         soundEnabled={false}
-                        variant="cobalt-prism"
+                        variant={isDark ? 'cobalt-prism' : 'porcelain-prism'}
                       />
                     </div>
                   )}
 
                   {comp.slug === 'infinite-canvas-gallery' && (
-                    <div className="modui-card-preview-surface">
+                    <div className="modui-card-preview-surface modui-card-preview-surface--bleed">
                       <InfiniteCanvasGallery
                         compact={true}
                         soundEnabled={false}
@@ -1292,7 +1281,7 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                   )}
 
                   {comp.slug === 'neural-graph' && (
-                    <div className="modui-card-preview-surface">
+                    <div className="modui-card-preview-surface modui-card-preview-surface--bleed">
                       <NeuralGraph
                         variant={isDark ? 'dark-slate' : 'studio-light'}
                         compact={true}

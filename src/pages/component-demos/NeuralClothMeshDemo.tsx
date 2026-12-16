@@ -23,25 +23,25 @@ export default function NeuralClothMeshDemo({ theme }: DemoProps) {
 
   return (
     <>
-      <div className="modui-canvas-stage">
-        <div style={{ width: '100%', maxWidth: '920px', margin: '0 auto', padding: '1rem 0' }}>
-                        <NeuralClothMesh
-                          variant={clothVariant}
-                          renderMode={clothRenderMode}
-                          pinMode={clothPinMode}
-                          gravity={clothGravity}
-                          windStrength={clothWind}
-                          stiffness={clothStiffness}
-                          soundEnabled={clothSound}
-                          style={{ width: '100%', height: '480px', borderRadius: '16px' }}
-                        />
-                        <div className="modui-stage-caption">
-                          Verlet Continuum: <span className="modui-stage-caption-value">Structural Spring Lattice</span>
-                          <div className="modui-stage-caption-hint">
-                            Drag through the fabric to billow the silk with aerodynamic wind wake, click or press Spacebar to inject a resonant wave impulse.
-                          </div>
-                        </div>
-                      </div>
+      <div className="modui-canvas-stage modui-canvas-stage--bleed">
+        <div className="modui-bleed-surface">
+          <NeuralClothMesh
+            variant={clothVariant}
+            renderMode={clothRenderMode}
+            pinMode={clothPinMode}
+            gravity={clothGravity}
+            windStrength={clothWind}
+            stiffness={clothStiffness}
+            soundEnabled={clothSound}
+            style={{ width: '100%', height: '480px' }}
+          />
+        </div>
+        <div className="modui-stage-caption">
+          Verlet Continuum: <span className="modui-stage-caption-value">Structural Spring Lattice</span>
+          <div className="modui-stage-caption-hint">
+            Drag through the fabric to billow the silk with aerodynamic wind wake, click or press Spacebar to inject a resonant wave impulse.
+          </div>
+        </div>
       </div>
 
       <div className="modui-controls-panel">
