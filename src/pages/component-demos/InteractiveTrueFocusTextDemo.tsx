@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   InteractiveTrueFocusText,
   type TrueFocusTextVariant,
@@ -10,14 +10,24 @@ export interface DemoProps {
 }
 
 export default function InteractiveTrueFocusTextDemo({ theme }: DemoProps) {
-  const [variant, setVariant] =
-    useState<TrueFocusTextVariant>('cobalt-reticle');
+  const isDark = theme
+    ? theme === 'dark'
+    : typeof document !== 'undefined' &&
+      document.documentElement.getAttribute('data-theme') === 'dark';
+
+  const [variant, setVariant] = useState<TrueFocusTextVariant>(() =>
+    isDark ? 'cobalt-reticle' : 'porcelain-ink'
+  );
   const [blurAmount, setBlurAmount] = useState<number>(3.5);
   const [manualMode, setManualMode] = useState<boolean>(false);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
   const [activeWord, setActiveWord] = useState<string>('Ship');
 
   const focusRef = useRef<InteractiveTrueFocusTextHandle>(null);
+
+  useEffect(() => {
+    setVariant(isDark ? 'cobalt-reticle' : 'porcelain-ink');
+  }, [isDark]);
 
   return (
     <>

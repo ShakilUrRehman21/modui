@@ -161,7 +161,7 @@
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 270px;
+  min-height: 330px;
   perspective: 1100px;
   perspective-origin: 50% 50%;
   overflow: hidden;
@@ -188,7 +188,7 @@
   display: flex;
   width: max-content;
   transform-origin: 0% 50%;
-  margin-top: 58px;
+  margin-top: 84px;
   transform-style: preserve-3d;
   will-change: transform;
 }
@@ -364,6 +364,18 @@
 .modui-ribbon-btn--active {
   background: var(--rb-ink);
   color: #0B0E18;
+}
+
+.modui-perspective-ribbon--theme-light .modui-ribbon-btn:hover,
+:root:not([data-theme="dark"]) .modui-perspective-ribbon--theme-auto .modui-ribbon-btn:hover {
+  background: rgba(14, 19, 34, 0.08);
+  color: var(--rb-ink);
+}
+
+.modui-perspective-ribbon--theme-light .modui-ribbon-btn--active,
+:root:not([data-theme="dark"]) .modui-perspective-ribbon--theme-auto .modui-ribbon-btn--active {
+  background: var(--rb-ink);
+  color: #FFFFFF;
 }
 
 .modui-ribbon-reverse-btn,

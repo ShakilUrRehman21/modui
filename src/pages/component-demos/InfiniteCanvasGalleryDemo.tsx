@@ -22,24 +22,24 @@ export default function InfiniteCanvasGalleryDemo({ theme }: DemoProps) {
 
   return (
     <>
-      <div className="modui-canvas-stage">
-        <div style={{ width: '100%', maxWidth: '960px', margin: '0 auto', padding: '1rem 0', display: 'flex', flexDirection: 'column' }}>
-                        <InfiniteCanvasGallery
-                          variant={canvasVariant}
-                          showMinimap={canvasMinimap}
-                          showToolbar={canvasToolbar}
-                          soundEnabled={canvasSound}
-                          friction={canvasFriction}
-                          onItemHover={(item) => item && setCanvasActiveTitle(item.title)}
-                          onItemClick={(item) => setCanvasActiveTitle(`${item.title} (Selected)`)}
-                        />
-                        <div className="modui-stage-caption">
-                          Active Canvas Node: <span className="modui-stage-caption-value">{canvasActiveTitle}</span>
-                          <div className="modui-stage-caption-hint">
-                            Click and drag in any direction to fling the canvas with momentum. Cards wrap infinitely in 360 degrees using toroidal coordinates.
-                          </div>
-                        </div>
-                      </div>
+      <div className="modui-canvas-stage modui-canvas-stage--bleed">
+        <div className="modui-bleed-surface">
+          <InfiniteCanvasGallery
+            variant={canvasVariant}
+            showMinimap={canvasMinimap}
+            showToolbar={canvasToolbar}
+            soundEnabled={canvasSound}
+            friction={canvasFriction}
+            onItemHover={(item) => item && setCanvasActiveTitle(item.title)}
+            onItemClick={(item) => setCanvasActiveTitle(`${item.title} (Selected)`)}
+          />
+        </div>
+        <div className="modui-stage-caption">
+          Active Canvas Node: <span className="modui-stage-caption-value">{canvasActiveTitle}</span>
+          <div className="modui-stage-caption-hint">
+            Click and drag in any direction to fling the canvas with momentum. Cards wrap infinitely in 360 degrees using toroidal coordinates.
+          </div>
+        </div>
       </div>
 
       <div className="modui-controls-panel">

@@ -68,6 +68,8 @@
    ========================================================================== */
 .modui-gallery-card {
   position: absolute;
+  display: flex;
+  flex-direction: column;
   width: 246px;
   border-radius: 14px;
   background: var(--ic-card);
@@ -91,7 +93,8 @@
 .modui-card-media-wrap {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  flex: 1;
+  min-height: 0;
   overflow: hidden;
   background:
     radial-gradient(110% 90% at 28% 12%, rgba(255, 255, 255, 0.16) 0%, transparent 62%),

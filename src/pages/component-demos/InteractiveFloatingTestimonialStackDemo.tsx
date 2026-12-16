@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   InteractiveFloatingTestimonialStack,
   type FloatingTestimonialVariant,
@@ -12,13 +12,23 @@ export interface DemoProps {
 export default function InteractiveFloatingTestimonialStackDemo({
   theme,
 }: DemoProps) {
-  const [variant, setVariant] =
-    useState<FloatingTestimonialVariant>('cobalt-deck');
+  const isDark = theme
+    ? theme === 'dark'
+    : typeof document !== 'undefined' &&
+      document.documentElement.getAttribute('data-theme') === 'dark';
+
+  const [variant, setVariant] = useState<FloatingTestimonialVariant>(() =>
+    isDark ? 'cobalt-deck' : 'porcelain-ink'
+  );
   const [autoplay, setAutoplay] = useState<boolean>(false);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
   const [activeAuthor, setActiveAuthor] = useState<string>('Sarah Chen');
 
   const stackRef = useRef<InteractiveFloatingTestimonialStackHandle>(null);
+
+  useEffect(() => {
+    setVariant(isDark ? 'cobalt-deck' : 'porcelain-ink');
+  }, [isDark]);
 
   return (
     <>

@@ -31,7 +31,7 @@
 | :--- | :--- | :--- | :--- |
 | **Interactive WebGL Iridescent Blob** | 3D & Interactive Showcase | Real-time Three.js GLSL Fresnel shader sphere with drag-to-orbit inertia and harmonic pulse | [Open](https://modui.online/components/webgl-iridescent-blob) |
 | **Interactive Pixel Trail Showcase** | 3D & Interactive Showcase | Decaying rounded, square, or circular pixel trails with click bursts | [Open](https://modui.online/components/pixel-trail-showcase) |
-| **Interactive 3D Dot Wave Field** | 3D & Interactive Showcase | 3D undulating ocean of rings, dots, diamonds, or crosses with click sonar | [Open](https://modui.online/components/dot-wave-field) |
+| **Interactive WebGL Shader Ribbon Plane** | 3D & Interactive Showcase | 3D perspective Three.js GLSL silk-wave lattice with pointer elevation field | [Open](https://modui.online/components/webgl-shader-ribbon-plane) |
 | **Interactive Fluid Ink Simulation** | 3D & Interactive Showcase | Translucent airy-light fluid ink wisps with pointer swirl and click radial bursts | [Open](https://modui.online/components/fluid-ink-simulation) |
 | **Interactive Floating Testimonial Stack** | 3D & Interactive Showcase | Spring-fanned portrait card deck paired with live quote and attribution switching | [Open](https://modui.online/components/floating-testimonial-stack) |
 | **Interactive Constellation Canvas** | 3D & Interactive Showcase | 60fps HTML5 Canvas geometric constellation with cursor filaments and click bursts | [Open](https://modui.online/components/constellation-canvas) |

@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   InteractiveMagneticVectorGrid,
   type MagneticVectorGridVariant,
@@ -10,8 +10,14 @@ export interface DemoProps {
 }
 
 export default function InteractiveMagneticVectorGridDemo({ theme }: DemoProps) {
-  const [variant, setVariant] =
-    useState<MagneticVectorGridVariant>('cobalt-field');
+  const isDark = theme
+    ? theme === 'dark'
+    : typeof document !== 'undefined' &&
+      document.documentElement.getAttribute('data-theme') === 'dark';
+
+  const [variant, setVariant] = useState<MagneticVectorGridVariant>(() =>
+    isDark ? 'cobalt-field' : 'porcelain-ink'
+  );
   const [cellSize, setCellSize] = useState<number>(30);
   const [magneticRadius, setMagneticRadius] = useState<number>(220);
   const [idleWave, setIdleWave] = useState<boolean>(true);
@@ -19,20 +25,14 @@ export default function InteractiveMagneticVectorGridDemo({ theme }: DemoProps) 
 
   const gridRef = useRef<InteractiveMagneticVectorGridHandle>(null);
 
+  useEffect(() => {
+    setVariant(isDark ? 'cobalt-field' : 'porcelain-ink');
+  }, [isDark]);
+
   return (
     <>
-      <div className="modui-canvas-stage">
-        <div
-          style={{
-            width: '100%',
-            maxWidth: '720px',
-            margin: '0 auto',
-            padding: '1.5rem 1rem',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-          }}
-        >
+      <div className="modui-canvas-stage modui-canvas-stage--bleed">
+        <div className="modui-bleed-surface">
           <InteractiveMagneticVectorGrid
             ref={gridRef}
             variant={variant}
@@ -41,11 +41,11 @@ export default function InteractiveMagneticVectorGridDemo({ theme }: DemoProps) 
             idleWave={idleWave}
             soundEnabled={soundEnabled}
           />
+        </div>
 
-          <div className="modui-stage-caption" style={{ marginTop: '1.25rem' }}>
-            <div className="modui-stage-caption-hint" data-theme={theme}>
-              Move pointer to orient vectors &bull; Click or press Enter/Space for radial pulse
-            </div>
+        <div className="modui-stage-caption">
+          <div className="modui-stage-caption-hint" data-theme={theme}>
+            Move pointer to orient vectors &bull; Click or press Enter/Space for radial pulse
           </div>
         </div>
       </div>

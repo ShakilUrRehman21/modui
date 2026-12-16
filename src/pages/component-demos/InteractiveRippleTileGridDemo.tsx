@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   InteractiveRippleTileGrid,
   type RippleTileGridVariant,
@@ -10,37 +10,38 @@ export interface DemoProps {
 }
 
 export default function InteractiveRippleTileGridDemo({ theme }: DemoProps) {
-  const [variant, setVariant] = useState<RippleTileGridVariant>('cobalt-grid');
+  const isDark = theme
+    ? theme === 'dark'
+    : typeof document !== 'undefined' &&
+      document.documentElement.getAttribute('data-theme') === 'dark';
+
+  const [variant, setVariant] = useState<RippleTileGridVariant>(() =>
+    isDark ? 'cobalt-grid' : 'porcelain-ink'
+  );
   const [waveSpeed, setWaveSpeed] = useState<number>(32);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
   const gridRef = useRef<InteractiveRippleTileGridHandle>(null);
 
+  useEffect(() => {
+    setVariant(isDark ? 'cobalt-grid' : 'porcelain-ink');
+  }, [isDark]);
+
   return (
     <>
-      <div className="modui-canvas-stage">
-        <div
-          style={{
-            width: '100%',
-            maxWidth: '720px',
-            margin: '0 auto',
-            padding: '1.5rem 1rem',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-          }}
-        >
+      <div className="modui-canvas-stage modui-canvas-stage--bleed">
+        <div className="modui-bleed-surface">
           <InteractiveRippleTileGrid
             ref={gridRef}
             variant={variant}
             waveSpeed={waveSpeed}
             soundEnabled={soundEnabled}
           />
+        </div>
 
-          <div className="modui-stage-caption" style={{ marginTop: '1.25rem' }}>
-            <div className="modui-stage-caption-hint" data-theme={theme}>
-              Glide cursor to paint trails &bull; Click any tile or press Enter/Space for a diamond wave
-            </div>
+        <div className="modui-stage-caption">
+          <div className="modui-stage-caption-hint" data-theme={theme}>
+            Glide cursor to paint trails &bull; Click any tile or press Enter/Space for a diamond wave
           </div>
         </div>
       </div>

@@ -23,25 +23,25 @@ export default function SpatialGalleryDemo({ theme }: DemoProps) {
 
   return (
     <>
-      <div className="modui-canvas-stage">
-        <div style={{ width: '100%', maxWidth: '960px', margin: '0 auto', padding: '1rem 0', display: 'flex', flexDirection: 'column' }}>
-                        <SpatialGallery
-                          variant={spatialVariant}
-                          showReflection={spatialReflection}
-                          showControls={spatialControls}
-                          showHUD={spatialHUD}
-                          soundEnabled={spatialSound}
-                          autoPlay={spatialAutoPlay}
-                          onSelect={(item) => setSpatialActiveTitle(item.title)}
-                          onItemClick={(item) => setSpatialActiveTitle(`${item.title} (Inspected)`)}
-                        />
-                        <div className="modui-stage-caption">
-                          Active Spatial Node: <span className="modui-stage-caption-value">{spatialActiveTitle}</span>
-                          <div className="modui-stage-caption-hint">
-                            Drag horizontally or wheel scrub to orbit the 3D cylindrical ribbon. Click the active card or press Enter to inspect in high-resolution lightbox modal.
-                          </div>
-                        </div>
-                      </div>
+      <div className="modui-canvas-stage modui-canvas-stage--bleed">
+        <div className="modui-bleed-surface">
+          <SpatialGallery
+            variant={spatialVariant}
+            showReflection={spatialReflection}
+            showControls={spatialControls}
+            showHUD={spatialHUD}
+            soundEnabled={spatialSound}
+            autoPlay={spatialAutoPlay}
+            onSelect={(item) => setSpatialActiveTitle(item.title)}
+            onItemClick={(item) => setSpatialActiveTitle(`${item.title} (Inspected)`)}
+          />
+        </div>
+        <div className="modui-stage-caption">
+          Active Spatial Node: <span className="modui-stage-caption-value">{spatialActiveTitle}</span>
+          <div className="modui-stage-caption-hint">
+            Drag horizontally or wheel scrub to orbit the 3D cylindrical ribbon. Click the active card or press Enter to inspect in high-resolution lightbox modal.
+          </div>
+        </div>
       </div>
 
       <div className="modui-controls-panel">

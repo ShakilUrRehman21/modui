@@ -13,7 +13,8 @@ export type IridescentBlobVariant =
   | 'cobalt-prism'
   | 'emerald-aurora'
   | 'obsidian-chrome'
-  | 'solar-amber';
+  | 'solar-amber'
+  | 'porcelain-prism';
 
 export type IridescentBlobSurface = 'iridescent' | 'wireframe' | 'hybrid';
 
@@ -72,6 +73,12 @@ const PALETTES: Record<IridescentBlobVariant, PaletteSpec> = {
     primary: [0.96, 0.62, 0.04],
     secondary: [0.98, 0.44, 0.52],
     highlight: [0.99, 0.88, 0.28],
+  },
+  'porcelain-prism': {
+    base: [0.16, 0.25, 0.46],
+    primary: [0.22, 0.45, 0.98],
+    secondary: [0.08, 0.74, 0.56],
+    highlight: [0.68, 0.84, 1.0],
   },
 };
 

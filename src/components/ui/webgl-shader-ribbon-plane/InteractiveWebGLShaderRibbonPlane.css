@@ -1,0 +1,119 @@
+/* ==========================================================================
+   InteractiveWebGLShaderRibbonPlane — 3D GLSL perspective silk-wave mesh
+   Pure standard CSS custom properties; zero Tailwind utility classes.
+   ========================================================================== */
+
+.webgl-shader-ribbon-plane {
+  --wsr-bg: #07080c;
+  --wsr-border: rgba(255, 255, 255, 0.1);
+  --wsr-accent: #5c7cff;
+  --wsr-accent-soft: rgba(92, 124, 255, 0.16);
+  --wsr-text: #f4f4f6;
+  --wsr-sub: #9ea4ba;
+
+  position: relative;
+  width: 100%;
+  height: 340px;
+  border-radius: 14px;
+  border: 1px solid var(--wsr-border);
+  background: radial-gradient(
+    circle at 50% 35%,
+    var(--wsr-accent-soft),
+    var(--wsr-bg) 74%
+  );
+  overflow: hidden;
+  cursor: crosshair;
+  user-select: none;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.webgl-shader-ribbon-plane:focus-visible {
+  border-color: var(--wsr-accent);
+  box-shadow: 0 0 0 3px rgba(92, 124, 255, 0.28);
+}
+
+.wsr--compact {
+  height: 100%;
+  border: none;
+  border-radius: 0;
+}
+
+.wsr--emerald-weave {
+  --wsr-accent: #34d399;
+  --wsr-accent-soft: rgba(52, 211, 153, 0.14);
+}
+
+.wsr--obsidian-silver {
+  --wsr-accent: #e4e4e7;
+  --wsr-accent-soft: rgba(228, 228, 231, 0.1);
+}
+
+.wsr--porcelain-silk {
+  --wsr-bg: #f8fafc;
+  --wsr-border: rgba(15, 23, 42, 0.12);
+  --wsr-accent: #2563eb;
+  --wsr-accent-soft: rgba(37, 99, 235, 0.1);
+  --wsr-text: #0f172a;
+  --wsr-sub: #475569;
+  background: radial-gradient(
+    circle at 50% 35%,
+    var(--wsr-accent-soft),
+    var(--wsr-bg) 76%
+  );
+}
+
+.wsr-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.wsr-stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.wsr-fallback-mesh {
+  position: absolute;
+  inset: 16% 10%;
+  border-radius: 12px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(92, 124, 255, 0.22) 0 1px,
+      transparent 1px 22px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(52, 211, 153, 0.18) 0 1px,
+      transparent 1px 22px
+    );
+  transform: perspective(600px) rotateX(48deg);
+  pointer-events: none;
+}
+
+.wsr-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  text-align: center;
+  padding: 20px 24px;
+  pointer-events: none;
+}
+
+.wsr--compact .wsr-overlay {
+  padding: 10px 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .webgl-shader-ribbon-plane {
+    transition: none;
+  }
+}

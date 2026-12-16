@@ -21,18 +21,8 @@ export default function InteractiveCursorSparkTrailDemo({ theme }: DemoProps) {
 
   return (
     <>
-      <div className="modui-canvas-stage">
-        <div
-          style={{
-            width: '100%',
-            maxWidth: '680px',
-            margin: '0 auto',
-            padding: '1.5rem 1rem',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-          }}
-        >
+      <div className="modui-canvas-stage modui-canvas-stage--bleed">
+        <div className="modui-bleed-surface">
           <InteractiveCursorSparkTrail
             ref={surfaceRef}
             variant={variant}
@@ -42,11 +32,11 @@ export default function InteractiveCursorSparkTrailDemo({ theme }: DemoProps) {
             enableSpark={enableSpark}
             soundEnabled={soundEnabled}
           />
+        </div>
 
-          <div className="modui-stage-caption" style={{ marginTop: '1.5rem' }}>
-            <div className="modui-stage-caption-hint" data-theme={theme}>
-              Move cursor for velocity ribbon &bull; Click anywhere for shockwave &amp; spark burst
-            </div>
+        <div className="modui-stage-caption">
+          <div className="modui-stage-caption-hint" data-theme={theme}>
+            Move cursor for velocity ribbon &bull; Click anywhere for shockwave &amp; spark burst
           </div>
         </div>
       </div>

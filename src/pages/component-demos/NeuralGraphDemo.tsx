@@ -20,21 +20,21 @@ export default function NeuralGraphDemo({ theme }: DemoProps) {
 
   return (
     <>
-      <div className="modui-canvas-stage">
-        <div style={{ width: '100%', maxWidth: '960px', margin: '0 auto', padding: '1rem 0', display: 'flex', flexDirection: 'column' }}>
-                        <NeuralGraph
-                          variant={neuralVariant}
-                          soundEnabled={neuralSound}
-                          autoPulse={neuralAutoPulse}
-                          onSelectNode={(node) => setNeuralSelectedNodeTitle(node ? node.label : 'None')}
-                        />
-                        <div className="modui-stage-caption">
-                          Focused Node: <span className="modui-stage-caption-value">{neuralSelectedNodeTitle}</span>
-                          <div className="modui-stage-caption-hint">
-                            Drag nodes to stretch spring constraints, click nodes to fire synaptic action potentials, or drag canvas background to pan & wheel to zoom.
-                          </div>
-                        </div>
-                      </div>
+      <div className="modui-canvas-stage modui-canvas-stage--bleed">
+        <div className="modui-bleed-surface">
+          <NeuralGraph
+            variant={neuralVariant}
+            soundEnabled={neuralSound}
+            autoPulse={neuralAutoPulse}
+            onSelectNode={(node) => setNeuralSelectedNodeTitle(node ? node.label : 'None')}
+          />
+        </div>
+        <div className="modui-stage-caption">
+          Focused Node: <span className="modui-stage-caption-value">{neuralSelectedNodeTitle}</span>
+          <div className="modui-stage-caption-hint">
+            Drag nodes to stretch spring constraints, click nodes to fire synaptic action potentials, or drag canvas background to pan &amp; wheel to zoom.
+          </div>
+        </div>
       </div>
 
       <div className="modui-controls-panel">

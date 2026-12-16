@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Interactive3DUnfoldShowcase,
   type UnfoldShowcaseVariant,
@@ -10,28 +10,28 @@ export interface DemoProps {
 }
 
 export default function Interactive3DUnfoldShowcaseDemo({ theme }: DemoProps) {
-  const [variant, setVariant] =
-    useState<UnfoldShowcaseVariant>('cobalt-console');
+  const isDark = theme
+    ? theme === 'dark'
+    : typeof document !== 'undefined' &&
+      document.documentElement.getAttribute('data-theme') === 'dark';
+
+  const [variant, setVariant] = useState<UnfoldShowcaseVariant>(() =>
+    isDark ? 'cobalt-console' : 'porcelain-ink'
+  );
   const [maxPitch, setMaxPitch] = useState<number>(24);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
   const [pitchDeg, setPitchDeg] = useState<number>(24);
 
   const showcaseRef = useRef<Interactive3DUnfoldShowcaseHandle>(null);
 
+  useEffect(() => {
+    setVariant(isDark ? 'cobalt-console' : 'porcelain-ink');
+  }, [isDark]);
+
   return (
     <>
-      <div className="modui-canvas-stage">
-        <div
-          style={{
-            width: '100%',
-            maxWidth: '760px',
-            margin: '0 auto',
-            padding: '1.5rem 1rem',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-          }}
-        >
+      <div className="modui-canvas-stage modui-canvas-stage--bleed">
+        <div className="modui-bleed-surface">
           <Interactive3DUnfoldShowcase
             ref={showcaseRef}
             variant={variant}
@@ -39,11 +39,11 @@ export default function Interactive3DUnfoldShowcaseDemo({ theme }: DemoProps) {
             soundEnabled={soundEnabled}
             onProgressChange={(p) => setPitchDeg(Math.round(maxPitch * (1 - p)))}
           />
+        </div>
 
-          <div className="modui-stage-caption" style={{ marginTop: '1.25rem' }}>
-            <div className="modui-stage-caption-hint" data-theme={theme}>
-              Move vertically, scroll, or click to toggle &bull; Pitch: {pitchDeg}°
-            </div>
+        <div className="modui-stage-caption">
+          <div className="modui-stage-caption-hint" data-theme={theme}>
+            Move vertically, scroll, or click to toggle &bull; Pitch: {pitchDeg}°
           </div>
         </div>
       </div>

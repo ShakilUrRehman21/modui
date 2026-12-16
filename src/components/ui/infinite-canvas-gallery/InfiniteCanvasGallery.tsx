@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import './InfiniteCanvasGallery.css';
 
 export type CanvasGalleryVariant = 'studio-light' | 'dark-slate' | 'editorial-paper' | 'minimal-mono';
@@ -222,13 +223,34 @@ export const InfiniteCanvasGallery: React.FC<InfiniteCanvasGalleryProps> = ({
     hasDragged: false,
   });
 
+  const [viewportWidth, setViewportWidth] = useState(0);
+
+  useEffect(() => {
+    const el = viewportRef.current;
+    if (!el || typeof window === 'undefined') return;
+    const sync = () => {
+      if (el.clientWidth > 0) {
+        setViewportWidth(el.clientWidth);
+      }
+    };
+    sync();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(sync) : null;
+    ro?.observe(el);
+    return () => ro?.disconnect();
+  }, []);
+
   // Grid dimensions
   const COLS = 4;
   const ROWS = 3;
-  const CARD_WIDTH = compact ? 120 : 230;
-  const CARD_HEIGHT = compact ? 105 : 200;
   const GAP_X = compact ? 16 : 32;
   const GAP_Y = compact ? 16 : 32;
+  const CARD_WIDTH =
+    !compact && viewportWidth > 0
+      ? Math.max(230, Math.ceil((viewportWidth - COLS * GAP_X) / (COLS - 1)))
+      : compact
+        ? 120
+        : 230;
+  const CARD_HEIGHT = compact ? 105 : Math.min(276, Math.round(CARD_WIDTH * 0.58) + 76);
   const CELL_W = CARD_WIDTH + GAP_X;
   const CELL_H = CARD_HEIGHT + GAP_Y;
   const TOTAL_W = COLS * CELL_W;
@@ -625,10 +647,8 @@ export const InfiniteCanvasGallery: React.FC<InfiniteCanvasGalleryProps> = ({
             >
               <div
                 className="modui-card-media-wrap"
-                onPointerDown={(e) => {
-                  e.stopPropagation();
-                }}
                 onClick={(e) => {
+                  if (dragRef.current.hasDragged) return;
                   e.stopPropagation();
                   handleInspect(item);
                 }}
@@ -763,14 +783,16 @@ export const InfiniteCanvasGallery: React.FC<InfiniteCanvasGalleryProps> = ({
       )}
 
       {/* ================= INSPECTED IMAGE LIGHTBOX MODAL ================= */}
-      {inspected && (
-        <div
-          className={`modui-gallery-inspector-modal ${isFullscreen ? 'modui-gallery-inspector-modal--fullscreen' : ''}`}
-          onClick={handleCloseInspect}
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Inspected Image: ${inspected.title}`}
-        >
+      {inspected &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            className={`modui-gallery-inspector-modal ${isFullscreen ? 'modui-gallery-inspector-modal--fullscreen' : ''}`}
+            onClick={handleCloseInspect}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Inspected Image: ${inspected.title}`}
+          >
           <div
             className="modui-gallery-inspector-dialog"
             onClick={(e) => e.stopPropagation()}
@@ -875,7 +897,8 @@ export const InfiniteCanvasGallery: React.FC<InfiniteCanvasGalleryProps> = ({
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

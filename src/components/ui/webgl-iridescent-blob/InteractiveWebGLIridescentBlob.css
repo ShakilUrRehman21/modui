@@ -38,8 +38,9 @@
 }
 
 .wib--compact {
-  height: 156px;
-  border-radius: 8px;
+  height: 100%;
+  border: none;
+  border-radius: 0;
 }
 
 .wib--emerald-aurora {
@@ -55,6 +56,20 @@
 .wib--solar-amber {
   --wib-accent: #f59e0b;
   --wib-accent-soft: rgba(245, 158, 11, 0.16);
+}
+
+.wib--porcelain-prism {
+  --wib-bg: #f8fafc;
+  --wib-border: rgba(15, 23, 42, 0.12);
+  --wib-accent: #2563eb;
+  --wib-accent-soft: rgba(37, 99, 235, 0.12);
+  --wib-text: #0f172a;
+  --wib-sub: #475569;
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(37, 99, 235, 0.1),
+    var(--wib-bg) 74%
+  );
 }
 
 .wib-stage {

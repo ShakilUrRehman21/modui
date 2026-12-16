@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   InteractiveWebGLIridescentBlob,
   type IridescentBlobVariant,
@@ -11,27 +11,28 @@ export interface DemoProps {
 }
 
 export default function InteractiveWebGLIridescentBlobDemo({ theme }: DemoProps) {
-  const [variant, setVariant] = useState<IridescentBlobVariant>('cobalt-prism');
+  const isDark = theme
+    ? theme === 'dark'
+    : typeof document !== 'undefined' &&
+      document.documentElement.getAttribute('data-theme') === 'dark';
+
+  const [variant, setVariant] = useState<IridescentBlobVariant>(() =>
+    isDark ? 'cobalt-prism' : 'porcelain-prism'
+  );
   const [surface, setSurface] = useState<IridescentBlobSurface>('iridescent');
   const [displacement, setDisplacement] = useState<number>(0.15);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
   const blobRef = useRef<InteractiveWebGLIridescentBlobHandle>(null);
 
+  useEffect(() => {
+    setVariant(isDark ? 'cobalt-prism' : 'porcelain-prism');
+  }, [isDark]);
+
   return (
     <>
-      <div className="modui-canvas-stage">
-        <div
-          style={{
-            width: '100%',
-            maxWidth: '760px',
-            margin: '0 auto',
-            padding: '1.5rem 1rem',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-          }}
-        >
+      <div className="modui-canvas-stage modui-canvas-stage--bleed">
+        <div className="modui-bleed-surface">
           <InteractiveWebGLIridescentBlob
             ref={blobRef}
             variant={variant}
@@ -39,11 +40,11 @@ export default function InteractiveWebGLIridescentBlobDemo({ theme }: DemoProps)
             displacement={displacement}
             soundEnabled={soundEnabled}
           />
+        </div>
 
-          <div className="modui-stage-caption" style={{ marginTop: '1.25rem' }}>
-            <div className="modui-stage-caption-hint" data-theme={theme}>
-              Drag to orbit &bull; Move cursor to steer rim light &bull; Click or press Enter/Space to pulse
-            </div>
+        <div className="modui-stage-caption">
+          <div className="modui-stage-caption-hint" data-theme={theme}>
+            Drag to orbit &bull; Move cursor to steer rim light &bull; Click or press Enter/Space to pulse
           </div>
         </div>
       </div>
@@ -60,6 +61,7 @@ export default function InteractiveWebGLIridescentBlobDemo({ theme }: DemoProps)
             <option value="emerald-aurora">Emerald Aurora</option>
             <option value="obsidian-chrome">Obsidian Chrome</option>
             <option value="solar-amber">Solar Amber</option>
+            <option value="porcelain-prism">Porcelain Prism</option>
           </select>
         </div>
 

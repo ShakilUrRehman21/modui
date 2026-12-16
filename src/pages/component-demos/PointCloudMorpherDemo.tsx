@@ -19,26 +19,26 @@ export default function PointCloudMorpherDemo({ theme }: DemoProps) {
 
   return (
     <>
-      <div className="modui-canvas-stage">
-        <div style={{ width: '100%', maxWidth: '880px', margin: '0 auto', padding: '1rem 0', display: 'flex', flexDirection: 'column' }}>
-                        <PointCloudMorpher
-                          theme={theme}
-                          topology={pointCloudTopology}
-                          variant={pointCloudVariant}
-                          particleCount={pointCloudParticles}
-                          showConstellations={pointCloudConstellations}
-                          autoRotate={pointCloudAutoRotate}
-                          interactiveVortex={pointCloudVortex}
-                          soundEnabled={pointCloudSound}
-                          onTopologyChange={(t) => setPointCloudTopology(t)}
-                        />
-                        <div className="modui-stage-caption">
-                          Active Topology: <span className="modui-stage-caption-value">{pointCloudTopology.toUpperCase()}</span> ({pointCloudParticles} vertices)
-                          <div className="modui-stage-caption-hint">
-                            Drag horizontally/vertically to orbit in 3D. Hover to engage gravitational cursor vortex. Arrow keys rotate, Spacebar cycles shapes.
-                          </div>
-                        </div>
-                      </div>
+      <div className="modui-canvas-stage modui-canvas-stage--bleed">
+        <div className="modui-bleed-surface">
+          <PointCloudMorpher
+            theme={theme}
+            topology={pointCloudTopology}
+            variant={pointCloudVariant}
+            particleCount={pointCloudParticles}
+            showConstellations={pointCloudConstellations}
+            autoRotate={pointCloudAutoRotate}
+            interactiveVortex={pointCloudVortex}
+            soundEnabled={pointCloudSound}
+            onTopologyChange={(t) => setPointCloudTopology(t)}
+          />
+        </div>
+        <div className="modui-stage-caption">
+          Active Topology: <span className="modui-stage-caption-value">{pointCloudTopology.toUpperCase()}</span> ({pointCloudParticles} vertices)
+          <div className="modui-stage-caption-hint">
+            Drag horizontally/vertically to orbit in 3D. Hover to engage gravitational cursor vortex. Arrow keys rotate, Spacebar cycles shapes.
+          </div>
+        </div>
       </div>
 
       <div className="modui-controls-panel">

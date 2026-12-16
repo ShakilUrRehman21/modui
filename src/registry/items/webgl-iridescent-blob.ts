@@ -48,7 +48,7 @@ export function HeroIridescentBlob() {
   propsDoc: [
     {
       name: 'variant',
-      type: "'cobalt-prism' | 'emerald-aurora' | 'obsidian-chrome' | 'solar-amber'",
+      type: "'cobalt-prism' | 'emerald-aurora' | 'obsidian-chrome' | 'solar-amber' | 'porcelain-prism'",
       defaultValue: "'cobalt-prism'",
       description: 'Color palette for Fresnel rim lighting and core shading.',
     },

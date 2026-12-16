@@ -18,25 +18,26 @@ export default function QuantumOrbitBeaconDemo({ theme }: DemoProps) {
 
   return (
     <>
-      <div className="modui-canvas-stage">
-        <div style={{ width: '100%', maxWidth: '800px', margin: '0 auto', padding: '1.5rem 0', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                        <QuantumOrbitBeacon
-                          theme={theme}
-                          state={beaconState}
-                          size={beaconSize}
-                          speed={beaconSpeed}
-                          interactive={beaconInteractive}
-                          soundEnabled={beaconSound}
-                          showTelemetry={beaconShowTelemetry}
-                          onStateChange={setBeaconState}
-                        />
-                        <div className="modui-stage-caption">
-                          Quantum State: <span className="modui-stage-caption-value">{beaconState.toUpperCase()}</span> ({beaconSpeed}x speed)
-                          <div className="modui-stage-caption-hint">
-                            Move cursor over beacon to tilt 3D perspective plane. Click state buttons or use controls below.
-                          </div>
-                        </div>
-                      </div>
+      <div className="modui-canvas-stage modui-canvas-stage--bleed">
+        <div className="modui-bleed-surface">
+          <QuantumOrbitBeacon
+            theme={theme}
+            state={beaconState}
+            size={beaconSize}
+            speed={beaconSpeed}
+            interactive={beaconInteractive}
+            soundEnabled={beaconSound}
+            showTelemetry={beaconShowTelemetry}
+            showControls={false}
+            onStateChange={setBeaconState}
+          />
+        </div>
+        <div className="modui-stage-caption">
+          Quantum State: <span className="modui-stage-caption-value">{beaconState.toUpperCase()}</span> ({beaconSpeed}x speed)
+          <div className="modui-stage-caption-hint">
+            Move cursor over beacon to tilt 3D perspective plane. Click state buttons or use controls below.
+          </div>
+        </div>
       </div>
 
       <div className="modui-controls-panel">
@@ -69,7 +70,7 @@ export default function QuantumOrbitBeaconDemo({ theme }: DemoProps) {
                         </button>
                       </div>
                     </div>
-      
+
                     <div className="modui-control-group">
                       <label className="modui-control-label">Dimension Size Preset</label>
                       <div className="modui-control-buttons">
