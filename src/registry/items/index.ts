@@ -58,6 +58,7 @@ import { fluidInkSimulationItem } from './fluid-ink-simulation';
 import { webglShaderRibbonPlaneItem } from './webgl-shader-ribbon-plane';
 import { pixelTrailShowcaseItem } from './pixel-trail-showcase';
 import { webglIridescentBlobItem } from './webgl-iridescent-blob';
+import { webglCrystalFacetItem } from './webgl-crystal-facet';
 
 export const allRegistryItems: ComponentRegistryItem[] = [
   animatedButtonItem,
@@ -119,4 +120,5 @@ export const allRegistryItems: ComponentRegistryItem[] = [
   webglShaderRibbonPlaneItem,
   pixelTrailShowcaseItem,
   webglIridescentBlobItem,
+  webglCrystalFacetItem,
 ];

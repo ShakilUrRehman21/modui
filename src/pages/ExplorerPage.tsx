@@ -59,6 +59,7 @@ import { InteractiveFluidInkSimulation } from '../components/ui/fluid-ink-simula
 import { InteractiveWebGLShaderRibbonPlane } from '../components/ui/webgl-shader-ribbon-plane';
 import { InteractivePixelTrailShowcase } from '../components/ui/pixel-trail-showcase';
 import { InteractiveWebGLIridescentBlob } from '../components/ui/webgl-iridescent-blob';
+import { InteractiveWebGLCrystalFacet } from '../components/ui/webgl-crystal-facet';
 import { trackPreviewOpen } from '../lib/analytics';
 import './ExplorerPage.css';
 
@@ -1256,6 +1257,16 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                         compact={true}
                         soundEnabled={false}
                         variant={isDark ? 'cobalt-prism' : 'porcelain-prism'}
+                      />
+                    </div>
+                  )}
+
+                  {comp.slug === 'webgl-crystal-facet' && (
+                    <div className="modui-card-preview-surface modui-card-preview-surface--bleed">
+                      <InteractiveWebGLCrystalFacet
+                        compact={true}
+                        soundEnabled={false}
+                        variant={isDark ? 'cobalt-sapphire' : 'porcelain-quartz'}
                       />
                     </div>
                   )}

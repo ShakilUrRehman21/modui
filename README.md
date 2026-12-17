@@ -29,6 +29,7 @@
 
 | Component | Category | Highlights | Live Demo |
 | :--- | :--- | :--- | :--- |
+| **Interactive WebGL Crystal Facet** | 3D & Interactive Showcase | Flat-shaded Three.js crystal polyhedron that morphs across 4 jewel cuts on click | [Open](https://modui.online/components/webgl-crystal-facet) |
 | **Interactive WebGL Iridescent Blob** | 3D & Interactive Showcase | Real-time Three.js GLSL Fresnel shader sphere with drag-to-orbit inertia and harmonic pulse | [Open](https://modui.online/components/webgl-iridescent-blob) |
 | **Interactive Pixel Trail Showcase** | 3D & Interactive Showcase | Decaying rounded, square, or circular pixel trails with click bursts | [Open](https://modui.online/components/pixel-trail-showcase) |
 | **Interactive WebGL Shader Ribbon Plane** | 3D & Interactive Showcase | 3D perspective Three.js GLSL silk-wave lattice with pointer elevation field | [Open](https://modui.online/components/webgl-shader-ribbon-plane) |
