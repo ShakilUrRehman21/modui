@@ -64,6 +64,7 @@ export const COMPONENT_DEMOS: Record<string, React.LazyExoticComponent<React.Com
   'webgl-shader-ribbon-plane': React.lazy(() => import('./InteractiveWebGLShaderRibbonPlaneDemo')),
   'pixel-trail-showcase': React.lazy(() => import('./InteractivePixelTrailShowcaseDemo')),
   'webgl-iridescent-blob': React.lazy(() => import('./InteractiveWebGLIridescentBlobDemo')),
+  'webgl-crystal-facet': React.lazy(() => import('./InteractiveWebGLCrystalFacetDemo')),
 };
 
 export default COMPONENT_DEMOS;

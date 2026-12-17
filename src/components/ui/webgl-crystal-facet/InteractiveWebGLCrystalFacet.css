@@ -1,0 +1,134 @@
+/* ==========================================================================
+   InteractiveWebGLCrystalFacet — Click-to-morph 3D faceted crystal mesh
+   Pure standard CSS custom properties; zero Tailwind utility classes.
+   ========================================================================== */
+
+.webgl-crystal-facet {
+  --wcf-bg: #07080c;
+  --wcf-border: rgba(255, 255, 255, 0.1);
+  --wcf-accent: #5c7cff;
+  --wcf-accent-soft: rgba(92, 124, 255, 0.18);
+  --wcf-text: #f4f4f6;
+  --wcf-sub: #9ea4ba;
+
+  position: relative;
+  width: 100%;
+  height: 360px;
+  border-radius: 14px;
+  border: 1px solid var(--wcf-border);
+  background: radial-gradient(
+    circle at 50% 42%,
+    var(--wcf-accent-soft),
+    var(--wcf-bg) 74%
+  );
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.webgl-crystal-facet:active {
+  cursor: grabbing;
+}
+
+.webgl-crystal-facet:focus-visible {
+  border-color: var(--wcf-accent);
+  box-shadow: 0 0 0 3px rgba(92, 124, 255, 0.28);
+}
+
+.wcf--compact {
+  height: 100%;
+  border: none;
+  border-radius: 0;
+}
+
+.wcf--emerald-jade {
+  --wcf-accent: #34d399;
+  --wcf-accent-soft: rgba(52, 211, 153, 0.15);
+}
+
+.wcf--obsidian-chrome {
+  --wcf-accent: #e4e4e7;
+  --wcf-accent-soft: rgba(228, 228, 231, 0.12);
+}
+
+.wcf--porcelain-quartz {
+  --wcf-bg: #f8fafc;
+  --wcf-border: rgba(15, 23, 42, 0.12);
+  --wcf-accent: #2563eb;
+  --wcf-accent-soft: rgba(37, 99, 235, 0.1);
+  --wcf-text: #0f172a;
+  --wcf-sub: #475569;
+  background: radial-gradient(
+    circle at 50% 42%,
+    var(--wcf-accent-soft),
+    var(--wcf-bg) 76%
+  );
+}
+
+.wcf-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.wcf-stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.wcf-fallback-gem {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120px;
+  height: 150px;
+  transform: translate(-50%, -50%) rotate(12deg);
+  clip-path: polygon(50% 0%, 95% 32%, 82% 76%, 50% 100%, 18% 76%, 5% 32%);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.35),
+    var(--wcf-accent) 45%,
+    rgba(10, 14, 28, 0.92) 92%
+  );
+  pointer-events: none;
+}
+
+.wcf--compact .wcf-fallback-gem {
+  width: 72px;
+  height: 90px;
+}
+
+.wcf-hud {
+  position: absolute;
+  left: 18px;
+  bottom: 16px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.wcf-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(15, 16, 20, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f4f4f6;
+  backdrop-filter: blur(8px);
+}
+
+.wcf--porcelain-quartz .wcf-pill {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .webgl-crystal-facet {
+    transition: none;
+  }
+}
