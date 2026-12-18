@@ -125,9 +125,16 @@ const FRAGMENT_SHADER = `
 
     vec3 col;
     if (uIsLight > 0.5) {
-      float mixA = clamp((band1 * 0.36 + band2 * 0.28 + pointerGlow * 0.5) * uIntensity, 0.0, 0.85);
-      vec3 tint = normalize(uColor1 * band1 + uColor2 * band2 + uColor3 * (band1 * band2) + vec3(0.001));
-      col = mix(uBgColor, mix(tint, vec3(1.0), 0.32), mixA);
+      float b1 = smoothstep(0.05, 0.95, band1);
+      float b2 = smoothstep(0.05, 0.95, band2);
+      vec3 sky = vec3(0.75, 0.85, 1.0);
+      vec3 mint = vec3(0.68, 0.93, 0.86);
+      vec3 lav = vec3(0.83, 0.77, 1.0);
+      col = uBgColor;
+      col = mix(col, sky, clamp(b1 * 0.65 * uIntensity, 0.0, 0.75));
+      col = mix(col, mint, clamp(b2 * 0.58 * uIntensity, 0.0, 0.7));
+      col = mix(col, lav, clamp(b1 * b2 * 0.72 * uIntensity, 0.0, 0.75));
+      col = mix(col, vec3(0.58, 0.74, 1.0), clamp(pointerGlow * (0.9 + uPulse * 0.8), 0.0, 0.5));
     } else {
       col = uBgColor
         + uColor1 * band1 * (0.85 + uPulse * 0.5) * uIntensity

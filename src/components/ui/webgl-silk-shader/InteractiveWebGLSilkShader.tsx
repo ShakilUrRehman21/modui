@@ -51,6 +51,7 @@ interface SilkPalette {
   base: [number, number, number];
   primary: [number, number, number];
   accent: [number, number, number];
+  isLight: number;
 }
 
 const PALETTES: Record<SilkShaderVariant, SilkPalette> = {
@@ -58,21 +59,25 @@ const PALETTES: Record<SilkShaderVariant, SilkPalette> = {
     base: [0.03, 0.04, 0.08],
     primary: [0.24, 0.38, 0.92],
     accent: [0.16, 0.78, 0.66],
+    isLight: 0,
   },
   'emerald-silk': {
     base: [0.02, 0.06, 0.06],
     primary: [0.1, 0.68, 0.5],
     accent: [0.14, 0.76, 0.9],
+    isLight: 0,
   },
   'obsidian-chrome': {
     base: [0.04, 0.045, 0.06],
     primary: [0.42, 0.46, 0.56],
     accent: [0.84, 0.87, 0.94],
+    isLight: 0,
   },
   'porcelain-silk': {
-    base: [0.96, 0.97, 0.99],
-    primary: [0.76, 0.85, 0.99],
-    accent: [0.64, 0.92, 0.85],
+    base: [0.97, 0.98, 1.0],
+    primary: [0.76, 0.84, 0.97],
+    accent: [0.72, 0.91, 0.87],
+    isLight: 1,
   },
 };
 
@@ -90,6 +95,7 @@ const FRAGMENT_SHADER = `
   uniform float uTime;
   uniform float uScale;
   uniform float uPulse;
+  uniform float uIsLight;
   uniform vec2 uRes;
   uniform vec2 uPointer;
   uniform vec3 uBaseColor;
@@ -112,8 +118,15 @@ const FRAGMENT_SHADER = `
     float sheen = smoothstep(-0.5, 1.5, f);
     float ridge = pow(max(0.0, sin(f * 2.2)), 4.0);
 
-    vec3 col = mix(uBaseColor, uPrimaryColor, sheen * 0.68)
-             + mix(uPrimaryColor, uAccentColor, 0.5 + 0.5 * sin(uv.x + uTime * 0.5)) * ridge * 0.52;
+    vec3 col;
+    if (uIsLight > 0.5) {
+      vec3 foldTone = mix(uPrimaryColor, uAccentColor, 0.5 + 0.5 * sin(uv.x + uTime * 0.5));
+      col = mix(uBaseColor, foldTone, sheen * 0.78);
+      col = mix(col, vec3(1.0), ridge * 0.62);
+    } else {
+      col = mix(uBaseColor, uPrimaryColor, sheen * 0.68)
+          + mix(uPrimaryColor, uAccentColor, 0.5 + 0.5 * sin(uv.x + uTime * 0.5)) * ridge * 0.52;
+    }
 
     gl_FragColor = vec4(col, 1.0);
   }
@@ -236,6 +249,7 @@ export const InteractiveWebGLSilkShader = forwardRef<
         uTime: { value: 0 },
         uScale: { value: configRef.current.scale },
         uPulse: { value: 0 },
+        uIsLight: { value: pal.isLight },
         uRes: { value: new THREE.Vector2(width, height) },
         uPointer: { value: new THREE.Vector2(0.5, 0.5) },
         uBaseColor: { value: new THREE.Color(...pal.base) },
@@ -287,6 +301,7 @@ export const InteractiveWebGLSilkShader = forwardRef<
       material.uniforms.uTime.value = elapsed;
       material.uniforms.uScale.value = scl;
       material.uniforms.uPulse.value = pulseRef.current;
+      material.uniforms.uIsLight.value = activePal.isLight;
       material.uniforms.uPointer.value.set(pc.x, pc.y);
       material.uniforms.uBaseColor.value.setRGB(...activePal.base);
       material.uniforms.uPrimaryColor.value.setRGB(...activePal.primary);
