@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/tape-deck/ReelTapeDeck.tsx?raw';
-import rawCssCode from '../../components/ui/tape-deck/ReelTapeDeck.css?raw';
 
 export const reelTapeDeckItem: ComponentRegistryItem = {
     id: 'reel-tape-deck',
@@ -40,8 +38,8 @@ export function TapeDeckDemo() {
   );
 }`,
     installSnippet: 'npm install react react-dom',
-    rawSourceCode,
-    rawCssCode,
+    rawSourceCode: '',
+    rawCssCode: '',
     propsDoc: [
       {
         name: 'variant',

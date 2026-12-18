@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/magnetic-roll-split/MagneticRollSplitText.tsx?raw';
-import rawCssCode from '../../components/ui/magnetic-roll-split/MagneticRollSplitText.css?raw';
 
 export const magneticRollSplitTextItem: ComponentRegistryItem = {
   id: 'magnetic-roll-split-text',
@@ -46,8 +44,8 @@ export function SplitRollDemo() {
     </div>
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'text',

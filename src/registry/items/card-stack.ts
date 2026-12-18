@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/card-stack/CardStack.tsx?raw';
-import rawCssCode from '../../components/ui/card-stack/CardStack.css?raw';
 
 export const cardStackItem: ComponentRegistryItem = {
     id: 'card-stack',
@@ -38,8 +36,8 @@ export function CardStackDemo() {
   );
 }`,
     installSnippet: 'npm install react react-dom',
-    rawSourceCode,
-    rawCssCode,
+    rawSourceCode: '',
+    rawCssCode: '',
     propsDoc: [
       {
         name: 'items',

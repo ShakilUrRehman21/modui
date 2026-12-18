@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/cloth/NeuralClothMesh.tsx?raw';
-import rawCssCode from '../../components/ui/cloth/NeuralClothMesh.css?raw';
 
 export const neuralClothMeshItem: ComponentRegistryItem = {
     id: 'neural-cloth-mesh',
@@ -37,8 +35,8 @@ export function SilkContinuumDemo() {
   );
 }`,
     installSnippet: 'npm install react react-dom',
-    rawSourceCode,
-    rawCssCode,
+    rawSourceCode: '',
+    rawCssCode: '',
     propsDoc: [
       {
         name: 'variant',

@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/prismatic-border-beam-button/PrismaticBorderBeamButton.tsx?raw';
-import rawCssCode from '../../components/ui/prismatic-border-beam-button/PrismaticBorderBeamButton.css?raw';
 
 export const prismaticBorderBeamButtonItem: ComponentRegistryItem = {
   id: 'prismatic-border-beam-button',
@@ -53,8 +51,8 @@ export function HeroCallToAction() {
     </div>
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'children',

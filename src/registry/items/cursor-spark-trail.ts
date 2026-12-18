@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/cursor-spark-trail/InteractiveCursorSparkTrail.tsx?raw';
-import rawCssCode from '../../components/ui/cursor-spark-trail/InteractiveCursorSparkTrail.css?raw';
 
 export const cursorSparkTrailItem: ComponentRegistryItem = {
   id: 'cursor-spark-trail',
@@ -49,8 +47,8 @@ export function CursorPlayground() {
     />
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     { name: 'children', type: 'React.ReactNode', description: 'Optional content rendered inside the interactive surface.' },
     { name: 'variant', type: "'monochrome' | 'prism-cyan' | 'solar-amber' | 'violet-pulse'", defaultValue: "'monochrome'", description: 'Color palette for the ribbon trail, shockwave rings, and sparks.' },

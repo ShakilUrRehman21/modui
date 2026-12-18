@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/radial-hub/RadialOrbitHub.tsx?raw';
-import rawCssCode from '../../components/ui/radial-hub/RadialOrbitHub.css?raw';
 
 export const radialOrbitHubItem: ComponentRegistryItem = {
     id: 'radial-orbit-hub',
@@ -96,8 +94,8 @@ export function OrbitHubDemo() {
     </div>
   );
 }`,
-    rawSourceCode,
-    rawCssCode,
+    rawSourceCode: '',
+    rawCssCode: '',
     propsDoc: [
       {
         name: 'items',

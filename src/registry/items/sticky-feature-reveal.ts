@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/sticky-feature-reveal/InteractiveStickyFeatureReveal.tsx?raw';
-import rawCssCode from '../../components/ui/sticky-feature-reveal/InteractiveStickyFeatureReveal.css?raw';
 
 export const stickyFeatureRevealItem: ComponentRegistryItem = {
   id: 'sticky-feature-reveal',
@@ -40,8 +38,8 @@ export function FeatureWalkthrough() {
     />
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'items',

@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/perspective-text/PerspectiveTextRibbon.tsx?raw';
-import rawCssCode from '../../components/ui/perspective-text/PerspectiveTextRibbon.css?raw';
 
 export const perspectiveTextRibbonItem: ComponentRegistryItem = {
   id: 'perspective-text-ribbon',
@@ -42,8 +40,8 @@ export function PerspectiveRibbonDemo() {
   );
 }`,
   installSnippet: 'npm install react react-dom',
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'items',

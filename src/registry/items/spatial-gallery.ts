@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/spatial-gallery/SpatialGallery.tsx?raw';
-import rawCssCode from '../../components/ui/spatial-gallery/SpatialGallery.css?raw';
 
 export const spatialGalleryItem: ComponentRegistryItem = {
   id: 'spatial-gallery',
@@ -46,8 +44,8 @@ export function CreativeShowcase() {
   );
 }`,
   installSnippet: 'npm install react react-dom',
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'variant',

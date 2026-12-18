@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/terminal-diff/TerminalCodeDiff.tsx?raw';
-import rawCssCode from '../../components/ui/terminal-diff/TerminalCodeDiff.css?raw';
 
 export const terminalCodeDiffItem: ComponentRegistryItem = {
   id: 'terminal-code-diff',
@@ -44,8 +42,8 @@ export function TerminalShowcase() {
     </div>
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'tabs',

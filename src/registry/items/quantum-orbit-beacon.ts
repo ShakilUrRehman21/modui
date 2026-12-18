@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/quantum-orbit-beacon/QuantumOrbitBeacon.tsx?raw';
-import rawCssCode from '../../components/ui/quantum-orbit-beacon/QuantumOrbitBeacon.css?raw';
 
 export const quantumOrbitBeaconItem: ComponentRegistryItem = {
   id: 'quantum-orbit-beacon',
@@ -44,8 +42,8 @@ export function QuantumBeaconDemo() {
     </div>
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'state',

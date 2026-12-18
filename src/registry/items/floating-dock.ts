@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/dock/FloatingDock.tsx?raw';
-import rawCssCode from '../../components/ui/dock/FloatingDock.css?raw';
 
 export const floatingDockItem: ComponentRegistryItem = {
     id: 'floating-dock',
@@ -92,8 +90,8 @@ export function DockDemo() {
     </div>
   );
 }`,
-    rawSourceCode,
-    rawCssCode,
+    rawSourceCode: '',
+    rawCssCode: '',
     propsDoc: [
       {
         name: 'items',

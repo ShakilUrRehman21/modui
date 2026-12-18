@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/caustic-surface/CausticRippleSurface.tsx?raw';
-import rawCssCode from '../../components/ui/caustic-surface/CausticRippleSurface.css?raw';
 
 export const causticRippleSurfaceItem: ComponentRegistryItem = {
     id: 'caustic-ripple-surface',
@@ -32,8 +30,8 @@ export function ClarityShowcase() {
   );
 }`,
     installSnippet: 'npm install react react-dom',
-    rawSourceCode,
-    rawCssCode,
+    rawSourceCode: '',
+    rawCssCode: '',
     propsDoc: [
       {
         name: 'variant',

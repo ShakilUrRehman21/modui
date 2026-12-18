@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/prism/ChromaticPrismCard.tsx?raw';
-import rawCssCode from '../../components/ui/prism/ChromaticPrismCard.css?raw';
 
 export const chromaticPrismCardItem: ComponentRegistryItem = {
     id: 'chromatic-prism-card',
@@ -32,8 +30,8 @@ export function SpecimenDemo() {
   );
 }`,
     installSnippet: 'npm install react react-dom',
-    rawSourceCode,
-    rawCssCode,
+    rawSourceCode: '',
+    rawCssCode: '',
     propsDoc: [
       {
         name: 'variant',

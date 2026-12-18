@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/webgl-aurora-backdrop/InteractiveWebGLAuroraBackdrop.tsx?raw';
-import rawCssCode from '../../components/ui/webgl-aurora-backdrop/InteractiveWebGLAuroraBackdrop.css?raw';
 
 export const webglAuroraBackdropItem: ComponentRegistryItem = {
   id: 'webgl-aurora-backdrop',
@@ -42,8 +40,8 @@ export function LandingHero() {
     />
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'variant',

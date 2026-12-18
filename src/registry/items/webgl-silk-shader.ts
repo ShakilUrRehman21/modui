@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/webgl-silk-shader/InteractiveWebGLSilkShader.tsx?raw';
-import rawCssCode from '../../components/ui/webgl-silk-shader/InteractiveWebGLSilkShader.css?raw';
 
 export const webglSilkShaderItem: ComponentRegistryItem = {
   id: 'webgl-silk-shader',
@@ -42,8 +40,8 @@ export function ProductHero() {
     />
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'variant',

@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/motion/KineticText.tsx?raw';
-import rawCssCode from '../../components/ui/motion/KineticText.css?raw';
 
 export const kineticTextItem: ComponentRegistryItem = {
     id: 'kinetic-text',
@@ -34,8 +32,8 @@ export function TypographyShowcase() {
     </div>
   );
 }`,
-    rawSourceCode,
-    rawCssCode,
+    rawSourceCode: '',
+    rawCssCode: '',
     propsDoc: [
       {
         name: 'text',

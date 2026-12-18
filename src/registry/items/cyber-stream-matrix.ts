@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/matrix/CyberStreamMatrix.tsx?raw';
-import rawCssCode from '../../components/ui/matrix/CyberStreamMatrix.css?raw';
 
 export const cyberStreamMatrixItem: ComponentRegistryItem = {
     id: 'cyber-stream-matrix',
@@ -49,8 +47,8 @@ export function MatrixHeroDemo() {
     </div>
   );
 }`,
-    rawSourceCode,
-    rawCssCode,
+    rawSourceCode: '',
+    rawCssCode: '',
     propsDoc: [
       {
         name: 'variant',

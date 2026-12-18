@@ -71,30 +71,59 @@ interface ExplorerPageProps {
   theme?: 'light' | 'dark';
 }
 
+const previewObserverCallbacks = new WeakMap<Element, () => void>();
+let sharedPreviewObserver: IntersectionObserver | null = null;
+
+function getSharedPreviewObserver(): IntersectionObserver | null {
+  if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') {
+    return null;
+  }
+  if (!sharedPreviewObserver) {
+    sharedPreviewObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const cb = previewObserverCallbacks.get(entry.target);
+            if (cb) cb();
+            sharedPreviewObserver?.unobserve(entry.target);
+            previewObserverCallbacks.delete(entry.target);
+          }
+        }
+      },
+      { rootMargin: '240px 0px', threshold: 0 }
+    );
+  }
+  return sharedPreviewObserver;
+}
+
 function LazyPreviewStage({ children }: { children: React.ReactNode }) {
   const stageRef = useRef<HTMLDivElement>(null);
-  const [inView, setInView] = useState(false);
+  const [hasEntered, setHasEntered] = useState(false);
 
   useEffect(() => {
     const el = stageRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') {
-      setInView(true);
+    if (!el || hasEntered) return;
+    const observer = getSharedPreviewObserver();
+    if (!observer) {
+      setHasEntered(true);
       return;
     }
-    const observer = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
-      { rootMargin: '220px 0px' }
-    );
+    previewObserverCallbacks.set(el, () => setHasEntered(true));
     observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+    return () => {
+      observer.unobserve(el);
+      previewObserverCallbacks.delete(el);
+    };
+  }, [hasEntered]);
 
   return (
     <div ref={stageRef} className="modui-card-preview-stage">
-      {inView ? children : null}
+      {hasEntered ? children : null}
     </div>
   );
 }
+
+const EXPLORER_BATCH_SIZE = 12;
 
 export const ExplorerPage: React.FC<ExplorerPageProps> = ({
   initialCategory,
@@ -103,6 +132,7 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory || 'All');
+  const [visibleCount, setVisibleCount] = useState<number>(EXPLORER_BATCH_SIZE);
 
   const searchRef = useRef<HTMLInputElement>(null);
   const pillsRef = useRef<HTMLDivElement>(null);
@@ -148,32 +178,67 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
 
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
+  const cardTiltRafRef = useRef<number>(0);
+  const glareCacheRef = useRef(new WeakMap<HTMLElement, HTMLElement | null>());
+
+  useEffect(() => {
+    return () => {
+      if (cardTiltRafRef.current) cancelAnimationFrame(cardTiltRafRef.current);
+    };
+  }, []);
+
   const handleCardMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const card = e.currentTarget;
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const cx = rect.width / 2;
-    const cy = rect.height / 2;
-    const rotX = ((y - cy) / cy) * -2.5;
-    const rotY = ((x - cx) / cx) * 2.5;
-    card.style.transform = `perspective(1200px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-4px)`;
-    const glare = card.querySelector('.modui-card-glare') as HTMLElement;
-    if (glare) {
-      glare.style.opacity = '1';
-      glare.style.setProperty('--gx', `${(x / rect.width) * 100}%`);
-      glare.style.setProperty('--gy', `${(y / rect.height) * 100}%`);
-    }
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+    if (cardTiltRafRef.current) cancelAnimationFrame(cardTiltRafRef.current);
+    cardTiltRafRef.current = requestAnimationFrame(() => {
+      cardTiltRafRef.current = 0;
+      const rect = card.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      const cx = rect.width / 2;
+      const cy = rect.height / 2;
+      const rotX = ((y - cy) / cy) * -2.5;
+      const rotY = ((x - cx) / cx) * 2.5;
+      card.style.transform = `perspective(1200px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-4px)`;
+      let glare = glareCacheRef.current.get(card);
+      if (glare === undefined) {
+        glare = card.querySelector('.modui-card-glare') as HTMLElement | null;
+        glareCacheRef.current.set(card, glare);
+      }
+      if (glare) {
+        glare.style.opacity = '1';
+        glare.style.setProperty('--gx', `${(x / rect.width) * 100}%`);
+        glare.style.setProperty('--gy', `${(y / rect.height) * 100}%`);
+      }
+    });
   };
 
   const handleCardMouseLeave = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (cardTiltRafRef.current) {
+      cancelAnimationFrame(cardTiltRafRef.current);
+      cardTiltRafRef.current = 0;
+    }
     const card = e.currentTarget;
     card.style.transform = '';
-    const glare = card.querySelector('.modui-card-glare') as HTMLElement;
+    const glare = glareCacheRef.current.get(card);
     if (glare) {
       glare.style.opacity = '0';
     }
   };
+
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const comp of COMPONENT_REGISTRY) {
+      counts[comp.category] = (counts[comp.category] || 0) + 1;
+    }
+    return counts;
+  }, []);
+
+  useEffect(() => {
+    setVisibleCount(EXPLORER_BATCH_SIZE);
+  }, [searchQuery, selectedCategory]);
 
   const filteredComponents = useMemo(() => {
     return COMPONENT_REGISTRY.filter((comp) => {
@@ -193,6 +258,12 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
       return true;
     });
   }, [searchQuery, selectedCategory]);
+
+  const visibleComponents = useMemo(
+    () => filteredComponents.slice(0, visibleCount),
+    [filteredComponents, visibleCount]
+  );
+  const remainingCount = Math.max(0, filteredComponents.length - visibleComponents.length);
 
   return (
     <div className="modui-explorer-wrap">
@@ -255,7 +326,7 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
               All <span className="modui-pill-count">{COMPONENT_REGISTRY.length}</span>
             </button>
             {COMPONENT_CATEGORIES.map((cat) => {
-              const count = COMPONENT_REGISTRY.filter((c) => c.category === cat).length;
+              const count = categoryCounts[cat] || 0;
               if (count === 0) return null;
               return (
                 <button
@@ -273,8 +344,9 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
 
         {/* Visual Component Cards Grid (No Boring Table) */}
         {filteredComponents.length > 0 ? (
-          <div className="modui-featured-grid modui-stagger" key={selectedCategory}>
-            {filteredComponents.map((comp) => (
+          <>
+            <div className="modui-featured-grid modui-stagger" key={selectedCategory}>
+              {visibleComponents.map((comp) => (
               <div
                 key={comp.id}
                 className="modui-featured-card modui-spotlight"
@@ -1360,7 +1432,19 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                 </div>
               </div>
             ))}
-          </div>
+            </div>
+            {remainingCount > 0 && (
+              <div style={{ display: 'flex', justifyContent: 'center', marginTop: '2.25rem' }}>
+                <button
+                  type="button"
+                  className="modui-secondary-btn"
+                  onClick={() => setVisibleCount((prev) => prev + EXPLORER_BATCH_SIZE)}
+                >
+                  Show more ({remainingCount} remaining)
+                </button>
+              </div>
+            )}
+          </>
         ) : (
           <div className="modui-empty-state">
             <p className="modui-empty-title">No components match “{searchQuery}”.</p>

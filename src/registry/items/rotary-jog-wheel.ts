@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/rotary/RotaryJogWheel.tsx?raw';
-import rawCssCode from '../../components/ui/rotary/RotaryJogWheel.css?raw';
 
 export const rotaryJogWheelItem: ComponentRegistryItem = {
     id: 'rotary-jog-wheel',
@@ -44,8 +42,8 @@ export function JogWheelDemo() {
     </div>
   );
 }`,
-    rawSourceCode,
-    rawCssCode,
+    rawSourceCode: '',
+    rawCssCode: '',
     propsDoc: [
       {
         name: 'value',

@@ -51,23 +51,32 @@ export function initReveal(): () => void {
   );
 
   const seen = new WeakSet<Element>();
-  const scan = () => {
-    document.querySelectorAll(REVEAL_SELECTOR).forEach((el) => {
-      if (seen.has(el)) return;
-      seen.add(el);
-      indexStaggerChildren(el);
-      if (!el.classList.contains('modui-in-view')) io.observe(el);
-    });
+  const registerEl = (el: Element) => {
+    if (seen.has(el)) return;
+    seen.add(el);
+    indexStaggerChildren(el);
+    if (!el.classList.contains('modui-in-view')) io.observe(el);
   };
 
-  scan();
+  document.querySelectorAll(REVEAL_SELECTOR).forEach(registerEl);
+
+  const pendingRoots = new Set<Element>();
   let queued = false;
-  const mo = new MutationObserver(() => {
-    if (queued) return;
+  const mo = new MutationObserver((mutations) => {
+    for (const m of mutations) {
+      m.addedNodes.forEach((node) => {
+        if (node instanceof Element) pendingRoots.add(node);
+      });
+    }
+    if (pendingRoots.size === 0 || queued) return;
     queued = true;
     requestAnimationFrame(() => {
       queued = false;
-      scan();
+      pendingRoots.forEach((root) => {
+        if (root.matches(REVEAL_SELECTOR)) registerEl(root);
+        root.querySelectorAll(REVEAL_SELECTOR).forEach(registerEl);
+      });
+      pendingRoots.clear();
     });
   });
   mo.observe(document.body, { childList: true, subtree: true });

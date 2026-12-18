@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/filmstrip/FilmstripGallery.tsx?raw';
-import rawCssCode from '../../components/ui/filmstrip/FilmstripGallery.css?raw';
 
 export const filmstripGalleryItem: ComponentRegistryItem = {
     id: 'filmstrip-gallery',
@@ -41,8 +39,8 @@ export function CinemaGalleryDemo() {
   );
 }`,
     installSnippet: 'npm install react react-dom',
-    rawSourceCode,
-    rawCssCode,
+    rawSourceCode: '',
+    rawCssCode: '',
     propsDoc: [
       {
         name: 'items',

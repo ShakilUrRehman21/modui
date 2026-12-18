@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/webgl-crystal-facet/InteractiveWebGLCrystalFacet.tsx?raw';
-import rawCssCode from '../../components/ui/webgl-crystal-facet/InteractiveWebGLCrystalFacet.css?raw';
 
 export const webglCrystalFacetItem: ComponentRegistryItem = {
   id: 'webgl-crystal-facet',
@@ -41,8 +39,8 @@ export function HeroCrystalFacet() {
     />
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'variant',

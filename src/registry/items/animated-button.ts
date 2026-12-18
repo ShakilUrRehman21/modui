@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/button/AnimatedButton.tsx?raw';
-import rawCssCode from '../../components/ui/button/AnimatedButton.css?raw';
 
 export const animatedButtonItem: ComponentRegistryItem = {
     id: 'animated-button',
@@ -58,8 +56,8 @@ export function ButtonShowcase() {
     </div>
   );
 }`,
-    rawSourceCode,
-    rawCssCode,
+    rawSourceCode: '',
+    rawCssCode: '',
     propsDoc: [
       {
         name: 'variant',

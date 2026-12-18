@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/pixel-trail-showcase/InteractivePixelTrailShowcase.tsx?raw';
-import rawCssCode from '../../components/ui/pixel-trail-showcase/InteractivePixelTrailShowcase.css?raw';
 
 export const pixelTrailShowcaseItem: ComponentRegistryItem = {
   id: 'pixel-trail-showcase',
@@ -43,8 +41,8 @@ export function HeroPixelTrail() {
     />
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'variant',

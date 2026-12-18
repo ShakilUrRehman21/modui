@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/liquid-text-morph/InteractiveLiquidTextMorph.tsx?raw';
-import rawCssCode from '../../components/ui/liquid-text-morph/InteractiveLiquidTextMorph.css?raw';
 
 export const liquidTextMorphItem: ComponentRegistryItem = {
   id: 'liquid-text-morph',
@@ -41,8 +39,8 @@ export function HeroHeadline() {
     />
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     { name: 'words', type: 'string[]', defaultValue: "['ModUI', 'Motion', 'Physics', 'Tactile']", description: 'Array of words to cycle through on each hover.' },
     { name: 'variant', type: "'obsidian-white' | 'cobalt-glow' | 'emerald-mint' | 'porcelain-ink'", defaultValue: "'obsidian-white'", description: 'Color theme for the morphing typography.' },

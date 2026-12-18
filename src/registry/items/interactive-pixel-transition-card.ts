@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/pixel-transition-card/InteractivePixelTransitionCard.tsx?raw';
-import rawCssCode from '../../components/ui/pixel-transition-card/InteractivePixelTransitionCard.css?raw';
 
 export const interactivePixelTransitionCardItem: ComponentRegistryItem = {
   id: 'interactive-pixel-transition-card',
@@ -51,8 +49,8 @@ export function ProductPixelReveal() {
     </div>
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'gridSize',

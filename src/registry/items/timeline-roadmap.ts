@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/timeline/TimelineRoadmap.tsx?raw';
-import rawCssCode from '../../components/ui/timeline/TimelineRoadmap.css?raw';
 
 export const timelineRoadmapItem: ComponentRegistryItem = {
     id: 'timeline-roadmap',
@@ -38,8 +36,8 @@ export function RoadmapDemo() {
   );
 }`,
     installSnippet: 'npm install react react-dom',
-    rawSourceCode,
-    rawCssCode,
+    rawSourceCode: '',
+    rawCssCode: '',
     propsDoc: [
       {
         name: 'items',

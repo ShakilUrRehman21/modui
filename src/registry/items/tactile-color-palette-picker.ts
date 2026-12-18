@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/color-palette-picker/TactileColorPalettePicker.tsx?raw';
-import rawCssCode from '../../components/ui/color-palette-picker/TactileColorPalettePicker.css?raw';
 
 export const tactileColorPalettePickerItem: ComponentRegistryItem = {
   id: 'tactile-color-palette-picker',
@@ -59,8 +57,8 @@ export function BrandColorStudio() {
     </div>
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'initialHue',

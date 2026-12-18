@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/tactile-step-wizard/TactileStepWizard.tsx?raw';
-import rawCssCode from '../../components/ui/tactile-step-wizard/TactileStepWizard.css?raw';
 
 export const tactileStepWizardItem: ComponentRegistryItem = {
   id: 'tactile-step-wizard',
@@ -65,8 +63,8 @@ export function WizardDemo() {
     />
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'steps',

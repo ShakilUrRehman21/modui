@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/flip-clock/FlipClockCountdown.tsx?raw';
-import rawCssCode from '../../components/ui/flip-clock/FlipClockCountdown.css?raw';
 
 export const flipClockCountdownItem: ComponentRegistryItem = {
   id: 'flip-clock-countdown',
@@ -49,8 +47,8 @@ export function LaunchHeroCountdown() {
     </div>
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'targetDate',

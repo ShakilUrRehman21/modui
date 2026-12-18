@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/aperture/ApertureIrisLens.tsx?raw';
-import rawCssCode from '../../components/ui/aperture/ApertureIrisLens.css?raw';
 
 export const apertureIrisLensItem: ComponentRegistryItem = {
     id: 'aperture-iris-lens',
@@ -31,8 +29,8 @@ export function OpticsDemo() {
   );
 }`,
     installSnippet: 'npm install react react-dom',
-    rawSourceCode,
-    rawCssCode,
+    rawSourceCode: '',
+    rawCssCode: '',
     propsDoc: [
       {
         name: 'variant',

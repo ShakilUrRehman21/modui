@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/unfold-showcase-3d/Interactive3DUnfoldShowcase.tsx?raw';
-import rawCssCode from '../../components/ui/unfold-showcase-3d/Interactive3DUnfoldShowcase.css?raw';
 
 export const unfoldShowcase3dItem: ComponentRegistryItem = {
   id: 'unfold-showcase-3d',
@@ -41,8 +39,8 @@ export function ProductHeroConsole() {
     />
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'variant',

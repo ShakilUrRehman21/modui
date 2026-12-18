@@ -2,6 +2,7 @@ import React, { useState, useEffect, useLayoutEffect, useRef, Suspense } from 'r
 import { updatePageSeo, generateComponentJsonLd } from '../lib/seo';
 import { Badge } from '../components/ui/badge';
 import { COMPONENT_REGISTRY } from '../registry/components';
+import { loadComponentRawCode } from '../registry/rawCodeLoaders';
 import { trackCopyCode, trackGithubClick } from '../lib/analytics';
 import { COMPONENT_DEMOS } from './component-demos';
 import './ComponentDetailPage.css';
@@ -58,6 +59,27 @@ export const ComponentDetailPage: React.FC<ComponentDetailPageProps> = ({
 
   // Main navigation tabs
   const [activeTab, setActiveTab] = useState<'code' | 'props' | 'a11y'>('code');
+  const [loadedCode, setLoadedCode] = useState<{ tsx: string; css: string }>({
+    tsx: component?.rawSourceCode || '',
+    css: component?.rawCssCode || '',
+  });
+
+  useEffect(() => {
+    if (!component) return;
+    let cancelled = false;
+    setLoadedCode({
+      tsx: component.rawSourceCode || '',
+      css: component.rawCssCode || '',
+    });
+    if (!component.rawSourceCode || !component.rawCssCode) {
+      loadComponentRawCode(component.sourceLocation).then((res) => {
+        if (!cancelled) setLoadedCode(res);
+      });
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, [component]);
 
   // Sliding underline under the active documentation tab
   const tabsRef = useRef<HTMLDivElement>(null);
@@ -104,8 +126,8 @@ export const ComponentDetailPage: React.FC<ComponentDetailPageProps> = ({
   };
 
   const getActiveCode = () => {
-    if (selectedFile === 'tsx') return component.rawSourceCode;
-    if (selectedFile === 'css') return component.rawCssCode;
+    if (selectedFile === 'tsx') return loadedCode.tsx || '// Loading component source...';
+    if (selectedFile === 'css') return loadedCode.css || '/* Loading component stylesheet... */';
     return component.codeSnippet;
   };
 

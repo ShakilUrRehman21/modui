@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/focus-card-grid/InteractiveFocusCardGrid.tsx?raw';
-import rawCssCode from '../../components/ui/focus-card-grid/InteractiveFocusCardGrid.css?raw';
 
 export const focusCardGridItem: ComponentRegistryItem = {
   id: 'focus-card-grid',
@@ -41,8 +39,8 @@ export function FeatureShowcase() {
     />
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'items',

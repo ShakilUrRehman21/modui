@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/slider/BeforeAfterSlider.tsx?raw';
-import rawCssCode from '../../components/ui/slider/BeforeAfterSlider.css?raw';
 
 export const beforeAfterSliderItem: ComponentRegistryItem = {
     id: 'before-after-slider',
@@ -38,8 +36,8 @@ export function SliderDemo() {
     </div>
   );
 }`,
-    rawSourceCode,
-    rawCssCode,
+    rawSourceCode: '',
+    rawCssCode: '',
     propsDoc: [
       {
         name: 'beforeImage',

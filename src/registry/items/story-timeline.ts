@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/story-timeline/StoryTimeline.tsx?raw';
-import rawCssCode from '../../components/ui/story-timeline/StoryTimeline.css?raw';
 
 export const storyTimelineItem: ComponentRegistryItem = {
   id: 'story-timeline',
@@ -41,8 +39,8 @@ export function StoryReelDemo() {
   );
 }`,
   installSnippet: 'npm install react react-dom',
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'variant',

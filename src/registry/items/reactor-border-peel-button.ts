@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/reactor-border-peel-button/ReactorBorderPeelButton.tsx?raw';
-import rawCssCode from '../../components/ui/reactor-border-peel-button/ReactorBorderPeelButton.css?raw';
 
 export const reactorBorderPeelButtonItem: ComponentRegistryItem = {
   id: 'reactor-border-peel-button',
@@ -53,8 +51,8 @@ export function HeroCTA() {
     </ReactorBorderPeelButton>
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     { name: 'children', type: 'React.ReactNode', defaultValue: "'Explore Components'", description: 'Button label content.' },
     { name: 'icon', type: 'React.ReactNode', description: 'Optional leading icon.' },
