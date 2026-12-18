@@ -60,6 +60,8 @@ import { InteractiveWebGLShaderRibbonPlane } from '../components/ui/webgl-shader
 import { InteractivePixelTrailShowcase } from '../components/ui/pixel-trail-showcase';
 import { InteractiveWebGLIridescentBlob } from '../components/ui/webgl-iridescent-blob';
 import { InteractiveWebGLCrystalFacet } from '../components/ui/webgl-crystal-facet';
+import { InteractiveWebGLAuroraBackdrop } from '../components/ui/webgl-aurora-backdrop';
+import { InteractiveWebGLSilkShader } from '../components/ui/webgl-silk-shader';
 import { trackPreviewOpen } from '../lib/analytics';
 import './ExplorerPage.css';
 
@@ -1267,6 +1269,26 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                         compact={true}
                         soundEnabled={false}
                         variant={isDark ? 'cobalt-sapphire' : 'porcelain-quartz'}
+                      />
+                    </div>
+                  )}
+
+                  {comp.slug === 'webgl-aurora-backdrop' && (
+                    <div className="modui-card-preview-surface modui-card-preview-surface--bleed">
+                      <InteractiveWebGLAuroraBackdrop
+                        compact={true}
+                        soundEnabled={false}
+                        variant={isDark ? 'cobalt-aurora' : 'porcelain-aurora'}
+                      />
+                    </div>
+                  )}
+
+                  {comp.slug === 'webgl-silk-shader' && (
+                    <div className="modui-card-preview-surface modui-card-preview-surface--bleed">
+                      <InteractiveWebGLSilkShader
+                        compact={true}
+                        soundEnabled={false}
+                        variant={isDark ? 'cobalt-silk' : 'porcelain-silk'}
                       />
                     </div>
                   )}

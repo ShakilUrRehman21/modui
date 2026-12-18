@@ -1,0 +1,180 @@
+/* ==========================================================================
+   InteractiveWebGLAuroraBackdrop — Three.js GLSL flowing Aurora hero section
+   Pure standard CSS custom properties; zero Tailwind utility classes.
+   ========================================================================== */
+
+.webgl-aurora-backdrop {
+  --wab-bg: #06080f;
+  --wab-border: rgba(255, 255, 255, 0.1);
+  --wab-accent: #5c7cff;
+  --wab-text: #f4f4f6;
+  --wab-sub: rgba(244, 244, 246, 0.78);
+  --wab-kicker-bg: rgba(255, 255, 255, 0.08);
+  --wab-kicker-border: rgba(255, 255, 255, 0.16);
+  --wab-cta-bg: rgba(255, 255, 255, 0.94);
+  --wab-cta-text: #090a0e;
+
+  position: relative;
+  width: 100%;
+  height: 360px;
+  border-radius: 14px;
+  border: 1px solid var(--wab-border);
+  background: var(--wab-bg);
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.webgl-aurora-backdrop:focus-visible {
+  border-color: var(--wab-accent);
+  box-shadow: 0 0 0 3px rgba(92, 124, 255, 0.28);
+}
+
+.wab--compact {
+  height: 100%;
+  border: none;
+  border-radius: 0;
+}
+
+.wab--emerald-borealis {
+  --wab-accent: #34d399;
+}
+
+.wab--solar-horizon {
+  --wab-accent: #f59e0b;
+}
+
+.wab--porcelain-aurora {
+  --wab-bg: #f8fafc;
+  --wab-border: rgba(15, 23, 42, 0.12);
+  --wab-accent: #2563eb;
+  --wab-text: #0f172a;
+  --wab-sub: #475569;
+  --wab-kicker-bg: rgba(37, 99, 235, 0.08);
+  --wab-kicker-border: rgba(37, 99, 235, 0.22);
+  --wab-cta-bg: #0f172a;
+  --wab-cta-text: #ffffff;
+}
+
+.wab-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.wab-stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.wab-fallback-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 45%, rgba(92, 124, 255, 0.34), transparent 68%),
+    radial-gradient(ellipse 75% 45% at 65% 55%, rgba(52, 211, 153, 0.26), transparent 65%),
+    var(--wab-bg);
+  pointer-events: none;
+}
+
+.wab-overlay {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px 24px;
+  pointer-events: none;
+}
+
+.wab--compact .wab-overlay {
+  padding: 14px;
+}
+
+.wab-kicker {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--wab-kicker-bg);
+  border: 1px solid var(--wab-kicker-border);
+  color: var(--wab-text);
+  backdrop-filter: blur(8px);
+  margin-bottom: 14px;
+}
+
+.wab--compact .wab-kicker {
+  font-size: 9.5px;
+  padding: 3px 8px;
+  margin-bottom: 8px;
+}
+
+.wab-title {
+  margin: 0;
+  font-size: clamp(24px, 3.8vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  max-width: 620px;
+  color: var(--wab-text);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+.wab--porcelain-aurora .wab-title {
+  text-shadow: none;
+}
+
+.wab--compact .wab-title {
+  font-size: 16px;
+  max-width: 240px;
+}
+
+.wab-sub {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--wab-sub);
+  max-width: 460px;
+}
+
+.wab--compact .wab-sub {
+  display: none;
+}
+
+.wab-cta {
+  pointer-events: auto;
+  margin-top: 18px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: none;
+  background: var(--wab-cta-bg);
+  color: var(--wab-cta-text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.wab-cta:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.wab--compact .wab-cta {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .webgl-aurora-backdrop,
+  .wab-cta {
+    transition: none;
+  }
+}
