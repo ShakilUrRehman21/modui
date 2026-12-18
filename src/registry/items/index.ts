@@ -59,6 +59,8 @@ import { webglShaderRibbonPlaneItem } from './webgl-shader-ribbon-plane';
 import { pixelTrailShowcaseItem } from './pixel-trail-showcase';
 import { webglIridescentBlobItem } from './webgl-iridescent-blob';
 import { webglCrystalFacetItem } from './webgl-crystal-facet';
+import { webglAuroraBackdropItem } from './webgl-aurora-backdrop';
+import { webglSilkShaderItem } from './webgl-silk-shader';
 
 export const allRegistryItems: ComponentRegistryItem[] = [
   animatedButtonItem,
@@ -121,4 +123,6 @@ export const allRegistryItems: ComponentRegistryItem[] = [
   pixelTrailShowcaseItem,
   webglIridescentBlobItem,
   webglCrystalFacetItem,
+  webglAuroraBackdropItem,
+  webglSilkShaderItem,
 ];

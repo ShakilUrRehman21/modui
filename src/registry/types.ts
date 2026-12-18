@@ -2,7 +2,8 @@ export type ComponentCategory =
   | 'Buttons and Actions'
   | 'Status & Indicators'
   | 'Typography & Motion'
-  | '3D & Interactive Showcase';
+  | '3D & Interactive Showcase'
+  | 'Hero Sections';
 
 export type ComponentStatus = 'published' | 'in-progress';
 
@@ -41,4 +42,5 @@ export const COMPONENT_CATEGORIES: ComponentCategory[] = [
   'Status & Indicators',
   'Typography & Motion',
   '3D & Interactive Showcase',
+  'Hero Sections',
 ];

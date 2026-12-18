@@ -1,0 +1,180 @@
+/* ==========================================================================
+   InteractiveWebGLSilkShader — Three.js GLSL liquid silk hero section
+   Pure standard CSS custom properties; zero Tailwind utility classes.
+   ========================================================================== */
+
+.webgl-silk-shader {
+  --wss-bg: #07080d;
+  --wss-border: rgba(255, 255, 255, 0.1);
+  --wss-accent: #5c7cff;
+  --wss-text: #f4f4f6;
+  --wss-sub: rgba(244, 244, 246, 0.78);
+  --wss-kicker-bg: rgba(255, 255, 255, 0.08);
+  --wss-kicker-border: rgba(255, 255, 255, 0.16);
+  --wss-cta-bg: rgba(255, 255, 255, 0.94);
+  --wss-cta-text: #090a0e;
+
+  position: relative;
+  width: 100%;
+  height: 360px;
+  border-radius: 14px;
+  border: 1px solid var(--wss-border);
+  background: var(--wss-bg);
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.webgl-silk-shader:focus-visible {
+  border-color: var(--wss-accent);
+  box-shadow: 0 0 0 3px rgba(92, 124, 255, 0.28);
+}
+
+.wss--compact {
+  height: 100%;
+  border: none;
+  border-radius: 0;
+}
+
+.wss--emerald-silk {
+  --wss-accent: #34d399;
+}
+
+.wss--obsidian-chrome {
+  --wss-accent: #e4e4e7;
+}
+
+.wss--porcelain-silk {
+  --wss-bg: #f8fafc;
+  --wss-border: rgba(15, 23, 42, 0.12);
+  --wss-accent: #2563eb;
+  --wss-text: #0f172a;
+  --wss-sub: #475569;
+  --wss-kicker-bg: rgba(37, 99, 235, 0.08);
+  --wss-kicker-border: rgba(37, 99, 235, 0.22);
+  --wss-cta-bg: #0f172a;
+  --wss-cta-text: #ffffff;
+}
+
+.wss-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.wss-stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.wss-fallback-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(92, 124, 255, 0.28), transparent 55%),
+    radial-gradient(circle at 75% 70%, rgba(52, 211, 153, 0.22), transparent 55%),
+    var(--wss-bg);
+  pointer-events: none;
+}
+
+.wss-overlay {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px 24px;
+  pointer-events: none;
+}
+
+.wss--compact .wss-overlay {
+  padding: 14px;
+}
+
+.wss-kicker {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--wss-kicker-bg);
+  border: 1px solid var(--wss-kicker-border);
+  color: var(--wss-text);
+  backdrop-filter: blur(8px);
+  margin-bottom: 14px;
+}
+
+.wss--compact .wss-kicker {
+  font-size: 9.5px;
+  padding: 3px 8px;
+  margin-bottom: 8px;
+}
+
+.wss-title {
+  margin: 0;
+  font-size: clamp(24px, 3.8vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  max-width: 620px;
+  color: var(--wss-text);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+.wss--porcelain-silk .wss-title {
+  text-shadow: none;
+}
+
+.wss--compact .wss-title {
+  font-size: 16px;
+  max-width: 240px;
+}
+
+.wss-sub {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--wss-sub);
+  max-width: 460px;
+}
+
+.wss--compact .wss-sub {
+  display: none;
+}
+
+.wss-cta {
+  pointer-events: auto;
+  margin-top: 18px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: none;
+  background: var(--wss-cta-bg);
+  color: var(--wss-cta-text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.wss-cta:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.wss--compact .wss-cta {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .webgl-silk-shader,
+  .wss-cta {
+    transition: none;
+  }
+}

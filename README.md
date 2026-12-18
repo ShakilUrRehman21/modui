@@ -29,6 +29,8 @@
 
 | Component | Category | Highlights | Live Demo |
 | :--- | :--- | :--- | :--- |
+| **Interactive WebGL Silk Shader** | Hero Sections | Three.js GLSL liquid silk hero section with procedural sheen, pointer ripple, and CTA slot | [Open](https://modui.online/components/webgl-silk-shader) |
+| **Interactive WebGL Aurora Backdrop** | Hero Sections | Three.js GLSL flowing Aurora Borealis hero section with pointer light warp and CTA slot | [Open](https://modui.online/components/webgl-aurora-backdrop) |
 | **Interactive WebGL Crystal Facet** | 3D & Interactive Showcase | Flat-shaded Three.js crystal polyhedron that morphs across 4 jewel cuts on click | [Open](https://modui.online/components/webgl-crystal-facet) |
 | **Interactive WebGL Iridescent Blob** | 3D & Interactive Showcase | Real-time Three.js GLSL Fresnel shader sphere with drag-to-orbit inertia and harmonic pulse | [Open](https://modui.online/components/webgl-iridescent-blob) |
 | **Interactive Pixel Trail Showcase** | 3D & Interactive Showcase | Decaying rounded, square, or circular pixel trails with click bursts | [Open](https://modui.online/components/pixel-trail-showcase) |

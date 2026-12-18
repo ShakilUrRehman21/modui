@@ -93,6 +93,7 @@ The following candidates have been rejected by the user and **must never be prop
 84. 3D Curved Showcase (`Interactive3DCurvedShowcase`), 3D Perspective Wall (`Interactive3DPerspectiveWall`), Spatial Drawer Card (`InteractiveSpatialDrawerCard`)
 85. Gradient Blinds (`InteractiveGradientBlindsStage`), Prism Dispersion (`InteractivePrismDispersionHero`), Dark Corona (`InteractiveDarkCoronaCanvas`)
 86. Torus Knot Mesh (`InteractiveWebGLTorusKnotMesh`), Geodesic Globe (`InteractiveWebGLGeodesicGlobe`), Nebula Field (`InteractiveWebGLNebulaField`)
+87. Voxel Wave Cube (`InteractiveWebGLVoxelWaveCube`), Voxel Terrain Grid (`InteractiveWebGLVoxelTerrainGrid`), Morphing Cube Lattice (`InteractiveWebGLMorphingCubeLattice`)
 - **Zero Repeat Rule**: Once a candidate is rejected or passed over in a batch, add it to the blacklist and NEVER propose or re-suggest it again.
 - **Caliber Rule**: Always inspect existing primitives in `src/components/ui/` and benchmark against **21st.dev**, **React Bits**, **Magic UI**, **Aceternity UI**, and **Skiper UI**. Every proposed component must combine real product/landing-page utility with signature tactile/kinetic craft — never suggest plain CRUD widgets, basic toggles, or duplicates of existing ModUI primitives.
 - **First-Shot Flagship Rule**: Never present barebones or half-baked previews expecting the user to ask for refinements. Deliver full multi-layered polish (60fps spring damping, ambient depth, spotlight/rim lighting, and crisp UI framing) on the very first preview.
