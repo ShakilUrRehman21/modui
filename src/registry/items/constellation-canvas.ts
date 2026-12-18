@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/constellation-canvas/InteractiveConstellationCanvas.tsx?raw';
-import rawCssCode from '../../components/ui/constellation-canvas/InteractiveConstellationCanvas.css?raw';
 
 export const constellationCanvasItem: ComponentRegistryItem = {
   id: 'constellation-canvas',
@@ -42,8 +40,8 @@ export function ConstellationHero() {
     />
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'variant',

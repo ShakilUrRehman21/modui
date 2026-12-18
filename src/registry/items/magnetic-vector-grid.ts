@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/magnetic-vector-grid/InteractiveMagneticVectorGrid.tsx?raw';
-import rawCssCode from '../../components/ui/magnetic-vector-grid/InteractiveMagneticVectorGrid.css?raw';
 
 export const magneticVectorGridItem: ComponentRegistryItem = {
   id: 'magnetic-vector-grid',
@@ -43,8 +41,8 @@ export function HeroVectorBackground() {
     />
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'variant',

@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/webgl-shader-ribbon-plane/InteractiveWebGLShaderRibbonPlane.tsx?raw';
-import rawCssCode from '../../components/ui/webgl-shader-ribbon-plane/InteractiveWebGLShaderRibbonPlane.css?raw';
 
 export const webglShaderRibbonPlaneItem: ComponentRegistryItem = {
   id: 'webgl-shader-ribbon-plane',
@@ -43,8 +41,8 @@ export function HeroShaderRibbonPlane() {
     />
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'variant',

@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/live-avatar-stack/InteractiveLiveAvatarStack.tsx?raw';
-import rawCssCode from '../../components/ui/live-avatar-stack/InteractiveLiveAvatarStack.css?raw';
 
 export const interactiveLiveAvatarStackItem: ComponentRegistryItem = {
   id: 'interactive-live-avatar-stack',
@@ -67,8 +65,8 @@ export function LiveDocumentCollaborators() {
     </div>
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'teammates',

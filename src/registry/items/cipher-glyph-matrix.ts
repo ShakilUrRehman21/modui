@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/cipher-glyph/CipherGlyphMatrix.tsx?raw';
-import rawCssCode from '../../components/ui/cipher-glyph/CipherGlyphMatrix.css?raw';
 
 export const cipherGlyphMatrixItem: ComponentRegistryItem = {
   id: 'cipher-glyph-matrix',
@@ -36,8 +34,8 @@ export function CipherDemo() {
     </div>
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'text',

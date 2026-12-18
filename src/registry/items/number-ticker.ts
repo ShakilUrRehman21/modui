@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/counter/NumberTicker.tsx?raw';
-import rawCssCode from '../../components/ui/counter/NumberTicker.css?raw';
 
 export const numberTickerItem: ComponentRegistryItem = {
     id: 'number-ticker',
@@ -64,8 +62,8 @@ export function MetricsShowcase() {
     </div>
   );
 }`,
-    rawSourceCode,
-    rawCssCode,
+    rawSourceCode: '',
+    rawCssCode: '',
     propsDoc: [
       {
         name: 'value',

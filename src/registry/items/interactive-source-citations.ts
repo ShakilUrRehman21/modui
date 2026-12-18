@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/source-citations/InteractiveSourceCitations.tsx?raw';
-import rawCssCode from '../../components/ui/source-citations/InteractiveSourceCitations.css?raw';
 
 export const interactiveSourceCitationsItem: ComponentRegistryItem = {
   id: 'interactive-source-citations',
@@ -55,8 +53,8 @@ export function GroundedAnswerView() {
     </div>
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'segments',

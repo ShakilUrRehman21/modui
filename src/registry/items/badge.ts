@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/badge/Badge.tsx?raw';
-import rawCssCode from '../../components/ui/badge/Badge.css?raw';
 
 export const badgeItem: ComponentRegistryItem = {
     id: 'badge',
@@ -30,8 +28,8 @@ export function BadgeShowcase() {
     </div>
   );
 }`,
-    rawSourceCode,
-    rawCssCode,
+    rawSourceCode: '',
+    rawCssCode: '',
     propsDoc: [
       {
         name: 'variant',

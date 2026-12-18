@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/sentiment-rating-pill/InteractiveSentimentRatingPill.tsx?raw';
-import rawCssCode from '../../components/ui/sentiment-rating-pill/InteractiveSentimentRatingPill.css?raw';
 
 export const interactiveSentimentRatingPillItem: ComponentRegistryItem = {
   id: 'interactive-sentiment-rating-pill',
@@ -65,8 +63,8 @@ export function CustomerFeedbackSection() {
     </div>
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'value',

@@ -137,7 +137,11 @@ function playRibbonHarmonic() {
   if (!AudioCtx) return;
 
   try {
-    const ctx = new AudioCtx();
+    const holder = AudioCtx as unknown as { __moduiSharedCtx?: AudioContext };
+    if (!holder.__moduiSharedCtx || holder.__moduiSharedCtx.state === 'closed') {
+      holder.__moduiSharedCtx = new AudioCtx();
+    }
+    const ctx = holder.__moduiSharedCtx;
     if (ctx.state === 'suspended') {
       void ctx.resume();
     }
@@ -292,6 +296,27 @@ export const InteractiveWebGLShaderRibbonPlane = forwardRef<
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
     let rafId = 0;
+    let isDocVisible = !document.hidden;
+    let isStageVisible = true;
+    const shouldRun = () => isDocVisible && isStageVisible;
+    const startLoop = () => {
+      if (!rafId && shouldRun()) rafId = requestAnimationFrame(renderFrame);
+    };
+    const stopLoop = () => {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    };
+    const onVisChange = () => {
+      isDocVisible = !document.hidden;
+      if (shouldRun()) startLoop(); else stopLoop();
+    };
+    document.addEventListener('visibilitychange', onVisChange);
+    const io = typeof IntersectionObserver !== 'undefined'
+      ? new IntersectionObserver(([entry]) => {
+          isStageVisible = entry.isIntersecting;
+          if (shouldRun()) startLoop(); else stopLoop();
+        }, { rootMargin: '120px 0px' })
+      : null;
+    io?.observe(stage);
     let elapsed = 0;
     let lastTime = performance.now();
 
@@ -346,13 +371,15 @@ export const InteractiveWebGLShaderRibbonPlane = forwardRef<
       material.uniforms.uCrestColor.value.setRGB(...activePal.crest);
 
       renderer?.render(scene, camera);
-      rafId = requestAnimationFrame(renderFrame);
+      rafId = shouldRun() ? requestAnimationFrame(renderFrame) : 0;
     };
 
     rafId = requestAnimationFrame(renderFrame);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      stopLoop();
+      document.removeEventListener('visibilitychange', onVisChange);
+      io?.disconnect();
       observer?.disconnect();
       geometry.dispose();
       material.dispose();

@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/webgl-iridescent-blob/InteractiveWebGLIridescentBlob.tsx?raw';
-import rawCssCode from '../../components/ui/webgl-iridescent-blob/InteractiveWebGLIridescentBlob.css?raw';
 
 export const webglIridescentBlobItem: ComponentRegistryItem = {
   id: 'webgl-iridescent-blob',
@@ -43,8 +41,8 @@ export function HeroIridescentBlob() {
     />
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'variant',

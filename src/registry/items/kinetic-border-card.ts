@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/kinetic-border-card/InteractiveKineticBorderCard.tsx?raw';
-import rawCssCode from '../../components/ui/kinetic-border-card/InteractiveKineticBorderCard.css?raw';
 
 export const kineticBorderCardItem: ComponentRegistryItem = {
   id: 'kinetic-border-card',
@@ -50,8 +48,8 @@ export function FeatureCard() {
     />
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     { name: 'badge', type: 'React.ReactNode', defaultValue: "'Edge Runtime'", description: 'Small uppercase eyebrow label.' },
     { name: 'title', type: 'React.ReactNode', defaultValue: "'Zero-Latency Routing'", description: 'Primary card heading.' },

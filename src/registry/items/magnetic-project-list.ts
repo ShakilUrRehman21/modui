@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/magnetic-project-list/MagneticProjectList.tsx?raw';
-import rawCssCode from '../../components/ui/magnetic-project-list/MagneticProjectList.css?raw';
 
 export const magneticProjectListItem: ComponentRegistryItem = {
   id: 'magnetic-project-list',
@@ -40,8 +38,8 @@ export function PortfolioWorkSection() {
   );
 }`,
   installSnippet: 'npm install react react-dom',
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'variant',

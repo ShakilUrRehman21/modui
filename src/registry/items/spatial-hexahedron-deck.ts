@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/spatial-hexahedron-deck/SpatialHexahedronDeck.tsx?raw';
-import rawCssCode from '../../components/ui/spatial-hexahedron-deck/SpatialHexahedronDeck.css?raw';
 
 export const spatialHexahedronDeckItem: ComponentRegistryItem = {
   id: 'spatial-hexahedron-deck',
@@ -52,8 +50,8 @@ export function ProductPillarHero() {
     </div>
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'variant',

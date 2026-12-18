@@ -47,7 +47,11 @@ function playRippleTone(distanceFactor = 0.5) {
   if (!AudioCtx) return;
 
   try {
-    const ctx = new AudioCtx();
+    const holder = AudioCtx as unknown as { __moduiSharedCtx?: AudioContext };
+    if (!holder.__moduiSharedCtx || holder.__moduiSharedCtx.state === 'closed') {
+      holder.__moduiSharedCtx = new AudioCtx();
+    }
+    const ctx = holder.__moduiSharedCtx;
     if (ctx.state === 'suspended') {
       void ctx.resume();
     }

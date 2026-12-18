@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/reaction-pill-bar/InteractiveReactionPillBar.tsx?raw';
-import rawCssCode from '../../components/ui/reaction-pill-bar/InteractiveReactionPillBar.css?raw';
 
 export const interactiveReactionPillBarItem: ComponentRegistryItem = {
   id: 'interactive-reaction-pill-bar',
@@ -57,8 +55,8 @@ export function ActivityReactionDock() {
     </div>
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'reactions',

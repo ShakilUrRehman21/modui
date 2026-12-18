@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/carousel/CylindricalCarousel.tsx?raw';
-import rawCssCode from '../../components/ui/carousel/CylindricalCarousel.css?raw';
 
 export const cylindricalCarouselItem: ComponentRegistryItem = {
     id: 'cylindrical-carousel',
@@ -67,8 +65,8 @@ export function CarouselDemo() {
     </div>
   );
 }`,
-    rawSourceCode,
-    rawCssCode,
+    rawSourceCode: '',
+    rawCssCode: '',
     propsDoc: [
       {
         name: 'items',

@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/true-focus-text/InteractiveTrueFocusText.tsx?raw';
-import rawCssCode from '../../components/ui/true-focus-text/InteractiveTrueFocusText.css?raw';
 
 export const trueFocusTextItem: ComponentRegistryItem = {
   id: 'true-focus-text',
@@ -42,8 +40,8 @@ export function HeroTrueFocus() {
     />
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'words',

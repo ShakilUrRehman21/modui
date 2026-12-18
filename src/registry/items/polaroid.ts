@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/polaroid/Polaroid.tsx?raw';
-import rawCssCode from '../../components/ui/polaroid/Polaroid.css?raw';
 
 export const polaroidItem: ComponentRegistryItem = {
   id: 'polaroid',
@@ -39,8 +37,8 @@ export function PortfolioGalleryDemo() {
   );
 }`,
   installSnippet: 'npm install react react-dom',
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'variant',

@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/page-turn/PageTurnBook.tsx?raw';
-import rawCssCode from '../../components/ui/page-turn/PageTurnBook.css?raw';
 
 export const pageTurnBookItem: ComponentRegistryItem = {
   id: 'page-turn-book',
@@ -39,8 +37,8 @@ export function PageTurnDemo() {
   );
 }`,
   installSnippet: 'npm install react react-dom',
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'pages',

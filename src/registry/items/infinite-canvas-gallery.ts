@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/infinite-canvas-gallery/InfiniteCanvasGallery.tsx?raw';
-import rawCssCode from '../../components/ui/infinite-canvas-gallery/InfiniteCanvasGallery.css?raw';
 
 export const infiniteCanvasGalleryItem: ComponentRegistryItem = {
   id: 'infinite-canvas-gallery',
@@ -45,8 +43,8 @@ export function CreativeSpatialShowcase() {
   );
 }`,
   installSnippet: 'npm install react react-dom',
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'variant',

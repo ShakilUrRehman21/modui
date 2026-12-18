@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/point-cloud/PointCloudMorpher.tsx?raw';
-import rawCssCode from '../../components/ui/point-cloud/PointCloudMorpher.css?raw';
 
 export const pointCloudMorpherItem: ComponentRegistryItem = {
   id: 'point-cloud-morpher',
@@ -44,8 +42,8 @@ export function PointCloudDemo() {
   );
 }`,
   installSnippet: 'npm install react react-dom',
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'topology',

@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/fluid-ink-simulation/InteractiveFluidInkSimulation.tsx?raw';
-import rawCssCode from '../../components/ui/fluid-ink-simulation/InteractiveFluidInkSimulation.css?raw';
 
 export const fluidInkSimulationItem: ComponentRegistryItem = {
   id: 'fluid-ink-simulation',
@@ -41,8 +39,8 @@ export function HeroFluidInk() {
     />
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'variant',

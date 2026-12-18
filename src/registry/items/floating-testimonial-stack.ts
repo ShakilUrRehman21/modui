@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/floating-testimonial-stack/InteractiveFloatingTestimonialStack.tsx?raw';
-import rawCssCode from '../../components/ui/floating-testimonial-stack/InteractiveFloatingTestimonialStack.css?raw';
 
 export const floatingTestimonialStackItem: ComponentRegistryItem = {
   id: 'floating-testimonial-stack',
@@ -41,8 +39,8 @@ export function CustomerProofSection() {
     />
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'items',

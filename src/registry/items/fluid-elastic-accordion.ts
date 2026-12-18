@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/accordion/FluidElasticAccordion.tsx?raw';
-import rawCssCode from '../../components/ui/accordion/FluidElasticAccordion.css?raw';
 
 export const fluidElasticAccordionItem: ComponentRegistryItem = {
     id: 'fluid-elastic-accordion',
@@ -78,8 +76,8 @@ export function AccordionDemo() {
     />
   );
 }`,
-    rawSourceCode,
-    rawCssCode,
+    rawSourceCode: '',
+    rawCssCode: '',
     propsDoc: [
       {
         name: 'items',

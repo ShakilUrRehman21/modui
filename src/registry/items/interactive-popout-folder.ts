@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/popout-folder/InteractivePopoutFolder.tsx?raw';
-import rawCssCode from '../../components/ui/popout-folder/InteractivePopoutFolder.css?raw';
 
 export const interactivePopoutFolderItem: ComponentRegistryItem = {
   id: 'interactive-popout-folder',
@@ -56,8 +54,8 @@ export function ProjectMediaFolder() {
     </div>
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'title',

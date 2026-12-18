@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/magnetic-spotlight/MagneticSpotlightReveal.tsx?raw';
-import rawCssCode from '../../components/ui/magnetic-spotlight/MagneticSpotlightReveal.css?raw';
 
 export const magneticSpotlightRevealItem: ComponentRegistryItem = {
   id: 'magnetic-spotlight-reveal',
@@ -40,8 +38,8 @@ export function SpotlightShowcase() {
     </div>
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'revealContent',

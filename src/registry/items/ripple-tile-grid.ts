@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/ripple-tile-grid/InteractiveRippleTileGrid.tsx?raw';
-import rawCssCode from '../../components/ui/ripple-tile-grid/InteractiveRippleTileGrid.css?raw';
 
 export const rippleTileGridItem: ComponentRegistryItem = {
   id: 'ripple-tile-grid',
@@ -43,8 +41,8 @@ export function HeroTileBackdrop() {
     />
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'variant',

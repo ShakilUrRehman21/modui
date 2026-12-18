@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/signature-pad/InteractiveSignaturePad.tsx?raw';
-import rawCssCode from '../../components/ui/signature-pad/InteractiveSignaturePad.css?raw';
 
 export const interactiveSignaturePadItem: ComponentRegistryItem = {
   id: 'interactive-signature-pad',
@@ -55,8 +53,8 @@ export function LegalContractCheckout() {
     </div>
   );
 }`,
-  rawSourceCode,
-  rawCssCode,
+  rawSourceCode: '',
+  rawCssCode: '',
   propsDoc: [
     {
       name: 'variant',

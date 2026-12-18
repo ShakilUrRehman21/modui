@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { COMPONENT_REGISTRY } from '../../registry/components';
 import { InfiniteCanvasGallery } from '../ui/infinite-canvas-gallery';
 import { MagneticProjectList } from '../ui/magnetic-project-list';
@@ -42,28 +42,51 @@ export const FeaturedSection: React.FC<FeaturedSectionProps> = ({ onNavigate, th
     }, 2000);
   };
 
+  const cardTiltRafRef = useRef<number>(0);
+  const glareCacheRef = useRef(new WeakMap<HTMLElement, HTMLElement | null>());
+
+  useEffect(() => {
+    return () => {
+      if (cardTiltRafRef.current) cancelAnimationFrame(cardTiltRafRef.current);
+    };
+  }, []);
+
   const handleCardMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const card = e.currentTarget;
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const cx = rect.width / 2;
-    const cy = rect.height / 2;
-    const rotX = ((y - cy) / cy) * -2.5;
-    const rotY = ((x - cx) / cx) * 2.5;
-    card.style.transform = `perspective(1200px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-4px)`;
-    const glare = card.querySelector('.modui-card-glare') as HTMLElement;
-    if (glare) {
-      glare.style.opacity = '1';
-      glare.style.setProperty('--gx', `${(x / rect.width) * 100}%`);
-      glare.style.setProperty('--gy', `${(y / rect.height) * 100}%`);
-    }
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+    if (cardTiltRafRef.current) cancelAnimationFrame(cardTiltRafRef.current);
+    cardTiltRafRef.current = requestAnimationFrame(() => {
+      cardTiltRafRef.current = 0;
+      const rect = card.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      const cx = rect.width / 2;
+      const cy = rect.height / 2;
+      const rotX = ((y - cy) / cy) * -2.5;
+      const rotY = ((x - cx) / cx) * 2.5;
+      card.style.transform = `perspective(1200px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-4px)`;
+      let glare = glareCacheRef.current.get(card);
+      if (glare === undefined) {
+        glare = card.querySelector('.modui-card-glare') as HTMLElement | null;
+        glareCacheRef.current.set(card, glare);
+      }
+      if (glare) {
+        glare.style.opacity = '1';
+        glare.style.setProperty('--gx', `${(x / rect.width) * 100}%`);
+        glare.style.setProperty('--gy', `${(y / rect.height) * 100}%`);
+      }
+    });
   };
 
   const handleCardMouseLeave = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (cardTiltRafRef.current) {
+      cancelAnimationFrame(cardTiltRafRef.current);
+      cardTiltRafRef.current = 0;
+    }
     const card = e.currentTarget;
     card.style.transform = '';
-    const glare = card.querySelector('.modui-card-glare') as HTMLElement;
+    const glare = glareCacheRef.current.get(card);
     if (glare) {
       glare.style.opacity = '0';
     }

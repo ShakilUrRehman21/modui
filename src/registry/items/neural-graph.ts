@@ -1,6 +1,4 @@
 import type { ComponentRegistryItem } from '../types';
-import rawSourceCode from '../../components/ui/neural-graph/NeuralGraph.tsx?raw';
-import rawCssCode from '../../components/ui/neural-graph/NeuralGraph.css?raw';
 
 export const neuralGraphItem: ComponentRegistryItem = {
     id: 'neural-graph',
@@ -39,8 +37,8 @@ export function SynapticGraphDemo() {
   );
 }`,
     installSnippet: 'npm install react react-dom',
-    rawSourceCode,
-    rawCssCode,
+    rawSourceCode: '',
+    rawCssCode: '',
     propsDoc: [
       {
         name: 'variant',

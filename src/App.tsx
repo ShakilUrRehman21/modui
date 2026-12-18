@@ -1,18 +1,19 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import './App.css';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
-import HomePage from './pages/HomePage';
-import ExplorerPage from './pages/ExplorerPage';
-import ComponentDetailPage from './pages/ComponentDetailPage';
-import DocsPage from './pages/DocsPage';
-import CommandPaletteModal from './components/common/CommandPaletteModal';
 import { Analytics } from '@vercel/analytics/react';
 import { updatePageSeo, generateComponentJsonLd } from './lib/seo';
 import { COMPONENT_REGISTRY } from './registry/components';
 import { initReveal, initPointerEffects } from './lib/interactions';
+
+const HomePage = lazy(() => import('./pages/HomePage'));
+const ExplorerPage = lazy(() => import('./pages/ExplorerPage'));
+const ComponentDetailPage = lazy(() => import('./pages/ComponentDetailPage'));
+const DocsPage = lazy(() => import('./pages/DocsPage'));
+const CommandPaletteModal = lazy(() => import('./components/common/CommandPaletteModal'));
 
 export function App() {
   // Clean HTML5 Routing state
@@ -41,29 +42,40 @@ export function App() {
     lenisRef.current = lenis;
 
     const bar = document.getElementById('modui-scroll-progress-line');
-    const updateScrollProgress = (scrollY?: number) => {
-      const currentY = typeof scrollY === 'number' ? scrollY : window.scrollY;
-      const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = totalScroll > 0 ? currentY / totalScroll : 0;
-      if (bar) {
-        bar.style.transform = `scaleX(${Math.min(1, Math.max(0, progress)).toFixed(4)})`;
-      }
+    let maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+    const refreshMaxScroll = () => {
+      maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    };
+
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(refreshMaxScroll) : null;
+    ro?.observe(document.documentElement);
+    window.addEventListener('resize', refreshMaxScroll, { passive: true });
+
+    let progressRaf = 0;
+    let latestScrollY = window.scrollY;
+
+    const flushProgress = () => {
+      progressRaf = 0;
+      if (!bar) return;
+      const progress = maxScroll > 0 ? latestScrollY / maxScroll : 0;
+      bar.style.transform = `scaleX(${Math.min(1, Math.max(0, progress)).toFixed(4)})`;
     };
 
     const handleLenisScroll = (e: { scroll: number }) => {
-      updateScrollProgress(e.scroll);
-    };
-
-    const handleWindowScroll = () => {
-      updateScrollProgress(window.scrollY);
+      latestScrollY = e.scroll;
+      if (!progressRaf) {
+        progressRaf = requestAnimationFrame(flushProgress);
+      }
     };
 
     lenis.on('scroll', handleLenisScroll);
-    window.addEventListener('scroll', handleWindowScroll, { passive: true });
 
     return () => {
+      if (progressRaf) cancelAnimationFrame(progressRaf);
+      ro?.disconnect();
+      window.removeEventListener('resize', refreshMaxScroll);
       lenis.off('scroll', handleLenisScroll);
-      window.removeEventListener('scroll', handleWindowScroll);
       lenis.destroy();
       lenisRef.current = null;
     };
@@ -286,18 +298,24 @@ export function App() {
 
       <main style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
         <div className="modui-route" key={currentPath.split('?')[0]}>
-          {renderCurrentView()}
+          <Suspense fallback={<div style={{ minHeight: '60vh' }} />}>
+            {renderCurrentView()}
+          </Suspense>
         </div>
       </main>
 
       <Footer onNavigate={navigate} />
 
       {/* Global Command Palette */}
-      <CommandPaletteModal
-        isOpen={isCmdkOpen}
-        onClose={() => setIsCmdkOpen(false)}
-        onNavigate={navigate}
-      />
+      {isCmdkOpen && (
+        <Suspense fallback={null}>
+          <CommandPaletteModal
+            isOpen={isCmdkOpen}
+            onClose={() => setIsCmdkOpen(false)}
+            onNavigate={navigate}
+          />
+        </Suspense>
+      )}
 
       {/* Vercel Web Analytics */}
       <Analytics />
