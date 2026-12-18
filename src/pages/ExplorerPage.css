@@ -47,8 +47,7 @@
 
 /* ---------- Toolbar ---------- */
 .modui-explorer-toolbar {
-  position: sticky;
-  top: 80px;
+  position: relative;
   z-index: 20;
   display: flex;
   align-items: center;
