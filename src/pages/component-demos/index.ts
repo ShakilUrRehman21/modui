@@ -67,6 +67,7 @@ export const COMPONENT_DEMOS: Record<string, React.LazyExoticComponent<React.Com
   'webgl-crystal-facet': React.lazy(() => import('./InteractiveWebGLCrystalFacetDemo')),
   'webgl-aurora-backdrop': React.lazy(() => import('./InteractiveWebGLAuroraBackdropDemo')),
   'webgl-silk-shader': React.lazy(() => import('./InteractiveWebGLSilkShaderDemo')),
+  'webgl-shader-dither-hero': React.lazy(() => import('./InteractiveWebGLShaderDitherHeroDemo')),
 };
 
 export default COMPONENT_DEMOS;
