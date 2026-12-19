@@ -1,0 +1,181 @@
+/* ==========================================================================
+   InteractiveWebGLShaderDitherHero — Bayer 4x4 Ordered Dithering Hero
+   Pure standard CSS custom properties; zero Tailwind utility classes.
+   ========================================================================== */
+
+.webgl-shader-dither-hero {
+  --wsd-bg: #090a13;
+  --wsd-border: rgba(255, 255, 255, 0.1);
+  --wsd-accent: #5c7cff;
+  --wsd-text: #f5f5f3;
+  --wsd-sub: rgba(245, 245, 243, 0.78);
+  --wsd-kicker-bg: rgba(255, 255, 255, 0.08);
+  --wsd-kicker-border: rgba(255, 255, 255, 0.16);
+  --wsd-cta-bg: #f5f5f3;
+  --wsd-cta-text: #090a13;
+
+  position: relative;
+  width: 100%;
+  height: 360px;
+  border-radius: 14px;
+  border: 1px solid var(--wsd-border);
+  background: var(--wsd-bg);
+  overflow: hidden;
+  cursor: crosshair;
+  user-select: none;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.webgl-shader-dither-hero:focus-visible {
+  border-color: var(--wsd-accent);
+  box-shadow: 0 0 0 3px rgba(92, 124, 255, 0.28);
+}
+
+.wsd--compact {
+  height: 100%;
+  border: none;
+  border-radius: 0;
+}
+
+.wsd--amber-paper {
+  --wsd-bg: #0f0a08;
+  --wsd-accent: #f97316;
+}
+
+.wsd--emerald-signal {
+  --wsd-bg: #060d0b;
+  --wsd-accent: #10b981;
+}
+
+.wsd--porcelain-ink {
+  --wsd-bg: #f4f1ec;
+  --wsd-border: rgba(18, 18, 22, 0.12);
+  --wsd-accent: #2563eb;
+  --wsd-text: #121216;
+  --wsd-sub: rgba(18, 18, 22, 0.72);
+  --wsd-kicker-bg: rgba(255, 255, 255, 0.68);
+  --wsd-kicker-border: rgba(18, 18, 22, 0.14);
+  --wsd-cta-bg: #121216;
+  --wsd-cta-text: #f4f1ec;
+}
+
+.wsd-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.wsd-stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.wsd-fallback-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(61, 97, 245, 0.35), transparent 65%),
+    var(--wsd-bg);
+  pointer-events: none;
+}
+
+.wsd-overlay {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px 24px;
+  pointer-events: none;
+}
+
+.wsd--compact .wsd-overlay {
+  padding: 14px;
+}
+
+.wsd-kicker {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--wsd-kicker-bg);
+  border: 1px solid var(--wsd-kicker-border);
+  color: var(--wsd-text);
+  backdrop-filter: blur(8px);
+  margin-bottom: 14px;
+}
+
+.wsd--compact .wsd-kicker {
+  font-size: 9.5px;
+  padding: 3px 8px;
+  margin-bottom: 8px;
+}
+
+.wsd-title {
+  margin: 0;
+  font-size: clamp(24px, 3.8vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  max-width: 620px;
+  color: var(--wsd-text);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+.wsd--porcelain-ink .wsd-title {
+  text-shadow: none;
+}
+
+.wsd--compact .wsd-title {
+  font-size: 16px;
+  max-width: 240px;
+}
+
+.wsd-sub {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--wsd-sub);
+  max-width: 460px;
+}
+
+.wsd--compact .wsd-sub {
+  display: none;
+}
+
+.wsd-cta {
+  pointer-events: auto;
+  margin-top: 18px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: none;
+  background: var(--wsd-cta-bg);
+  color: var(--wsd-cta-text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.wsd-cta:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.wsd--compact .wsd-cta {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .webgl-shader-dither-hero,
+  .wsd-cta {
+    transition: none;
+  }
+}

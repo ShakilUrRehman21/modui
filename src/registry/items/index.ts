@@ -61,6 +61,7 @@ import { webglIridescentBlobItem } from './webgl-iridescent-blob';
 import { webglCrystalFacetItem } from './webgl-crystal-facet';
 import { webglAuroraBackdropItem } from './webgl-aurora-backdrop';
 import { webglSilkShaderItem } from './webgl-silk-shader';
+import { webglShaderDitherHeroItem } from './webgl-shader-dither-hero';
 
 export const allRegistryItems: ComponentRegistryItem[] = [
   animatedButtonItem,
@@ -125,4 +126,5 @@ export const allRegistryItems: ComponentRegistryItem[] = [
   webglCrystalFacetItem,
   webglAuroraBackdropItem,
   webglSilkShaderItem,
+  webglShaderDitherHeroItem,
 ];

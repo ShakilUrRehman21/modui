@@ -62,6 +62,7 @@ import { InteractiveWebGLIridescentBlob } from '../components/ui/webgl-iridescen
 import { InteractiveWebGLCrystalFacet } from '../components/ui/webgl-crystal-facet';
 import { InteractiveWebGLAuroraBackdrop } from '../components/ui/webgl-aurora-backdrop';
 import { InteractiveWebGLSilkShader } from '../components/ui/webgl-silk-shader';
+import { InteractiveWebGLShaderDitherHero } from '../components/ui/webgl-shader-dither-hero';
 import { trackPreviewOpen } from '../lib/analytics';
 import './ExplorerPage.css';
 
@@ -1361,6 +1362,16 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                         compact={true}
                         soundEnabled={false}
                         variant={isDark ? 'cobalt-silk' : 'porcelain-silk'}
+                      />
+                    </div>
+                  )}
+
+                  {comp.slug === 'webgl-shader-dither-hero' && (
+                    <div className="modui-card-preview-surface modui-card-preview-surface--bleed">
+                      <InteractiveWebGLShaderDitherHero
+                        compact={true}
+                        soundEnabled={false}
+                        variant={isDark ? 'cobalt-ink' : 'porcelain-ink'}
                       />
                     </div>
                   )}
