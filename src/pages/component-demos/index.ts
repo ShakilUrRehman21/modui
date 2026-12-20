@@ -68,6 +68,7 @@ export const COMPONENT_DEMOS: Record<string, React.LazyExoticComponent<React.Com
   'webgl-aurora-backdrop': React.lazy(() => import('./InteractiveWebGLAuroraBackdropDemo')),
   'webgl-silk-shader': React.lazy(() => import('./InteractiveWebGLSilkShaderDemo')),
   'webgl-shader-dither-hero': React.lazy(() => import('./InteractiveWebGLShaderDitherHeroDemo')),
+  'curved-curtain-preloader': React.lazy(() => import('./InteractiveCurvedCurtainPreloaderDemo')),
 };
 
 export default COMPONENT_DEMOS;

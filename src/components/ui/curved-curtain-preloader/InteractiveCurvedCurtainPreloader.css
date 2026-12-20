@@ -1,0 +1,226 @@
+/* ==========================================================================
+   InteractiveCurvedCurtainPreloader — Words + Curved SVG Curtain Preloader
+   Pure standard CSS custom properties; zero Tailwind utility classes.
+   ========================================================================== */
+
+.curved-curtain-preloader {
+  --ccp-curtain-bg: #07080d;
+  --ccp-curtain-text: #f5f6fa;
+  --ccp-accent: #6382ff;
+  --ccp-stage-bg: #0e1018;
+  --ccp-stage-text: #f5f6fa;
+  --ccp-stage-sub: rgba(226, 232, 240, 0.72);
+  --ccp-border: rgba(255, 255, 255, 0.11);
+  --ccp-btn-bg: #f5f6fa;
+  --ccp-btn-text: #07080d;
+
+  position: relative;
+  width: 100%;
+  height: 360px;
+  border-radius: 14px;
+  border: 1px solid var(--ccp-border);
+  background: radial-gradient(
+      circle at 50% 45%,
+      rgba(99, 130, 255, 0.12),
+      transparent 65%
+    ),
+    var(--ccp-stage-bg);
+  overflow: hidden;
+  user-select: none;
+}
+
+.ccp--fullscreen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 0;
+  z-index: 9999;
+}
+
+.ccp--compact {
+  height: 100%;
+  border: none;
+  border-radius: 0;
+}
+
+.ccp--cobalt-curtain {
+  --ccp-curtain-bg: #0f1b4c;
+  --ccp-accent: #60a5fa;
+}
+
+.ccp--emerald-curtain {
+  --ccp-curtain-bg: #052e26;
+  --ccp-accent: #34d399;
+}
+
+.ccp--porcelain-curtain {
+  --ccp-curtain-bg: #11131a;
+  --ccp-curtain-text: #f8fafc;
+  --ccp-accent: #2563eb;
+  --ccp-stage-bg: #f8fafc;
+  --ccp-stage-text: #0f172a;
+  --ccp-stage-sub: #475569;
+  --ccp-border: rgba(15, 23, 42, 0.12);
+  --ccp-btn-bg: #0f172a;
+  --ccp-btn-text: #ffffff;
+}
+
+.ccp-stage-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.ccp-default-landing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 460px;
+}
+
+.ccp-badge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--ccp-border);
+  color: var(--ccp-stage-sub);
+  margin-bottom: 12px;
+}
+
+.ccp--compact .ccp-badge {
+  font-size: 9.5px;
+  padding: 3px 8px;
+  margin-bottom: 8px;
+}
+
+.ccp-heading {
+  margin: 0;
+  font-size: clamp(22px, 3.2vw, 32px);
+  font-weight: 720;
+  letter-spacing: -0.03em;
+  color: var(--ccp-stage-text);
+}
+
+.ccp--compact .ccp-heading {
+  font-size: 17px;
+}
+
+.ccp-sub {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ccp-stage-sub);
+}
+
+.ccp--compact .ccp-sub {
+  display: none;
+}
+
+.ccp-replay-btn {
+  margin-top: 18px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: none;
+  background: var(--ccp-btn-bg);
+  color: var(--ccp-btn-text);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.ccp-replay-btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.ccp-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: var(--ccp-curtain-bg);
+  color: var(--ccp-curtain-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 820ms cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+
+.ccp-curtain--exit {
+  transform: translateY(-118%);
+  pointer-events: none;
+}
+
+.ccp-curtain--done {
+  visibility: hidden;
+}
+
+.ccp-word-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.ccp-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ccp-accent);
+  flex-shrink: 0;
+}
+
+.ccp-word {
+  font-size: clamp(26px, 3.8vw, 38px);
+  font-weight: 620;
+  letter-spacing: -0.03em;
+  animation: ccpWordIn 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ccp--compact .ccp-word {
+  font-size: 20px;
+}
+
+@keyframes ccpWordIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ccp-curve {
+  position: absolute;
+  left: 0;
+  top: calc(100% - 1px);
+  width: 100%;
+  height: 88px;
+  pointer-events: none;
+}
+
+.ccp-curve-path {
+  fill: var(--ccp-curtain-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ccp-curtain,
+  .ccp-word,
+  .ccp-replay-btn {
+    animation: none;
+    transition: none;
+  }
+}

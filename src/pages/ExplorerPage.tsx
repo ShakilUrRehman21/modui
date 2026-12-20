@@ -63,6 +63,7 @@ import { InteractiveWebGLCrystalFacet } from '../components/ui/webgl-crystal-fac
 import { InteractiveWebGLAuroraBackdrop } from '../components/ui/webgl-aurora-backdrop';
 import { InteractiveWebGLSilkShader } from '../components/ui/webgl-silk-shader';
 import { InteractiveWebGLShaderDitherHero } from '../components/ui/webgl-shader-dither-hero';
+import { InteractiveCurvedCurtainPreloader } from '../components/ui/curved-curtain-preloader';
 import { trackPreviewOpen } from '../lib/analytics';
 import './ExplorerPage.css';
 
@@ -1372,6 +1373,17 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                         compact={true}
                         soundEnabled={false}
                         variant={isDark ? 'cobalt-ink' : 'porcelain-ink'}
+                      />
+                    </div>
+                  )}
+
+                  {comp.slug === 'curved-curtain-preloader' && (
+                    <div className="modui-card-preview-surface modui-card-preview-surface--bleed">
+                      <InteractiveCurvedCurtainPreloader
+                        compact={true}
+                        loop={true}
+                        soundEnabled={false}
+                        variant={isDark ? 'obsidian-curtain' : 'porcelain-curtain'}
                       />
                     </div>
                   )}
