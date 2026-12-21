@@ -63,6 +63,7 @@ import { webglAuroraBackdropItem } from './webgl-aurora-backdrop';
 import { webglSilkShaderItem } from './webgl-silk-shader';
 import { webglShaderDitherHeroItem } from './webgl-shader-dither-hero';
 import { curvedCurtainPreloaderItem } from './curved-curtain-preloader';
+import { webglFaultyTerminalItem } from './webgl-faulty-terminal';
 
 export const allRegistryItems: ComponentRegistryItem[] = [
   animatedButtonItem,
@@ -129,4 +130,5 @@ export const allRegistryItems: ComponentRegistryItem[] = [
   webglSilkShaderItem,
   webglShaderDitherHeroItem,
   curvedCurtainPreloaderItem,
+  webglFaultyTerminalItem,
 ];

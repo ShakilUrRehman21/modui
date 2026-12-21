@@ -69,6 +69,7 @@ export const COMPONENT_DEMOS: Record<string, React.LazyExoticComponent<React.Com
   'webgl-silk-shader': React.lazy(() => import('./InteractiveWebGLSilkShaderDemo')),
   'webgl-shader-dither-hero': React.lazy(() => import('./InteractiveWebGLShaderDitherHeroDemo')),
   'curved-curtain-preloader': React.lazy(() => import('./InteractiveCurvedCurtainPreloaderDemo')),
+  'webgl-faulty-terminal': React.lazy(() => import('./InteractiveWebGLFaultyTerminalDemo')),
 };
 
 export default COMPONENT_DEMOS;

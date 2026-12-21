@@ -1,0 +1,181 @@
+/* ==========================================================================
+   InteractiveWebGLFaultyTerminal — GPU CRT Phosphor Matrix Hero
+   Pure standard CSS custom properties; zero Tailwind utility classes.
+   ========================================================================== */
+
+.webgl-faulty-terminal {
+  --wft-bg: #040708;
+  --wft-border: rgba(255, 255, 255, 0.1);
+  --wft-accent: #29eba8;
+  --wft-text: #f4f6f8;
+  --wft-sub: rgba(226, 236, 234, 0.78);
+  --wft-kicker-bg: rgba(255, 255, 255, 0.08);
+  --wft-kicker-border: rgba(255, 255, 255, 0.16);
+  --wft-cta-bg: #f4f6f8;
+  --wft-cta-text: #040708;
+
+  position: relative;
+  width: 100%;
+  height: 360px;
+  border-radius: 14px;
+  border: 1px solid var(--wft-border);
+  background: var(--wft-bg);
+  overflow: hidden;
+  user-select: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.wft-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  outline: none;
+}
+
+.webgl-faulty-terminal:has(.wft-stage:focus-visible) {
+  border-color: var(--wft-accent);
+  box-shadow: 0 0 0 3px rgba(41, 235, 168, 0.25);
+}
+
+.wft--compact {
+  height: 100%;
+  border: none;
+  border-radius: 0;
+}
+
+.wft--cobalt-crt {
+  --wft-bg: #050712;
+  --wft-accent: #5c98ff;
+}
+
+.wft--amber-terminal {
+  --wft-bg: #090604;
+  --wft-accent: #f59e0b;
+}
+
+.wft--porcelain-crt {
+  --wft-bg: #f1f5f4;
+  --wft-border: rgba(15, 23, 42, 0.12);
+  --wft-accent: #059669;
+  --wft-text: #0f172a;
+  --wft-sub: #475569;
+  --wft-kicker-bg: rgba(255, 255, 255, 0.72);
+  --wft-kicker-border: rgba(15, 23, 42, 0.14);
+  --wft-cta-bg: #0f172a;
+  --wft-cta-text: #ffffff;
+}
+
+.wft-stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.wft-fallback-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(41, 235, 168, 0.22), transparent 65%),
+    var(--wft-bg);
+  pointer-events: none;
+}
+
+.wft-overlay {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px 24px;
+  pointer-events: none;
+}
+
+.wft--compact .wft-overlay {
+  padding: 14px;
+}
+
+.wft-kicker {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--wft-kicker-bg);
+  border: 1px solid var(--wft-kicker-border);
+  color: var(--wft-text);
+  backdrop-filter: blur(8px);
+  margin-bottom: 14px;
+}
+
+.wft--compact .wft-kicker {
+  font-size: 9.5px;
+  padding: 3px 8px;
+  margin-bottom: 8px;
+}
+
+.wft-title {
+  margin: 0;
+  font-size: clamp(24px, 3.8vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  max-width: 620px;
+  color: var(--wft-text);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+.wft--porcelain-crt .wft-title {
+  text-shadow: none;
+}
+
+.wft--compact .wft-title {
+  font-size: 16px;
+  max-width: 240px;
+}
+
+.wft-sub {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--wft-sub);
+  max-width: 460px;
+}
+
+.wft--compact .wft-sub {
+  display: none;
+}
+
+.wft-cta {
+  pointer-events: auto;
+  margin-top: 18px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: none;
+  background: var(--wft-cta-bg);
+  color: var(--wft-cta-text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.wft-cta:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.wft--compact .wft-cta {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .webgl-faulty-terminal,
+  .wft-cta {
+    transition: none;
+  }
+}
