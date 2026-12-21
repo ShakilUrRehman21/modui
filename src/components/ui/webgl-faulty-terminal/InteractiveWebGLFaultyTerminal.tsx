@@ -109,7 +109,7 @@ const FRAGMENT_SHADER = `
   void main() {
     // Subtle CRT barrel curvature
     vec2 uv = vUv * 2.0 - 1.0;
-    uv *= 1.0 + 0.055 * dot(uv, uv);
+    uv = uv;
     uv = uv * 0.5 + 0.5;
 
     float glitch = uPulse * (hash(vec2(floor(uv.y * 28.0), floor(uTime * 14.0))) - 0.5) * 0.075;
