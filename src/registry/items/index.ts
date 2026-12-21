@@ -64,6 +64,7 @@ import { webglSilkShaderItem } from './webgl-silk-shader';
 import { webglShaderDitherHeroItem } from './webgl-shader-dither-hero';
 import { curvedCurtainPreloaderItem } from './curved-curtain-preloader';
 import { webglFaultyTerminalItem } from './webgl-faulty-terminal';
+import { webglThermalFlowHeroItem } from './webgl-thermal-flow-hero';
 
 export const allRegistryItems: ComponentRegistryItem[] = [
   animatedButtonItem,
@@ -131,4 +132,5 @@ export const allRegistryItems: ComponentRegistryItem[] = [
   webglShaderDitherHeroItem,
   curvedCurtainPreloaderItem,
   webglFaultyTerminalItem,
+  webglThermalFlowHeroItem,
 ];

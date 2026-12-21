@@ -65,6 +65,7 @@ import { InteractiveWebGLSilkShader } from '../components/ui/webgl-silk-shader';
 import { InteractiveWebGLShaderDitherHero } from '../components/ui/webgl-shader-dither-hero';
 import { InteractiveCurvedCurtainPreloader } from '../components/ui/curved-curtain-preloader';
 import { InteractiveWebGLFaultyTerminal } from '../components/ui/webgl-faulty-terminal';
+import { InteractiveWebGLThermalFlowHero } from '../components/ui/webgl-thermal-flow-hero';
 import { trackPreviewOpen } from '../lib/analytics';
 import './ExplorerPage.css';
 
@@ -1395,6 +1396,16 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                         compact={true}
                         soundEnabled={false}
                         variant={isDark ? 'phosphor-emerald' : 'porcelain-crt'}
+                      />
+                    </div>
+                  )}
+
+                  {comp.slug === 'webgl-thermal-flow-hero' && (
+                    <div className="modui-card-preview-surface modui-card-preview-surface--bleed">
+                      <InteractiveWebGLThermalFlowHero
+                        compact={true}
+                        soundEnabled={false}
+                        variant={isDark ? 'infrared-studio' : 'porcelain-thermal'}
                       />
                     </div>
                   )}
