@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { COMPONENT_REGISTRY } from '../../registry/components';
 import { trackCopyCode, trackComponentInstall } from '../../lib/analytics';
 import './SandboxSection.css';
@@ -12,13 +12,30 @@ export const SandboxSection: React.FC<SandboxSectionProps> = ({ onNavigate }) =>
   const [bottomCopied, setBottomCopied] = useState(false);
   const [cliCopied, setCliCopied] = useState(false);
   const [pkgManager, setPkgManager] = useState<'npm' | 'pnpm' | 'bun' | 'yarn'>('npm');
+  const [rawTsx, setRawTsx] = useState<string>('');
+  const [rawCss, setRawCss] = useState<string>('');
 
   const buttonData = COMPONENT_REGISTRY.find((c) => c.slug === 'animated-button');
 
+  useEffect(() => {
+    let active = true;
+    Promise.all([
+      import('../ui/button/AnimatedButton.tsx?raw'),
+      import('../ui/button/AnimatedButton.css?raw'),
+    ]).then(([tsxMod, cssMod]) => {
+      if (!active) return;
+      setRawTsx(tsxMod.default);
+      setRawCss(cssMod.default);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const getBottomCode = () => {
     if (!buttonData) return '';
-    if (bottomActiveTab === 'tsx') return buttonData.rawSourceCode;
-    if (bottomActiveTab === 'css') return buttonData.rawCssCode;
+    if (bottomActiveTab === 'tsx') return rawTsx || buttonData.rawSourceCode;
+    if (bottomActiveTab === 'css') return rawCss || buttonData.rawCssCode;
     return buttonData.codeSnippet;
   };
 
