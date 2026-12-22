@@ -1,0 +1,181 @@
+/* ==========================================================================
+   InteractiveWebGLOpticalCausticsHero — Voronoi Optical Caustics Hero
+   Pure standard CSS custom properties; zero Tailwind utility classes.
+   ========================================================================== */
+
+.webgl-optical-caustics-hero {
+  --woc-bg: #040814;
+  --woc-border: rgba(255, 255, 255, 0.1);
+  --woc-accent: #38bdf8;
+  --woc-text: #f5f7fc;
+  --woc-sub: rgba(226, 232, 240, 0.78);
+  --woc-kicker-bg: rgba(255, 255, 255, 0.08);
+  --woc-kicker-border: rgba(255, 255, 255, 0.16);
+  --woc-cta-bg: #f5f7fc;
+  --woc-cta-text: #040814;
+
+  position: relative;
+  width: 100%;
+  height: 360px;
+  border-radius: 14px;
+  border: 1px solid var(--woc-border);
+  background: var(--woc-bg);
+  overflow: hidden;
+  user-select: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.woc-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  outline: none;
+}
+
+.webgl-optical-caustics-hero:has(.woc-stage:focus-visible) {
+  border-color: var(--woc-accent);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28);
+}
+
+.woc--compact {
+  height: 100%;
+  border: none;
+  border-radius: 0;
+}
+
+.woc--cobalt-pool {
+  --woc-bg: #050610;
+  --woc-accent: #6382ff;
+}
+
+.woc--emerald-lagoon {
+  --woc-bg: #030a0b;
+  --woc-accent: #2dd4bf;
+}
+
+.woc--porcelain-caustics {
+  --woc-bg: #edf4ff;
+  --woc-border: rgba(15, 23, 42, 0.12);
+  --woc-accent: #2563eb;
+  --woc-text: #0f172a;
+  --woc-sub: #475569;
+  --woc-kicker-bg: rgba(255, 255, 255, 0.72);
+  --woc-kicker-border: rgba(15, 23, 42, 0.14);
+  --woc-cta-bg: #0f172a;
+  --woc-cta-text: #ffffff;
+}
+
+.woc-stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.woc-fallback-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.28), transparent 65%),
+    var(--woc-bg);
+  pointer-events: none;
+}
+
+.woc-overlay {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px 24px;
+  pointer-events: none;
+}
+
+.woc--compact .woc-overlay {
+  padding: 14px;
+}
+
+.woc-kicker {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--woc-kicker-bg);
+  border: 1px solid var(--woc-kicker-border);
+  color: var(--woc-text);
+  backdrop-filter: blur(8px);
+  margin-bottom: 14px;
+}
+
+.woc--compact .woc-kicker {
+  font-size: 9.5px;
+  padding: 3px 8px;
+  margin-bottom: 8px;
+}
+
+.woc-title {
+  margin: 0;
+  font-size: clamp(24px, 3.8vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  max-width: 620px;
+  color: var(--woc-text);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+.woc--porcelain-caustics .woc-title {
+  text-shadow: none;
+}
+
+.woc--compact .woc-title {
+  font-size: 16px;
+  max-width: 240px;
+}
+
+.woc-sub {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--woc-sub);
+  max-width: 460px;
+}
+
+.woc--compact .woc-sub {
+  display: none;
+}
+
+.woc-cta {
+  pointer-events: auto;
+  margin-top: 18px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: none;
+  background: var(--woc-cta-bg);
+  color: var(--woc-cta-text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.woc-cta:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.woc--compact .woc-cta {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .webgl-optical-caustics-hero,
+  .woc-cta {
+    transition: none;
+  }
+}

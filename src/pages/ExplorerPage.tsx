@@ -66,6 +66,7 @@ import { InteractiveWebGLShaderDitherHero } from '../components/ui/webgl-shader-
 import { InteractiveCurvedCurtainPreloader } from '../components/ui/curved-curtain-preloader';
 import { InteractiveWebGLFaultyTerminal } from '../components/ui/webgl-faulty-terminal';
 import { InteractiveWebGLThermalFlowHero } from '../components/ui/webgl-thermal-flow-hero';
+import { InteractiveWebGLOpticalCausticsHero } from '../components/ui/webgl-optical-caustics-hero';
 import { trackPreviewOpen } from '../lib/analytics';
 import './ExplorerPage.css';
 
@@ -1406,6 +1407,16 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                         compact={true}
                         soundEnabled={false}
                         variant={isDark ? 'infrared-studio' : 'porcelain-thermal'}
+                      />
+                    </div>
+                  )}
+
+                  {comp.slug === 'webgl-optical-caustics-hero' && (
+                    <div className="modui-card-preview-surface modui-card-preview-surface--bleed">
+                      <InteractiveWebGLOpticalCausticsHero
+                        compact={true}
+                        soundEnabled={false}
+                        variant={isDark ? 'ocean-caustics' : 'porcelain-caustics'}
                       />
                     </div>
                   )}

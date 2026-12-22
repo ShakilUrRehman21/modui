@@ -65,6 +65,7 @@ import { webglShaderDitherHeroItem } from './webgl-shader-dither-hero';
 import { curvedCurtainPreloaderItem } from './curved-curtain-preloader';
 import { webglFaultyTerminalItem } from './webgl-faulty-terminal';
 import { webglThermalFlowHeroItem } from './webgl-thermal-flow-hero';
+import { webglOpticalCausticsHeroItem } from './webgl-optical-caustics-hero';
 
 export const allRegistryItems: ComponentRegistryItem[] = [
   animatedButtonItem,
@@ -133,4 +134,5 @@ export const allRegistryItems: ComponentRegistryItem[] = [
   curvedCurtainPreloaderItem,
   webglFaultyTerminalItem,
   webglThermalFlowHeroItem,
+  webglOpticalCausticsHeroItem,
 ];

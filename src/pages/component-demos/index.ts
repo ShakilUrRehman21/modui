@@ -71,6 +71,7 @@ export const COMPONENT_DEMOS: Record<string, React.LazyExoticComponent<React.Com
   'curved-curtain-preloader': React.lazy(() => import('./InteractiveCurvedCurtainPreloaderDemo')),
   'webgl-faulty-terminal': React.lazy(() => import('./InteractiveWebGLFaultyTerminalDemo')),
   'webgl-thermal-flow-hero': React.lazy(() => import('./InteractiveWebGLThermalFlowHeroDemo')),
+  'webgl-optical-caustics-hero': React.lazy(() => import('./InteractiveWebGLOpticalCausticsHeroDemo')),
 };
 
 export default COMPONENT_DEMOS;
