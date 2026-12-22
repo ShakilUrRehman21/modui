@@ -1,8 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { COMPONENT_REGISTRY } from '../../registry/components';
-import { InfiniteCanvasGallery } from '../ui/infinite-canvas-gallery';
-import { MagneticProjectList } from '../ui/magnetic-project-list';
-import { SpatialGallery } from '../ui/spatial-gallery';
+import { InteractiveWebGLShaderDitherHero } from '../ui/webgl-shader-dither-hero';
+import { InteractiveWebGLOpticalCausticsHero } from '../ui/webgl-optical-caustics-hero';
+import { InteractiveWebGLCrystalFacet } from '../ui/webgl-crystal-facet';
 import { trackPreviewOpen, trackCopyCode } from '../../lib/analytics';
 import './FeaturedSection.css';
 
@@ -13,9 +13,9 @@ interface FeaturedSectionProps {
 
 // Strictly showcase 3 flagship primitives on the Home Page
 const FEATURED_SLUGS = [
-  'infinite-canvas-gallery',
-  'magnetic-project-list',
-  'spatial-gallery',
+  'webgl-shader-dither-hero',
+  'webgl-optical-caustics-hero',
+  'webgl-crystal-facet',
 ];
 
 export const FeaturedSection: React.FC<FeaturedSectionProps> = ({ onNavigate, theme }) => {
@@ -149,38 +149,35 @@ export const FeaturedSection: React.FC<FeaturedSectionProps> = ({ onNavigate, th
                   onClick={(e) => e.stopPropagation()}
                 >
 
-                  {/* InfiniteCanvasGallery Live Stage */}
-                  {comp.slug === 'infinite-canvas-gallery' && (
-                    <div className="modui-card-preview-surface">
-                      <InfiniteCanvasGallery
+                  {/* InteractiveWebGLShaderDitherHero Live Stage */}
+                  {comp.slug === 'webgl-shader-dither-hero' && (
+                    <div className="modui-card-preview-surface modui-card-preview-surface--bleed">
+                      <InteractiveWebGLShaderDitherHero
                         compact={true}
                         soundEnabled={false}
-                        variant={isDark ? 'dark-slate' : 'studio-light'}
+                        variant={isDark ? 'cobalt-ink' : 'porcelain-ink'}
                       />
                     </div>
                   )}
 
-                  {/* MagneticProjectList Live Stage */}
-                  {comp.slug === 'magnetic-project-list' && (
-                    <div className="modui-card-preview-surface">
-                      <MagneticProjectList
+                  {/* InteractiveWebGLOpticalCausticsHero Live Stage */}
+                  {comp.slug === 'webgl-optical-caustics-hero' && (
+                    <div className="modui-card-preview-surface modui-card-preview-surface--bleed">
+                      <InteractiveWebGLOpticalCausticsHero
                         compact={true}
                         soundEnabled={false}
-                        variant={isDark ? 'dark-slate' : 'studio-light'}
+                        variant={isDark ? 'ocean-caustics' : 'porcelain-caustics'}
                       />
                     </div>
                   )}
 
-                  {/* SpatialGallery Live Stage */}
-                  {comp.slug === 'spatial-gallery' && (
-                    <div className="modui-card-preview-surface">
-                      <SpatialGallery
+                  {/* InteractiveWebGLCrystalFacet Live Stage */}
+                  {comp.slug === 'webgl-crystal-facet' && (
+                    <div className="modui-card-preview-surface modui-card-preview-surface--bleed">
+                      <InteractiveWebGLCrystalFacet
                         compact={true}
                         soundEnabled={false}
-                        variant={isDark ? 'studio-dark' : 'studio-light'}
-                        autoPlay={true}
-                        autoPlayInterval={3200}
-                        showReflection={true}
+                        variant={isDark ? 'cobalt-sapphire' : 'porcelain-quartz'}
                       />
                     </div>
                   )}
