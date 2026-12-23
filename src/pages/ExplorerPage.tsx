@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { LayoutGrid, List, Search, ArrowUpRight } from 'lucide-react';
 import { COMPONENT_REGISTRY, COMPONENT_CATEGORIES } from '../registry/components';
 import { PreviewCard } from './PreviewCard';
+import './SectionSidebar.css';
 import './ExplorerPage.css';
 
 interface Props {
@@ -28,8 +29,8 @@ export function ExplorerPage({initialCategory,onNavigate,theme}:Props) {
     window.addEventListener('keydown',focus);
     return ()=>window.removeEventListener('keydown',focus);
   },[]);
-  return <div className="library frame">
-    <aside>
+  return <div className="library frame section-layout">
+    <aside className="section-sidebar">
       <h2>Categories</h2>
       <div>{['All',...COMPONENT_CATEGORIES].map(c=>{
         const count = COMPONENT_REGISTRY.filter(item=>c==='All'||item.category===c).length;

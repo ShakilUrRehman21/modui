@@ -1,0 +1,55 @@
+.section-layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 4%;
+}
+.section-sidebar {
+  position: sticky;
+  top: 100px;
+  align-self: start;
+  min-width: 0;
+}
+.section-sidebar h2 {
+  margin: 10px 10px 18px;
+  font: 12px var(--font-mono);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+.section-sidebar > div {
+  max-height: calc(100dvh - 164px);
+  overflow: auto;
+}
+.section-sidebar button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 9px;
+  text-align: left;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+.section-sidebar button span { font: 12px var(--font-mono); }
+.section-sidebar button:hover { background: var(--bg-surface-subtle); }
+.section-sidebar button:focus-visible { outline-offset: -2px; }
+.section-sidebar button:is([aria-current="location"], [aria-pressed="true"]) {
+  background: color-mix(in srgb, var(--accent-primary) 13%, transparent);
+  color: var(--accent-primary);
+}
+@media (max-width: 970px) {
+  .section-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .section-sidebar h2 { display: none; }
+  .section-sidebar > div { display: flex; max-height: none; }
+  .section-sidebar button { flex: none; width: auto; white-space: nowrap; }
+  .library .section-sidebar { position: static; }
+  .modui-docs-page .section-sidebar {
+    top: calc(var(--nav-height) + 18px);
+    z-index: 5;
+    background: var(--bg-app);
+    padding-block: 6px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+}

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { trackCopyCode, trackComponentInstall, trackGithubClick } from '../lib/analytics';
+import './SectionSidebar.css';
 import './DocsPage.css';
 
 interface DocsPageProps {
@@ -10,17 +11,16 @@ interface DocsPageProps {
 interface NavItem {
   id: string;
   label: string;
-  badge?: string;
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { id: 'introduction', label: 'Introduction to ModUI' },
-  { id: 'quick-start', label: 'Quick Start & Peer Deps' },
-  { id: 'philosophy', label: 'Copy-Paste Architecture' },
-  { id: 'frameworks', label: 'Framework Integration' },
-  { id: 'tokens', label: 'Design Tokens & Theming' },
-  { id: 'workflow', label: 'Component Lifecycle' },
-  { id: 'contributing', label: 'Contributing & Community' },
+  { id: 'introduction', label: 'Introduction' },
+  { id: 'quick-start', label: 'Quick start' },
+  { id: 'philosophy', label: 'Architecture' },
+  { id: 'frameworks', label: 'Frameworks' },
+  { id: 'tokens', label: 'Design tokens' },
+  { id: 'workflow', label: 'Component lifecycle' },
+  { id: 'contributing', label: 'Contributing' },
 ];
 
 interface ColorToken {
@@ -53,8 +53,7 @@ export const DocsPage: React.FC<DocsPageProps> = ({ onNavigate }) => {
   const [tokenSearch, setTokenSearch] = useState<string>('');
 
   const navListRef = useRef<HTMLDivElement>(null);
-  const navBtnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const isProgrammaticScrollRef = useRef(false);
+  const contentRef = useRef<HTMLDivElement>(null);
 
   const copyCode = (code: string, id: string, label?: string) => {
     navigator.clipboard.writeText(code);
@@ -82,68 +81,55 @@ export const DocsPage: React.FC<DocsPageProps> = ({ onNavigate }) => {
   };
 
   const scrollToSection = (id: string) => {
-    setActiveSection(id);
-    isProgrammaticScrollRef.current = true;
-    const element = document.getElementById(id);
-    if (element) {
-      const isMobile = window.innerWidth <= 960;
-      const topOffset = isMobile ? 168 : 96;
-      const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({
-        top: Math.max(0, elementPosition - topOffset),
-        behavior: 'smooth',
-      });
-      setTimeout(() => {
-        isProgrammaticScrollRef.current = false;
-      }, 700);
-    }
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: reduced ? 'instant' : 'smooth' });
   };
 
-  // Center active navigation button in mobile scrollable list
   useEffect(() => {
-    const container = navListRef.current;
-    const btn = navBtnRefs.current[activeSection];
-    if (container && btn && window.innerWidth <= 960) {
-      const containerRect = container.getBoundingClientRect();
-      const btnRect = btn.getBoundingClientRect();
-      const offset = (btnRect.left - containerRect.left) - (containerRect.width / 2) + (btnRect.width / 2);
-      container.scrollBy({ left: offset, behavior: 'smooth' });
+    const content = contentRef.current;
+    if (!content) return;
+    const sections = Array.from(content.querySelectorAll<HTMLElement>('section[id]'));
+    if (!sections.length) return;
+    let frame = 0;
+    const syncSection = () => {
+      frame = 0;
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const marker = parseFloat(getComputedStyle(sections[0]).scrollMarginTop) + 24;
+      const current = atEnd ? sections.at(-1) : sections.findLast(section =>
+        section.getBoundingClientRect().top <= marker
+      );
+      setActiveSection(current?.id ?? NAV_ITEMS[0].id);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(syncSection);
+    };
+    // Filters and framework tabs can move section boundaries without a scroll.
+    const observer = new ResizeObserver(schedule);
+    observer.observe(content);
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    syncSection();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  useEffect(() => {
+    const list = navListRef.current;
+    const active = list?.querySelector<HTMLElement>('[aria-current]');
+    if (!list || !active) return;
+    const bounds = list.getBoundingClientRect();
+    const row = active.getBoundingClientRect();
+    if (row.left < bounds.left || row.right > bounds.right) {
+      list.scrollLeft += row.left - bounds.left + (row.width - bounds.width) / 2;
+    }
+    if (row.top < bounds.top || row.bottom > bounds.bottom) {
+      list.scrollTop += row.top - bounds.top + (row.height - bounds.height) / 2;
     }
   }, [activeSection]);
-
-  // Synchronize active section based on scroll position
-  useEffect(() => {
-    const handleScroll = () => {
-      if (isProgrammaticScrollRef.current) return;
-
-      const scrollBottom = window.innerHeight + window.scrollY;
-      const totalHeight = document.documentElement.scrollHeight;
-
-      if (scrollBottom >= totalHeight - 160) {
-        setActiveSection('contributing');
-        return;
-      }
-
-      const isMobile = window.innerWidth <= 960;
-      const offsetThreshold = isMobile ? 140 : 160;
-
-      for (let i = NAV_ITEMS.length - 1; i >= 0; i--) {
-        const item = NAV_ITEMS[i];
-        const el = document.getElementById(item.id);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= offsetThreshold) {
-            setActiveSection(item.id);
-            return;
-          }
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   const filteredTokens = DESIGN_TOKENS.filter(
     (t) =>
@@ -168,32 +154,28 @@ export const DocsPage: React.FC<DocsPageProps> = ({ onNavigate }) => {
   return (
     <div className="modui-docs-page">
       <div className="frame">
-        <div className="modui-docs-grid">
+        <div className="section-layout">
           {/* Sticky Sidebar Navigation */}
-          <aside className="modui-docs-sidebar">
-            <div className="modui-docs-sidebar-header">
-              <span className="modui-docs-sidebar-title">Documentation</span>
-            </div>
-            <div ref={navListRef} className="modui-docs-nav-list" role="navigation" aria-label="Documentation sections">
+          <aside className="section-sidebar">
+            <h2>Documentation</h2>
+            <div ref={navListRef} role="navigation" aria-label="Documentation sections" data-lenis-prevent>
               {NAV_ITEMS.map((item, idx) => (
                 <button
                   key={item.id}
-                  ref={(el) => {
-                    navBtnRefs.current[item.id] = el;
-                  }}
                   type="button"
-                  className={`modui-docs-nav-item ${activeSection === item.id ? 'modui-docs-nav-item--active' : ''}`}
+                  aria-current={activeSection === item.id ? 'location' : undefined}
+                  aria-controls={item.id}
                   onClick={() => scrollToSection(item.id)}
                 >
-                  <span className="modui-docs-nav-num">{String(idx + 1).padStart(2, '0')}</span>
-                  <span className="modui-docs-nav-label">{item.label}</span>
+                  {item.label}
+                  <span aria-hidden="true">{String(idx + 1).padStart(2, '0')}</span>
                 </button>
               ))}
             </div>
           </aside>
 
           {/* Main Content Column */}
-          <div className="modui-docs-content">
+          <div ref={contentRef} className="modui-docs-content">
             <header className="manual">
               <h1>Developer guide</h1>
               <p>Set up your project, copy a component and adapt its styles.</p>
