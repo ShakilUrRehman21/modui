@@ -1,3 +1,4 @@
+import { useDemoVariant } from './useDemoVariant';
 import React, { useState, useRef } from 'react';
 import {
   InteractivePixelTransitionCard,
@@ -8,20 +9,16 @@ import {
   type InteractivePixelTransitionCardHandle,
 } from '../../components/ui/pixel-transition-card';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractivePixelTransitionCardDemo({ theme }: DemoProps) {
+export default function InteractivePixelTransitionCardDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark =
     theme
       ? theme === 'dark'
       : typeof document !== 'undefined' &&
         document.documentElement.getAttribute('data-theme') === 'dark';
 
-  const [variant, setVariant] = useState<PixelTransitionVariant>(() =>
-    isDark ? 'obsidian-matrix' : 'porcelain-ink'
-  );
+  const [variant, setVariant] = useDemoVariant<PixelTransitionVariant>(isDark ? 'obsidian-matrix' : 'porcelain-ink');
   const [size, setSize] = useState<PixelTransitionSize>('md');
   const [pattern, setPattern] = useState<PixelPattern>('random');
   const [pixelShape, setPixelShape] = useState<PixelShape>('rounded');
@@ -39,12 +36,10 @@ export default function InteractivePixelTransitionCardDemo({ theme }: DemoProps)
             width: '100%',
             maxWidth: '680px',
             margin: '0 auto',
-            padding: '2.5rem 1rem',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            minHeight: '340px',
           }}
         >
           <InteractivePixelTransitionCard
@@ -54,7 +49,7 @@ export default function InteractivePixelTransitionCardDemo({ theme }: DemoProps)
             pattern={pattern}
             pixelShape={pixelShape}
             gridSize={gridSize}
-            soundEnabled={soundEnabled}
+            soundEnabled={!thumbnail && soundEnabled}
             onTransitionChange={setIsRevealed}
           />
 
@@ -66,7 +61,7 @@ export default function InteractivePixelTransitionCardDemo({ theme }: DemoProps)
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Visual Variant</label>
           <select
@@ -158,7 +153,7 @@ export default function InteractivePixelTransitionCardDemo({ theme }: DemoProps)
             </div>
           </div>
         </div>
-      </div>
+      </div>}
     </>
   );
 }

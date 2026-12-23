@@ -49,6 +49,7 @@
 }
 
 .wsd--porcelain-ink {
+  --title-veil: 250 251 255;
   --wsd-bg: #f4f1ec;
   --wsd-border: rgba(18, 18, 22, 0.12);
   --wsd-accent: #2563eb;
@@ -83,6 +84,7 @@
 }
 
 .wsd-overlay {
+  background: radial-gradient(ellipse 62% 78% at center, rgb(var(--title-veil, 5 8 19) / .76), rgb(var(--title-veil, 5 8 19) / .52) 42%, transparent 90%);
   position: relative;
   z-index: 2;
   height: 100%;

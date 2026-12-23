@@ -58,6 +58,62 @@
     <meta name="theme-color" content="#09090B" media="(prefers-color-scheme: dark)">
   </head>
   <body>
+    <!-- Start before the application bundle, outside the prerendered route. -->
+    <style>
+      #modui-boot {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        place-items: center;
+        background: #09090b;
+        color: #fafafa;
+        pointer-events: none;
+      }
+      #modui-boot:not([hidden]) { display: grid; }
+      #modui-boot[data-light] { background: #f3f4f7; color: #0e1322; }
+      #modui-boot .boot-mark {
+        display: grid;
+        grid-template-columns: repeat(2, 18px);
+        gap: 4px;
+        animation: boot-turn 1.35s cubic-bezier(.65,0,.25,1) infinite;
+      }
+      #modui-boot i {
+        height: 18px;
+        border-radius: 5px;
+        background: currentColor;
+      }
+      #modui-boot i:nth-child(2) { background: #456cff; border-radius: 50%; }
+      #modui-boot[data-ready] { animation: boot-exit 340ms ease-out forwards; }
+      @keyframes boot-turn {
+        0%, 12% { transform: rotate(0); gap: 4px; }
+        48% { gap: 14px; }
+        85%, 100% { transform: rotate(360deg); gap: 4px; }
+      }
+      @keyframes boot-exit {
+        to { opacity: 0; visibility: hidden; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #modui-boot .boot-mark { animation: none; }
+        #modui-boot[data-ready] { display: none; }
+      }
+    </style>
+    <div id="modui-boot" hidden role="status" aria-label="Loading ModUI">
+      <span class="boot-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </div>
+    <script>
+      (() => {
+        const boot = document.getElementById('modui-boot');
+        if (location.pathname !== '/' || location.hash.startsWith('#/')) {
+          boot.remove();
+          return;
+        }
+        try {
+          boot.toggleAttribute('data-light', localStorage.getItem('modui-theme') === 'light');
+        } catch { /* Use the default dark surface if storage is unavailable. */ }
+        boot.hidden = false;
+        window.setTimeout(() => boot.remove(), 4000);
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

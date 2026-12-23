@@ -2,11 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { SpatialGallery } from '../../components/ui/spatial-gallery';
 import type { SpatialGalleryVariant } from '../../components/ui/spatial-gallery';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function SpatialGalleryDemo({ theme }: DemoProps) {
+export default function SpatialGalleryDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   const [spatialVariant, setSpatialVariant] = useState<SpatialGalleryVariant>(() => isDark ? 'studio-dark' : 'studio-light');
@@ -26,11 +24,12 @@ export default function SpatialGalleryDemo({ theme }: DemoProps) {
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <SpatialGallery
+            compact={thumbnail}
             variant={spatialVariant}
             showReflection={spatialReflection}
             showControls={spatialControls}
             showHUD={spatialHUD}
-            soundEnabled={spatialSound}
+            soundEnabled={!thumbnail && spatialSound}
             autoPlay={spatialAutoPlay}
             onSelect={(item) => setSpatialActiveTitle(item.title)}
             onItemClick={(item) => setSpatialActiveTitle(`${item.title} (Inspected)`)}
@@ -44,7 +43,7 @@ export default function SpatialGalleryDemo({ theme }: DemoProps) {
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
                     <div className="modui-control-group">
                       <label className="modui-control-label">Aesthetic Finish</label>
                       <select
@@ -110,7 +109,7 @@ export default function SpatialGalleryDemo({ theme }: DemoProps) {
                         </label>
                       </div>
                     </div>
-                  </div>
+                  </div>}
     </>
   );
 }

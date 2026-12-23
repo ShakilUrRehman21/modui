@@ -7,7 +7,7 @@
 }
 
 .modui-detail-page {
-  padding-top: calc(var(--nav-height) + 3.5rem);
+  padding-top: 2rem;
   padding-bottom: 5rem;
 }
 
@@ -151,15 +151,18 @@
 
 .modui-canvas-stage {
   position: relative;
-  min-height: 360px;
+  min-height: var(--demo-height, 420px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 3.5rem 1.5rem;
+  padding: 2rem 1.5rem;
   width: 100%;
   overflow: hidden;
+}
+
+.modui-canvas-stage, .catalog-stage {
   background-color: var(--preview-stage-bg);
-  background-image: radial-gradient(var(--preview-dot) 1px, transparent 1px);
+  background-image: radial-gradient(color-mix(in srgb, var(--preview-dot) 72%, transparent) 1px, transparent 1px);
   background-size: 18px 18px;
   background-position: center;
 }
@@ -178,6 +181,10 @@
   width: 100%;
   display: flex;
   flex-direction: column;
+}
+
+.modui-studio-workbench .modui-bleed-surface:not(.modui-bleed-surface--composite) > :first-child {
+  height: var(--demo-height, 420px) !important;
 }
 
 .modui-bleed-surface > *:first-child {
@@ -235,6 +242,65 @@
   font-size: clamp(1.25rem, 4.5vw, 2rem) !important;
   line-height: 1.25;
 }
+
+/* Multi-part demos own their content height. Keep the readout with the
+   illustration, even when controls wrap or the user changes size. */
+.modui-studio-workbench .modui-bleed-surface--composite > :first-child {
+  min-height: var(--demo-height, 420px);
+}
+
+.modui-bleed-surface--composite :is(.modui-point-cloud-stage, .modui-ribbon-viewport, .modui-cipher-stream) {
+  flex: 1 0 auto;
+  align-content: center;
+}
+
+.modui-canvas-stage .modui-quantum-beacon {
+  justify-content: center;
+  align-items: center;
+  background:
+    linear-gradient(var(--qb-grid) 1px, transparent 1px) center / 28px 28px,
+    linear-gradient(90deg, var(--qb-grid) 1px, transparent 1px) center / 28px 28px,
+    var(--qb-well);
+  --qb-grid: color-mix(in srgb, var(--qb-ink) 4%, transparent);
+  gap: 12px;
+  padding: 28px 16px;
+}
+
+/* The grid and lighting span the entire preview, including its text. */
+.modui-canvas-stage .modui-bleed-surface .modui-quantum-beacon .modui-quantum-beacon-stage {
+  width: 100%;
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+}
+.modui-canvas-stage .modui-quantum-beacon-stage::before { display: none; }
+.modui-canvas-stage .modui-quantum-beacon .modui-quantum-beacon-telemetry {
+  display: flex;
+  position: relative;
+  z-index: 2;
+  padding: 0;
+}
+.modui-canvas-stage .modui-quantum-beacon-meta { gap: 7px; }
+.modui-canvas-stage .modui-quantum-beacon-label {
+  font-size: 1.05rem;
+  letter-spacing: -.02em;
+}
+.modui-canvas-stage .modui-quantum-beacon-sublabel {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  font-size: .8rem;
+  font-weight: 600;
+}
+.catalog-layout .modui-quantum-beacon--compact {
+  padding: 12px;
+  gap: 6px;
+}
+.catalog-layout .modui-quantum-beacon--compact .modui-quantum-beacon-stage { height: 144px; }
+.catalog-layout .modui-quantum-beacon-canvas { max-width: 132px; max-height: 132px; }
+.catalog-layout .modui-quantum-beacon-label { font-size: .875rem; }
+.catalog-layout .modui-quantum-beacon-sublabel { font-size: .7rem; }
+.catalog-layout .modui-quantum-beacon-meta { gap: 3px; }
 
 /* ---------- Controls ---------- */
 .modui-controls-panel {
@@ -472,79 +538,6 @@
   opacity: 0.7;
 }
 
-.modui-code-container {
-  border-radius: var(--radius-xl);
-  overflow: hidden;
-  background: var(--code-bg);
-  border: 1px solid rgba(185, 198, 255, 0.1);
-  box-shadow: var(--shadow-md);
-}
-
-.modui-code-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.65rem 0.65rem 0.65rem 1.1rem;
-  border-bottom: 1px solid rgba(185, 198, 255, 0.08);
-}
-
-.modui-code-file-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  min-width: 0;
-}
-
-.modui-code-file-dot { display: none; }
-
-.modui-code-file-name {
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  color: #E6E9F2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.modui-code-file-type {
-  font-size: var(--fs-2xs);
-  color: rgba(230, 233, 242, 0.45);
-}
-
-.modui-btn-copy-action {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  height: 32px;
-  padding: 0 0.9rem;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.08);
-  color: #E6E9F2;
-  font-size: var(--fs-xs);
-  font-weight: 540;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
-}
-
-.modui-btn-copy-action:hover { background: rgba(255, 255, 255, 0.14); }
-
-.modui-btn-copy-action--success { color: #4ADE80; }
-.modui-btn-copy-action--success svg { animation: modui-pop 420ms var(--ease-spring); }
-
-.modui-code-pre {
-  margin: 0;
-  padding: 1.25rem 1.4rem 1.5rem;
-  max-height: 560px;
-  overflow: auto;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  line-height: 1.7;
-  color: var(--code-text);
-  tab-size: 2;
-  animation: modui-detail-slide-up 420ms var(--ease-out-expo);
-}
-
 /* Props table */
 .modui-table-wrap {
   overflow-x: auto;
@@ -691,9 +684,10 @@
 }
 
 @media (max-width: 640px) {
-  .modui-detail-page { padding-top: calc(var(--nav-height) + 2rem); padding-bottom: 3.5rem; }
+  .modui-detail-page { padding-top: 1.5rem; padding-bottom: 3.5rem; }
   .modui-studio-workbench { border-radius: var(--radius-lg); margin-bottom: 2.5rem; }
-  .modui-canvas-stage { min-height: 240px; padding: 2.25rem 0.75rem; }
+  .modui-studio-workbench { --demo-height: 340px; }
+  .modui-canvas-stage { padding: 1.5rem 0.75rem; }
   .modui-canvas-stage--bleed { min-height: 0; padding: 0; }
   .modui-controls-panel { grid-template-columns: 1fr; padding: 1rem; gap: 1rem; }
   .modui-code-header { padding: 0.6rem 0.6rem 0.6rem 0.9rem; }
@@ -933,4 +927,24 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.4rem;
+}
+
+.demo-heading {
+  margin-bottom: 16px;
+  font-size: var(--fs-xl);
+  letter-spacing: var(--tracking-heading);
+}
+
+.modui-detail-page .modui-detail-title {
+  font-size: clamp(34px, 4vw, 58px);
+  overflow-wrap: anywhere;
+  letter-spacing: -.05em;
+}
+
+/* Show the border highlight before the first pointer interaction. */
+.modui-canvas-stage .kbc-border-trace:not(.kbc-hovered *),
+.modui-canvas-stage .kbc-inner-spotlight:not(.kbc-hovered *) {
+  --kbc-x: 27%;
+  --kbc-y: 0%;
+  opacity: 1;
 }

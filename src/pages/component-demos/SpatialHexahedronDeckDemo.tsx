@@ -1,3 +1,4 @@
+import { useDemoVariant } from './useDemoVariant';
 import React, { useState, useRef } from 'react';
 import {
   SpatialHexahedronDeck,
@@ -8,20 +9,16 @@ import {
   type SpatialHexahedronDeckHandle,
 } from '../../components/ui/spatial-hexahedron-deck';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function SpatialHexahedronDeckDemo({ theme }: DemoProps) {
+export default function SpatialHexahedronDeckDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark =
     theme
       ? theme === 'dark'
       : typeof document !== 'undefined' &&
         document.documentElement.getAttribute('data-theme') === 'dark';
 
-  const [variant, setVariant] = useState<SpatialHexahedronVariant>(() =>
-    isDark ? 'cyber-obsidian' : 'clean-porcelain'
-  );
+  const [variant, setVariant] = useDemoVariant<SpatialHexahedronVariant>(isDark ? 'cyber-obsidian' : 'clean-porcelain');
   const [size, setSize] = useState<SpatialHexahedronSize>('md');
   const [autoRotate, setAutoRotate] = useState<boolean>(true);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
@@ -54,12 +51,10 @@ export default function SpatialHexahedronDeckDemo({ theme }: DemoProps) {
             width: '100%',
             maxWidth: '680px',
             margin: '0 auto',
-            padding: '2.5rem 1rem',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            minHeight: '380px',
           }}
         >
           <SpatialHexahedronDeck
@@ -67,7 +62,7 @@ export default function SpatialHexahedronDeckDemo({ theme }: DemoProps) {
             variant={variant}
             size={size}
             autoRotate={autoRotate}
-            soundEnabled={soundEnabled}
+            soundEnabled={!thumbnail && soundEnabled}
             exploded={isExploded}
             showFaceNav={false}
             onFaceChange={(face) => {
@@ -84,7 +79,7 @@ export default function SpatialHexahedronDeckDemo({ theme }: DemoProps) {
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Material Variant</label>
           <select
@@ -210,7 +205,7 @@ export default function SpatialHexahedronDeckDemo({ theme }: DemoProps) {
             </p>
           </div>
         )}
-      </div>
+      </div>}
     </>
   );
 }

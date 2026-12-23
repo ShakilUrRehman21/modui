@@ -5,16 +5,15 @@ import {
   type InteractiveRippleTileGridHandle,
 } from '../../components/ui/ripple-tile-grid';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveRippleTileGridDemo({ theme }: DemoProps) {
+export default function InteractiveRippleTileGridDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
       document.documentElement.getAttribute('data-theme') === 'dark';
 
+  const [idle, setIdle] = useState(true);
   const [variant, setVariant] = useState<RippleTileGridVariant>(() =>
     isDark ? 'cobalt-grid' : 'porcelain-ink'
   );
@@ -30,12 +29,14 @@ export default function InteractiveRippleTileGridDemo({ theme }: DemoProps) {
   return (
     <>
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
-        <div className="modui-bleed-surface">
+        <div className="modui-bleed-surface" onPointerEnter={() => setIdle(false)} onFocus={() => setIdle(false)}>
           <InteractiveRippleTileGrid
+            compact={thumbnail}
+            preview={thumbnail || idle}
             ref={gridRef}
             variant={variant}
             waveSpeed={waveSpeed}
-            soundEnabled={soundEnabled}
+            soundEnabled={!thumbnail && soundEnabled}
           />
         </div>
 
@@ -46,7 +47,7 @@ export default function InteractiveRippleTileGridDemo({ theme }: DemoProps) {
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel" onFocus={() => setIdle(false)}>
         <div className="modui-control-group">
           <label className="modui-control-label">Color Variant</label>
           <select
@@ -102,7 +103,7 @@ export default function InteractiveRippleTileGridDemo({ theme }: DemoProps) {
             </button>
           </div>
         </div>
-      </div>
+      </div>}
     </>
   );
 }

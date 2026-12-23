@@ -2,11 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { RotaryJogWheel } from '../../components/ui/rotary';
 import type { RotaryWheelVariant, RotaryWheelMode, RotaryDisplayFormat } from '../../components/ui/rotary';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function RotaryJogWheelDemo({ theme }: DemoProps) {
+export default function RotaryJogWheelDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   const [rotaryValue, setRotaryValue] = useState(42);
@@ -25,7 +23,7 @@ export default function RotaryJogWheelDemo({ theme }: DemoProps) {
   return (
     <>
       <div className="modui-canvas-stage">
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', width: '100%', minHeight: '380px', padding: '1rem 0' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', width: '100%', }}>
                         <RotaryJogWheel
                           value={rotaryValue}
                           onChange={(val) => setRotaryValue(val)}
@@ -36,7 +34,7 @@ export default function RotaryJogWheelDemo({ theme }: DemoProps) {
                           mode={rotaryMode}
                           size={rotarySize}
                           displayFormat={rotaryFormat}
-                          soundEnabled={rotarySound}
+                          soundEnabled={!thumbnail && rotarySound}
                           inertia={rotaryInertia}
                           snapping={rotarySnapping}
                           label="Master Output"
@@ -51,7 +49,7 @@ export default function RotaryJogWheelDemo({ theme }: DemoProps) {
                       </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
                     <div className="modui-control-group">
                       <label className="modui-control-label">Surface Skin</label>
                       <select
@@ -156,7 +154,7 @@ export default function RotaryJogWheelDemo({ theme }: DemoProps) {
                         </label>
                       </div>
                     </div>
-                  </div>
+                  </div>}
     </>
   );
 }

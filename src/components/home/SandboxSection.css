@@ -1,249 +1,81 @@
-/* ==========================================================================
-   ModUI — Integration (steps + live source viewer)
-   ========================================================================== */
 .modui-architecture-sandbox-section {
-  position: relative;
-  padding: 4rem 0 4.5rem;
-  border-top: 1px solid var(--border-subtle);
+  padding: clamp(3rem, 7vw, 7rem) 0;
+  border-block: 1px solid var(--border-subtle);
+  background: var(--bg-app);
 }
-
-.modui-sandbox-grid {
+.integration-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 4.5rem;
-  align-items: start;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  gap: clamp(2rem, 6vw, 7rem);
+  align-items: center;
 }
-
-.modui-sandbox-left { min-width: 0; }
-.modui-sandbox-title { margin-bottom: 1rem; }
-.modui-sandbox-desc { margin-bottom: 2.25rem; }
-
-/* Steps — a real sequence, so numbered */
-.modui-integration-steps {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 2rem;
-  counter-reset: none;
+.integration-grid h2 {
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  line-height: 1.06;
+  letter-spacing: -.06em;
 }
-
-.modui-step-row {
-  display: grid;
-  grid-template-columns: 2.25rem 1fr;
-  gap: 0.9rem;
-  padding: 1rem 0;
-  border-top: 1px solid var(--border-subtle);
-  transition: background-color 300ms ease;
+.integration-grid em { font-family: Georgia, serif; font-weight: 400; color: var(--accent-primary); }
+.integration-grid ol { margin: 2rem 0; display: grid; gap: 1.5rem; list-style: none; padding: 0; }
+.integration-grid li { position: relative; padding-left: 3.1rem; line-height: 1.55; color: var(--text-secondary); }
+.integration-grid li::before {
+  content: counter(list-item, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: .25rem;
+  font: 600 .82rem var(--font-mono);
+  color: var(--accent-primary);
 }
-
-.modui-step-row:last-child { border-bottom: 1px solid var(--border-subtle); }
-
-.modui-step-number {
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  border: 1px solid var(--border-default);
+.integration-grid strong { display: block; font-size: 1.1rem; color: var(--text-primary); }
+.integration-grid button { cursor: pointer; color: var(--text-secondary); padding: .45rem .65rem; border-radius: .45rem; }
+.integration-grid .integration-docs { color: var(--accent-primary); font-weight: 600; padding-left: 0; }
+.integration-docs:hover { text-decoration: underline; }
+.integration-editor {
   background: var(--bg-surface);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  color: var(--text-secondary);
-  font-variant-numeric: tabular-nums;
-  transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease, transform 400ms var(--ease-spring);
-}
-
-.modui-step-row:hover .modui-step-number {
-  background: var(--accent-primary);
-  border-color: var(--accent-primary);
-  color: #FFFFFF;
-  transform: scale(1.08);
-}
-
-.modui-step-text {
-  font-size: var(--fs-base);
-  line-height: 1.55;
-  padding-top: 0.25rem;
-}
-
-.modui-step-label { font-weight: 600; color: var(--text-primary); }
-.modui-step-desc { color: var(--text-secondary); }
-
-/* Install box */
-.modui-install-terminal-box {
   border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
-  background: var(--bg-surface);
+  box-shadow: 0 18px 55px #07133112;
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
+  border-radius: 1.1rem;
+  font: .82rem/1.7 var(--font-mono);
 }
-
-.modui-install-pkg-tabs {
-  display: flex;
-  align-items: center;
-  gap: 0.15rem;
-  padding: 0.45rem 0.5rem;
-  border-bottom: 1px solid var(--border-subtle);
-  overflow-x: auto;
-}
-
-.modui-terminal-badge {
-  font-size: var(--fs-2xs);
-  font-weight: 560;
-  color: var(--text-tertiary);
-  margin-right: auto;
-  padding: 0 0.5rem;
-  white-space: nowrap;
-}
-
-.modui-pkg-tab {
-  font-family: var(--font-mono);
-  font-size: var(--fs-2xs);
-  padding: 0.25rem 0.65rem;
-  border-radius: var(--radius-pill);
-  color: var(--text-secondary);
-  transition: color var(--transition-fast), background-color var(--transition-fast);
-}
-
-.modui-pkg-tab:hover { color: var(--text-primary); }
-
-.modui-pkg-tab--active {
-  background: var(--bg-surface-subtle);
-  color: var(--text-primary);
-}
-
-.modui-install-code-line {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.85rem 0.9rem 0.85rem 1rem;
-}
-
-.modui-install-code-line code {
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  color: var(--text-primary);
-  white-space: nowrap;
-  overflow-x: auto;
-}
-
-.modui-install-code-line code::before {
-  content: '$ ';
-  color: var(--text-tertiary);
-}
-
-.modui-terminal-copy-btn {
-  flex-shrink: 0;
-  height: 28px;
-  padding: 0 0.75rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-default);
-  font-size: var(--fs-2xs);
-  font-weight: 540;
-  color: var(--text-secondary);
-  transition: color var(--transition-fast), border-color var(--transition-fast);
-}
-
-.modui-terminal-copy-btn:hover { color: var(--text-primary); border-color: var(--border-strong); }
-.modui-terminal-copied { color: var(--color-success); }
-
-.modui-sandbox-actions {
-  margin-top: 2rem;
-  display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-}
-
-/* ---------- Source viewer ---------- */
-.modui-sandbox-right { min-width: 0; position: sticky; top: 110px; }
-
-.modui-sandbox-console-card {
+.integration-bar, .integration-command { display: flex; align-items: center; gap: .25rem; padding: .7rem 1rem; }
+.integration-bar { flex-wrap: wrap; border-bottom: 1px solid var(--border-subtle); }
+.integration-editor button { font: inherit; }
+.integration-editor button:hover, .integration-editor [aria-pressed=true] { background: var(--bg-surface-subtle); color: var(--text-primary); }
+.integration-bar span { margin-right: auto; color: var(--text-secondary); }
+.integration-editor .integration-copy { margin-left: auto; color: var(--accent-primary); }
+.integration-editor pre {
   background: var(--code-bg);
-  border: 1px solid rgba(185, 198, 255, 0.1);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-lg);
-  overflow: hidden;
-  min-width: 0;
-}
-
-.modui-console-tabs-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.6rem 0.6rem 0.6rem 0.75rem;
-  border-bottom: 1px solid rgba(185, 198, 255, 0.08);
-}
-
-.modui-console-file-tabs {
-  display: flex;
-  gap: 0.15rem;
-  overflow-x: auto;
-  min-width: 0;
-}
-
-.modui-console-tab {
-  flex-shrink: 0;
-  font-family: var(--font-mono);
-  font-size: var(--fs-2xs);
-  padding: 0.35rem 0.75rem;
-  border-radius: var(--radius-pill);
-  color: rgba(230, 233, 242, 0.5);
-  transition: color var(--transition-fast), background-color var(--transition-fast);
-}
-
-.modui-console-tab:hover { color: rgba(230, 233, 242, 0.85); }
-
-.modui-console-tab--active {
-  background: rgba(185, 198, 255, 0.1);
-  color: #FFFFFF;
-}
-
-.modui-console-copy-btn {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  height: 30px;
-  padding: 0 0.8rem;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.08);
-  color: #E6E9F2;
-  font-size: var(--fs-2xs);
-  font-weight: 540;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
-}
-
-.modui-console-copy-btn:hover { background: rgba(255, 255, 255, 0.14); }
-.modui-console-copy-btn--copied { color: #4ADE80; }
-.modui-console-copy-btn--copied svg { animation: modui-pop 420ms var(--ease-spring); }
-
-.modui-console-pre {
-  margin: 0;
-  padding: 1.25rem 1.35rem 1.5rem;
-  max-height: 460px;
-  overflow: auto;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  line-height: 1.7;
   color: var(--code-text);
-  tab-size: 2;
-  animation: modui-code-swap 420ms var(--ease-out-expo);
-  -webkit-mask-image: linear-gradient(to bottom, #000 85%, transparent);
-  mask-image: linear-gradient(to bottom, #000 85%, transparent);
+  height: 19rem;
+  padding: 1.5rem 0;
+  overflow: auto;
+  font: .9rem/1.8 var(--font-mono);
+  margin: 0;
 }
-
-@keyframes modui-code-swap {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: none; }
+.integration-editor code { font: inherit; }
+.integration-editor pre code { display: block; width: max-content; padding-right: 1rem; counter-reset: line; }
+.integration-line { display: block; min-height: 1.8em; }
+.integration-line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 3rem;
+  text-align: right;
+  padding-right: 1.2rem;
+  opacity: .45;
+  user-select: none;
 }
-
-@media (max-width: 960px) {
-  .modui-sandbox-grid { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
-  .modui-sandbox-right { position: relative; top: 0; }
+.integration-line b { color: #91b6ff; font-weight: 500; }
+.integration-line i { color: #8de3c2; font-style: normal; }
+.integration-command code { overflow-wrap: anywhere; }
+.integration-command::before { content: '$'; color: var(--accent-primary); margin-right: .4rem; }
+@media (max-width: 950px) {
+  .integration-grid { grid-template-columns: minmax(0, 1fr); }
 }
-
-@media (max-width: 640px) {
-  .modui-architecture-sandbox-section { padding: 4rem 0 5rem; }
-  .modui-console-pre { font-size: 0.75rem; max-height: 360px; }
+@media (max-width: 600px) {
+  .integration-editor, .integration-editor pre { font-size: .75rem; }
+  .integration-editor pre { height: 17rem; }
+  .integration-bar, .integration-command { padding: .5rem; }
+  .integration-bar button { padding: .4rem; }
+  .integration-bar span { width: 100%; padding: .35rem; }
 }

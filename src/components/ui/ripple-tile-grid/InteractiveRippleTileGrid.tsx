@@ -27,6 +27,8 @@ export interface InteractiveRippleTileGridProps {
   soundEnabled?: boolean;
   /** Compact sizing for card/grid previews */
   compact?: boolean;
+  /** Show a sample effect in a non-interactive catalog card. */
+  preview?: boolean;
   /** Optional foreground content layered above the tile grid */
   children?: React.ReactNode;
   className?: string;
@@ -87,6 +89,7 @@ export const InteractiveRippleTileGrid = forwardRef<
     waveSpeed = 32,
     soundEnabled = true,
     compact = false,
+    preview = false,
     children,
     className = '',
     style,
@@ -207,8 +210,10 @@ export const InteractiveRippleTileGrid = forwardRef<
   for (let r = 0; r < resolvedRows; r++) {
     for (let c = 0; c < resolvedCols; c++) {
       const key = `${r}-${c}`;
-      const isLit = litCells.has(key);
-      const isWave = waveCells.has(key);
+      // The inert catalog card shows one frame of the diamond wave.
+      const distance = Math.abs(r - Math.floor(resolvedRows / 2)) + Math.abs(c - Math.floor(resolvedCols / 2));
+      const isLit = litCells.has(key) || (preview && distance === 0);
+      const isWave = waveCells.has(key) || (preview && distance === 2);
       cells.push(
         <div
           key={key}

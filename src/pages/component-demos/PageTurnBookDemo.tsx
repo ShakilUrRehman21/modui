@@ -2,11 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { PageTurnBook } from '../../components/ui/page-turn';
 import type { PageTurnVariant } from '../../components/ui/page-turn';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function PageTurnBookDemo({ theme }: DemoProps) {
+export default function PageTurnBookDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   const [bookVariant, setBookVariant] = useState<PageTurnVariant>(() => isDark ? 'dark-obsidian' : 'studio-editorial');
@@ -22,10 +20,10 @@ export default function PageTurnBookDemo({ theme }: DemoProps) {
   return (
     <>
       <div className="modui-canvas-stage">
-        <div style={{ width: '100%', maxWidth: '860px', margin: '0 auto', padding: '1rem 0', display: 'flex', flexDirection: 'column' }}>
+        <div style={{ width: '100%', maxWidth: '860px', margin: '0 auto', display: 'flex', flexDirection: 'column' }}>
                         <PageTurnBook
                           variant={bookVariant}
-                          soundEnabled={bookSound}
+                          soundEnabled={!thumbnail && bookSound}
                           autoPlay={bookAutoPlay}
                           interactiveCurl={bookCurl}
                           onPageChange={(spreadIdx) => setBookActiveSpread(spreadIdx)}
@@ -39,7 +37,7 @@ export default function PageTurnBookDemo({ theme }: DemoProps) {
                       </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
                     <div className="modui-control-group">
                       <label className="modui-control-label">Aesthetic Edition</label>
                       <select
@@ -82,7 +80,7 @@ export default function PageTurnBookDemo({ theme }: DemoProps) {
                         </label>
                       </div>
                     </div>
-                  </div>
+                  </div>}
     </>
   );
 }

@@ -113,6 +113,7 @@
   --transition-glide: 450ms var(--ease-elastic);
 
   --nav-height: 56px;
+  --site-width: min(1296px, 90%);
 }
 
 /* ==========================================================================
@@ -297,15 +298,10 @@ p { text-wrap: pretty; }
 /* ==========================================================================
    Layout primitives
    ========================================================================== */
+.frame,
 .modui-container {
-  width: 100%;
-  max-width: 1240px;
+  width: var(--site-width);
   margin-inline: auto;
-  padding-inline: 1.5rem;
-}
-
-@media (max-width: 640px) {
-  .modui-container { padding-inline: 1rem; }
 }
 
 /* Route enter — the single page-level transition */
@@ -313,11 +309,11 @@ p { text-wrap: pretty; }
   display: flex;
   flex-direction: column;
   flex: 1;
-  animation: modui-route-in 620ms var(--ease-out-expo) both;
+  animation: modui-route-in 180ms var(--ease-out-expo) both;
 }
 
 @keyframes modui-route-in {
-  from { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+  from { opacity: 0; transform: translateY(4px); }
   to   { opacity: 1; transform: none; filter: none; }
 }
 
@@ -561,7 +557,7 @@ p { text-wrap: pretty; }
 .modui-reveal {
   opacity: 0;
   transform: translateY(22px);
-  filter: blur(6px);
+
   transition:
     opacity 900ms var(--ease-out-expo),
     transform 900ms var(--ease-out-expo),
@@ -650,3 +646,78 @@ p { text-wrap: pretty; }
 }
 
 .modui-pill-toggle:active { transform: scale(0.96); }
+
+.modui-route { padding-top: calc(var(--nav-height) + 28px) }
+
+.modui-code-container {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--code-bg);
+  border: 1px solid rgba(185, 198, 255, 0.1);
+  box-shadow: var(--shadow-md);
+}
+
+.modui-code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 0.65rem 0.65rem 1.1rem;
+  border-bottom: 1px solid rgba(185, 198, 255, 0.08);
+}
+
+.modui-code-file-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.modui-code-file-dot { display: none; }
+
+.modui-code-file-name {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: #E6E9F2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.modui-code-file-type {
+  font-size: var(--fs-2xs);
+  color: rgba(230, 233, 242, 0.45);
+}
+
+.modui-btn-copy-action {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 32px;
+  padding: 0 0.9rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  color: #E6E9F2;
+  font-size: var(--fs-xs);
+  font-weight: 540;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.modui-btn-copy-action:hover { background: rgba(255, 255, 255, 0.14); }
+
+.modui-btn-copy-action--success { color: #4ADE80; }
+.modui-btn-copy-action--success svg { animation: modui-pop 420ms var(--ease-spring); }
+
+.modui-code-pre {
+  margin: 0;
+  padding: 1.25rem 1.4rem 1.5rem;
+  max-height: 560px;
+  overflow: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: var(--code-text);
+  tab-size: 2;
+
+}

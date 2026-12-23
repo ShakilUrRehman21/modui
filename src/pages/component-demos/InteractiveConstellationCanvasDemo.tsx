@@ -5,11 +5,9 @@ import {
   type InteractiveConstellationCanvasHandle,
 } from '../../components/ui/constellation-canvas';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveConstellationCanvasDemo({ theme }: DemoProps) {
+export default function InteractiveConstellationCanvasDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -33,11 +31,12 @@ export default function InteractiveConstellationCanvasDemo({ theme }: DemoProps)
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <InteractiveConstellationCanvas
+            compact={thumbnail}
             ref={canvasRef}
             variant={variant}
             nodeCount={nodeCount}
             linkDistance={linkDistance}
-            soundEnabled={soundEnabled}
+            soundEnabled={!thumbnail && soundEnabled}
           />
         </div>
 
@@ -48,7 +47,7 @@ export default function InteractiveConstellationCanvasDemo({ theme }: DemoProps)
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Color Variant</label>
           <select
@@ -131,7 +130,7 @@ export default function InteractiveConstellationCanvasDemo({ theme }: DemoProps)
             </button>
           </div>
         </div>
-      </div>
+      </div>}
     </>
   );
 }

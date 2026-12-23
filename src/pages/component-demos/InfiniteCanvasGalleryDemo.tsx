@@ -2,11 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { InfiniteCanvasGallery } from '../../components/ui/infinite-canvas-gallery';
 import type { CanvasGalleryVariant } from '../../components/ui/infinite-canvas-gallery';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InfiniteCanvasGalleryDemo({ theme }: DemoProps) {
+export default function InfiniteCanvasGalleryDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   const [canvasVariant, setCanvasVariant] = useState<CanvasGalleryVariant>(() => isDark ? 'dark-slate' : 'studio-light');
@@ -25,10 +23,11 @@ export default function InfiniteCanvasGalleryDemo({ theme }: DemoProps) {
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <InfiniteCanvasGallery
+            compact={thumbnail}
             variant={canvasVariant}
             showMinimap={canvasMinimap}
             showToolbar={canvasToolbar}
-            soundEnabled={canvasSound}
+            soundEnabled={!thumbnail && canvasSound}
             friction={canvasFriction}
             onItemHover={(item) => item && setCanvasActiveTitle(item.title)}
             onItemClick={(item) => setCanvasActiveTitle(`${item.title} (Selected)`)}
@@ -42,7 +41,7 @@ export default function InfiniteCanvasGalleryDemo({ theme }: DemoProps) {
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
                     <div className="modui-control-group">
                       <label className="modui-control-label">Aesthetic Finish</label>
                       <select
@@ -99,7 +98,7 @@ export default function InfiniteCanvasGalleryDemo({ theme }: DemoProps) {
                         </label>
                       </div>
                     </div>
-                  </div>
+                  </div>}
     </>
   );
 }

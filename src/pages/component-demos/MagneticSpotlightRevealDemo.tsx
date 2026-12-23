@@ -1,11 +1,9 @@
 import React, { useState } from 'react';
 import { MagneticSpotlightReveal } from '../../components/ui/magnetic-spotlight';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function MagneticSpotlightRevealDemo({ theme: _theme }: DemoProps) {
+export default function MagneticSpotlightRevealDemo({ theme: _theme, thumbnail = false }: DemoProps) {
   const [preset, setPreset] = useState<'production' | 'analytics'>('production');
   const [radius, setRadius] = useState<number>(80);
   const [showRing, setShowRing] = useState<boolean>(true);
@@ -18,12 +16,10 @@ export default function MagneticSpotlightRevealDemo({ theme: _theme }: DemoProps
             width: '100%',
             maxWidth: '580px',
             margin: '0 auto',
-            padding: '2.5rem 1rem',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            minHeight: '280px',
           }}
         >
           <MagneticSpotlightReveal
@@ -121,7 +117,7 @@ export default function MagneticSpotlightRevealDemo({ theme: _theme }: DemoProps
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Preset View</label>
           <select
@@ -170,7 +166,7 @@ export default function MagneticSpotlightRevealDemo({ theme: _theme }: DemoProps
             Show Glowing Ring
           </label>
         </div>
-      </div>
+      </div>}
     </>
   );
 }

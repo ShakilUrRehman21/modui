@@ -1,3 +1,4 @@
+import { useDemoVariant } from './useDemoVariant';
 import React, { useState } from 'react';
 import { TactileStepWizard } from '../../components/ui/tactile-step-wizard';
 import type {
@@ -6,20 +7,16 @@ import type {
   WizardOrientation,
 } from '../../components/ui/tactile-step-wizard';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function TactileStepWizardDemo({ theme }: DemoProps) {
+export default function TactileStepWizardDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark =
     theme
       ? theme === 'dark'
       : typeof document !== 'undefined' &&
         document.documentElement.getAttribute('data-theme') === 'dark';
 
-  const [variant, setVariant] = useState<WizardVariant>(() =>
-    isDark ? 'editorial' : 'studio'
-  );
+  const [variant, setVariant] = useDemoVariant<WizardVariant>(isDark ? 'editorial' : 'studio');
   const [orientation, setOrientation] = useState<WizardOrientation>('horizontal');
   const [linear, setLinear] = useState<boolean>(true);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
@@ -342,12 +339,10 @@ export default function TactileStepWizardDemo({ theme }: DemoProps) {
             width: '100%',
             maxWidth: orientation === 'vertical' ? '820px' : '700px',
             margin: '0 auto',
-            padding: '2.5rem 1rem',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            minHeight: '380px',
           }}
         >
           <TactileStepWizard
@@ -357,7 +352,7 @@ export default function TactileStepWizardDemo({ theme }: DemoProps) {
             orientation={orientation}
             theme={theme}
             linear={linear}
-            soundEnabled={soundEnabled}
+            soundEnabled={!thumbnail && soundEnabled}
             onComplete={() => setCompleted(true)}
             onStepChange={() => setCompleted(false)}
           />
@@ -370,7 +365,7 @@ export default function TactileStepWizardDemo({ theme }: DemoProps) {
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Visual Finish</label>
           <select
@@ -420,7 +415,7 @@ export default function TactileStepWizardDemo({ theme }: DemoProps) {
             </label>
           </div>
         </div>
-      </div>
+      </div>}
     </>
   );
 }

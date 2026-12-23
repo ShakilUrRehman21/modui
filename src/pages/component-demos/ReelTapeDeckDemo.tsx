@@ -2,11 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { ReelTapeDeck } from '../../components/ui/tape-deck';
 import type { ReelTapeDeckVariant, TapeSpeed } from '../../components/ui/tape-deck';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function ReelTapeDeckDemo({ theme }: DemoProps) {
+export default function ReelTapeDeckDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   const [deckVariant, setDeckVariant] = useState<ReelTapeDeckVariant>(() => isDark ? 'dark-slate' : 'studio-light');
@@ -21,11 +19,11 @@ export default function ReelTapeDeckDemo({ theme }: DemoProps) {
   return (
     <>
       <div className="modui-canvas-stage">
-        <div style={{ width: '100%', maxWidth: '720px', margin: '0 auto', padding: '1rem 0', display: 'flex', flexDirection: 'column' }}>
+        <div style={{ width: '100%', maxWidth: '720px', margin: '0 auto', display: 'flex', flexDirection: 'column' }}>
                         <ReelTapeDeck
                           variant={deckVariant}
                           speed={deckSpeed}
-                          soundEnabled={deckSound}
+                          soundEnabled={!thumbnail && deckSound}
                           onTransportChange={(state) => setDeckTransport(state)}
                         />
                         <div className="modui-stage-caption">
@@ -37,7 +35,7 @@ export default function ReelTapeDeckDemo({ theme }: DemoProps) {
                       </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
                     <div className="modui-control-group">
                       <label className="modui-control-label">Chassis Finish</label>
                       <select
@@ -78,7 +76,7 @@ export default function ReelTapeDeckDemo({ theme }: DemoProps) {
                         </label>
                       </div>
                     </div>
-                  </div>
+                  </div>}
     </>
   );
 }

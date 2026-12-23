@@ -2,11 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { ApertureIrisLens } from '../../components/ui/aperture';
 import type { ApertureVariant } from '../../components/ui/aperture';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function ApertureIrisLensDemo({ theme }: DemoProps) {
+export default function ApertureIrisLensDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   const [apertureVariant, setApertureVariant] = useState<ApertureVariant>(() => isDark ? 'matte-obsidian' : 'studio-silver');
@@ -23,13 +21,13 @@ export default function ApertureIrisLensDemo({ theme }: DemoProps) {
   return (
     <>
       <div className="modui-canvas-stage">
-        <div style={{ width: '100%', maxWidth: '780px', margin: '0 auto', padding: '1.5rem 0', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <div style={{ width: '100%', maxWidth: '780px', margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                         <ApertureIrisLens
                           variant={apertureVariant}
                           bladesCount={apertureBlades}
                           value={apertureValue}
                           onChange={(val) => setApertureValue(val)}
-                          soundEnabled={apertureSound}
+                          soundEnabled={!thumbnail && apertureSound}
                           showRing={apertureRing}
                           focalLength={apertureFocal}
                         />
@@ -42,7 +40,7 @@ export default function ApertureIrisLensDemo({ theme }: DemoProps) {
                       </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
                     <div className="modui-control-group">
                       <label className="modui-control-label">Barrel & Blade Finish</label>
                       <select
@@ -118,7 +116,7 @@ export default function ApertureIrisLensDemo({ theme }: DemoProps) {
                         </label>
                       </div>
                     </div>
-                  </div>
+                  </div>}
     </>
   );
 }

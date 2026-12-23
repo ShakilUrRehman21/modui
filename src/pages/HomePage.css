@@ -1,7 +1,52 @@
-/* ==========================================================================
-   ModUI — Home Page Styles (Orchestrator)
-   ========================================================================== */
-
-.modui-home {
-  width: 100%;
+.landing { overflow: clip }
+.line-title,.line-title a,.category-index a,.selection-tabs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.selection,.directory { border-top: 1px solid var(--border-default); padding: 46px 0 88px }
+.line-title { margin-bottom: 30px; gap: 26px }
+.landing :is(.line-title,.directory) h2 { font-size: clamp(30px,3vw,44px); font-weight: 560; line-height: 1.12; letter-spacing: -.055em }
+.line-title a { margin-left: auto; font-size: 14px; white-space: nowrap }
+.line-title a:hover { color: var(--accent-primary) }
+.selection-tabs { gap: 4px; background: var(--bg-surface); padding: 4px; border: 1px solid var(--border-default); border-radius: 22px }
+.selection-tabs button { color: var(--text-secondary); font-size: 13px; padding: 7px 14px; border-radius: 20px; font-weight: 510 }
+.selection-tabs button[aria-pressed=true] { color: var(--text-primary); background: var(--bg-surface-subtle) }
+.selection .samples { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px }
+.selection .sample > footer { padding: 20px 22px; font-size: 18px }
+.selection .sample > footer svg { color: var(--text-secondary); transition: transform .25s }
+.selection .sample:hover > footer svg { transform: translate(2px,-2px); color: var(--accent-primary) }
+.directory { display: grid; grid-template-columns: 4fr 5fr; gap: 3%; padding-top: 74px }
+.directory p { margin-top: 16px; color: var(--text-secondary); font-size: 17px; max-width: 290px }
+.category-index a {
+  border-bottom: 1px solid var(--border-default);
+  padding: 15px 0;
+  gap: 18px;
+  font-size: clamp(16px,1.6vw,22px);
+  font-weight: 500;
+  letter-spacing: -.03em;
+  transition: color .2s;
+}
+.category-index a:first-child { padding-top: 0 }
+.category-index span { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--border-default); background: var(--bg-surface); border-radius: 13px }
+.category-index small { margin-left: auto; font: 13px var(--font-mono); color: var(--text-secondary) }
+.category-index a:hover { color: var(--accent-primary) }
+.category-index a:hover span { background: var(--accent-primary); color: var(--text-inverse) }
+@media(max-width: 990px) {
+  .selection .samples { grid-template-columns: repeat(2,minmax(0,1fr)) }
+}
+@media(max-width: 760px) {
+  .selection,.directory { padding-block: 36px 56px }
+  .line-title { display: grid; grid-template-columns: 1fr auto; gap: 16px; margin-bottom: 20px }
+  .selection-tabs { grid-row: 2; justify-self: start }
+  .directory { display: block }
+  .directory p { margin: 12px 0 28px; max-width: none }
+  .category-index a { gap: 10px; font-size: 15px }
+  .category-index span { width: 35px; height: 35px }
+}
+@media(max-width: 640px) {
+  .selection .samples { grid-template-columns: minmax(0,1fr) }
+}
+@media(max-width: 375px) {
+  .line-title h2 { font-size: 25px }
 }

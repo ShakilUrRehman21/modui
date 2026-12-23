@@ -2,11 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { NeuralGraph } from '../../components/ui/neural-graph';
 import type { NeuralGraphVariant } from '../../components/ui/neural-graph';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function NeuralGraphDemo({ theme }: DemoProps) {
+export default function NeuralGraphDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   const [neuralVariant, setNeuralVariant] = useState<NeuralGraphVariant>(() => isDark ? 'dark-slate' : 'studio-light');
@@ -23,8 +21,9 @@ export default function NeuralGraphDemo({ theme }: DemoProps) {
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <NeuralGraph
+            compact={thumbnail}
             variant={neuralVariant}
-            soundEnabled={neuralSound}
+            soundEnabled={!thumbnail && neuralSound}
             autoPulse={neuralAutoPulse}
             onSelectNode={(node) => setNeuralSelectedNodeTitle(node ? node.label : 'None')}
           />
@@ -37,7 +36,7 @@ export default function NeuralGraphDemo({ theme }: DemoProps) {
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
                     <div className="modui-control-group">
                       <label className="modui-control-label">Surface Finish</label>
                       <select
@@ -73,7 +72,7 @@ export default function NeuralGraphDemo({ theme }: DemoProps) {
                         </label>
                       </div>
                     </div>
-                  </div>
+                  </div>}
     </>
   );
 }

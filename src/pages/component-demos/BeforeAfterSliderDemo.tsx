@@ -2,11 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { BeforeAfterSlider } from '../../components/ui/slider';
 import type { SliderOrientation, SliderInteraction, SliderVariant } from '../../components/ui/slider';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function BeforeAfterSliderDemo({ theme }: DemoProps) {
+export default function BeforeAfterSliderDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   const [sliderOrientation, setSliderOrientation] = useState<SliderOrientation>('horizontal');
@@ -23,7 +21,7 @@ export default function BeforeAfterSliderDemo({ theme }: DemoProps) {
   return (
     <>
       <div className="modui-canvas-stage">
-        <div style={{ width: '100%', maxWidth: '720px', margin: '0 auto', padding: '1rem 0' }}>
+        <div style={{ width: '100%', maxWidth: '720px', margin: '0 auto', }}>
                         <BeforeAfterSlider
                           orientation={sliderOrientation}
                           mode={sliderMode}
@@ -31,7 +29,7 @@ export default function BeforeAfterSliderDemo({ theme }: DemoProps) {
                           position={sliderPosition}
                           onPositionChange={(pos) => setSliderPosition(pos)}
                           showLabels={sliderLabels}
-                          soundEnabled={sliderSound}
+                          soundEnabled={!thumbnail && sliderSound}
                           aspectRatio="16 / 10"
                         />
                         <div className="modui-stage-caption">
@@ -43,7 +41,7 @@ export default function BeforeAfterSliderDemo({ theme }: DemoProps) {
                       </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
                     <div className="modui-control-group">
                       <label className="modui-control-label">Orientation</label>
                       <div style={{ display: 'flex', gap: '0.4rem' }}>
@@ -124,7 +122,7 @@ export default function BeforeAfterSliderDemo({ theme }: DemoProps) {
                         </label>
                       </div>
                     </div>
-                  </div>
+                  </div>}
     </>
   );
 }

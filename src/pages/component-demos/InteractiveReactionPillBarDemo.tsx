@@ -1,3 +1,4 @@
+import { useDemoVariant } from './useDemoVariant';
 import React, { useState, useRef } from 'react';
 import {
   InteractiveReactionPillBar,
@@ -7,20 +8,16 @@ import {
   type ReactionItem,
 } from '../../components/ui/reaction-pill-bar';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveReactionPillBarDemo({ theme }: DemoProps) {
+export default function InteractiveReactionPillBarDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark =
     theme
       ? theme === 'dark'
       : typeof document !== 'undefined' &&
         document.documentElement.getAttribute('data-theme') === 'dark';
 
-  const [variant, setVariant] = useState<ReactionPillVariant>(() =>
-    isDark ? 'studio-obsidian' : 'clean-porcelain'
-  );
+  const [variant, setVariant] = useDemoVariant<ReactionPillVariant>(isDark ? 'studio-obsidian' : 'clean-porcelain');
   const [size, setSize] = useState<ReactionPillSize>('md');
   const [frameless, setFrameless] = useState<boolean>(false);
   const [showAddButton, setShowAddButton] = useState<boolean>(true);
@@ -44,12 +41,10 @@ export default function InteractiveReactionPillBarDemo({ theme }: DemoProps) {
             width: '100%',
             maxWidth: '680px',
             margin: '0 auto',
-            padding: '2.5rem 1rem',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            minHeight: '320px',
           }}
         >
           <InteractiveReactionPillBar
@@ -59,7 +54,7 @@ export default function InteractiveReactionPillBarDemo({ theme }: DemoProps) {
             frameless={frameless}
             showAddButton={showAddButton}
             showTooltips={showTooltips}
-            soundEnabled={soundEnabled}
+            soundEnabled={!thumbnail && soundEnabled}
             onReactionToggle={handleToggle}
           />
 
@@ -71,7 +66,7 @@ export default function InteractiveReactionPillBarDemo({ theme }: DemoProps) {
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Visual Variant</label>
           <select
@@ -184,7 +179,7 @@ export default function InteractiveReactionPillBarDemo({ theme }: DemoProps) {
             </div>
           </div>
         )}
-      </div>
+      </div>}
     </>
   );
 }

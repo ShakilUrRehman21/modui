@@ -6,11 +6,9 @@ import {
   type InteractiveFluidInkSimulationHandle,
 } from '../../components/ui/fluid-ink-simulation';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveFluidInkSimulationDemo({ theme }: DemoProps) {
+export default function InteractiveFluidInkSimulationDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -33,10 +31,12 @@ export default function InteractiveFluidInkSimulationDemo({ theme }: DemoProps) 
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <InteractiveFluidInkSimulation
+            compact={thumbnail}
+            showSample
             ref={inkRef}
             variant={variant}
             density={density}
-            soundEnabled={soundEnabled}
+            soundEnabled={!thumbnail && soundEnabled}
           />
         </div>
 
@@ -47,7 +47,7 @@ export default function InteractiveFluidInkSimulationDemo({ theme }: DemoProps) 
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Color Variant</label>
           <select
@@ -110,7 +110,7 @@ export default function InteractiveFluidInkSimulationDemo({ theme }: DemoProps) 
             </button>
           </div>
         </div>
-      </div>
+      </div>}
     </>
   );
 }

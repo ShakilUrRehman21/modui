@@ -2,11 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { RadialOrbitHub } from '../../components/ui/radial-hub';
 import type { RadialOrbitMode, RadialOrbitVariant } from '../../components/ui/radial-hub';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function RadialOrbitHubDemo({ theme }: DemoProps) {
+export default function RadialOrbitHubDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   const [orbitRadius, setOrbitRadius] = useState(115);
@@ -22,7 +20,7 @@ export default function RadialOrbitHubDemo({ theme }: DemoProps) {
   return (
     <>
       <div className="modui-canvas-stage">
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', width: '100%', minHeight: '380px', position: 'relative' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', width: '100%', position: 'relative' }}>
                         <RadialOrbitHub
                           items={[
                             {
@@ -97,7 +95,7 @@ export default function RadialOrbitHubDemo({ theme }: DemoProps) {
                           defaultOpen
                           mode={orbitMode}
                           variant={orbitVariant}
-                          soundEnabled={orbitSound}
+                          soundEnabled={!thumbnail && orbitSound}
                           onSelect={(item) => setOrbitSelectedLabel(`${item.label} (${item.id})`)}
                         />
                         <div className="modui-stage-caption">
@@ -109,7 +107,7 @@ export default function RadialOrbitHubDemo({ theme }: DemoProps) {
                       </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
                     <div className="modui-control-group">
                       <label className="modui-control-label">Surface Shell</label>
                       <select
@@ -164,7 +162,7 @@ export default function RadialOrbitHubDemo({ theme }: DemoProps) {
                         <span>Web Audio Mechanical Clicks</span>
                       </label>
                     </div>
-                  </div>
+                  </div>}
     </>
   );
 }

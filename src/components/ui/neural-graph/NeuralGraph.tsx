@@ -509,11 +509,11 @@ export const NeuralGraph: React.FC<NeuralGraphProps> = ({
     let height = 0;
 
     const handleResize = () => {
-      const rect = container.getBoundingClientRect();
+      const rect = container;
       const minW = compact ? 200 : 280;
       const minH = compact ? 120 : 240;
-      width = Math.max(Math.round(rect.width), minW);
-      height = Math.max(Math.round(rect.height), minH);
+      width = Math.max(rect.clientWidth, minW);
+      height = Math.max(rect.clientHeight, minH);
 
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = width * dpr;

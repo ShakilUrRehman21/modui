@@ -2,11 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { Polaroid } from '../../components/ui/polaroid';
 import type { PolaroidVariant, PolaroidLayoutMode } from '../../components/ui/polaroid';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function PolaroidDemo({ theme }: DemoProps) {
+export default function PolaroidDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   const [polaroidVariant, setPolaroidVariant] = useState<PolaroidVariant>(() => isDark ? 'dark-room' : 'studio-classic');
@@ -22,12 +20,12 @@ export default function PolaroidDemo({ theme }: DemoProps) {
   return (
     <>
       <div className="modui-canvas-stage">
-        <div style={{ width: '100%', maxWidth: '960px', margin: '0 auto', padding: '1rem 0', display: 'flex', flexDirection: 'column' }}>
+        <div style={{ width: '100%', maxWidth: '960px', margin: '0 auto', display: 'flex', flexDirection: 'column' }}>
                         <Polaroid
                           variant={polaroidVariant}
                           layout={polaroidLayout}
                           draggable={polaroidDraggable}
-                          soundEnabled={polaroidSound}
+                          soundEnabled={!thumbnail && polaroidSound}
                           onPhotoClick={(p) => setPolaroidActiveTitle(p.title)}
                           onPhotoFlip={(p, isFlipped) => setPolaroidActiveTitle(`${p.title} (${isFlipped ? 'Back' : 'Front'})`)}
                         />
@@ -40,7 +38,7 @@ export default function PolaroidDemo({ theme }: DemoProps) {
                       </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
                     <div className="modui-control-group">
                       <label className="modui-control-label">Aesthetic Finish</label>
                       <select
@@ -88,7 +86,7 @@ export default function PolaroidDemo({ theme }: DemoProps) {
                         </label>
                       </div>
                     </div>
-                  </div>
+                  </div>}
     </>
   );
 }

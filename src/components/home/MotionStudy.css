@@ -1,0 +1,246 @@
+.motion-hero {
+  --sky-blue: 40 82 255;
+  --sky-ice: 28 175 255;
+  --haze: .13;
+  --horizon: 82%;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  align-items: center;
+  min-height: clamp(580px, calc(100svh - var(--nav-height) - 28px), 840px);
+  padding-block: clamp(44px, 7svh, 86px) clamp(166px, 26svh, 254px);
+}
+[data-theme="dark"] .motion-hero {
+  --sky-blue: 27 73 255;
+  --sky-ice: 41 143 255;
+  --haze: .32;
+}
+
+/* Keep the existing page grid at the edges of the section, then dissolve
+   it into a continuous sky behind the type and the illuminated ridges. */
+.motion-hero::before,
+.motion-hero::after,
+.hero-terrain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.motion-hero::before {
+  content: '';
+  z-index: -3;
+  background:
+    radial-gradient(ellipse 40% 38% at 50% 36%, var(--bg-app) 23%, transparent),
+    radial-gradient(ellipse 36% 31% at 3% 58%, rgb(var(--sky-blue) / var(--haze)), transparent),
+    radial-gradient(ellipse 32% 30% at 97% 54%, rgb(var(--sky-blue) / var(--haze)), transparent),
+    radial-gradient(ellipse 63% 13% at 50% var(--horizon), rgb(var(--sky-ice) / var(--haze)), transparent),
+    radial-gradient(ellipse 81% 45% at 50% 79%, rgb(var(--sky-blue) / var(--haze)), transparent),
+    var(--bg-app);
+  mask-image: linear-gradient(transparent, #000 19%, #000 85%, transparent);
+}
+.hero-terrain {
+  z-index: -1;
+  display: block;
+  mask-image: radial-gradient(ellipse 52% 47% at 50% 35%, transparent 18%, #0005 53%, #000 94%);
+}
+
+/* A static, backlit horizon also covers startup and lost WebGL contexts. */
+.motion-hero::after {
+  content: '';
+  z-index: -2;
+  opacity: .38;
+  background:
+    radial-gradient(ellipse 84% 46% at 50% 124%, var(--bg-app) 82%, rgb(var(--sky-blue) / .48) 91%, rgb(var(--sky-ice) / .58) 92%, transparent 93%),
+    radial-gradient(ellipse 72% 34% at 50% 106%, transparent 64%, rgb(var(--sky-blue) / .2) 81%, transparent 98%);
+  mask-image: linear-gradient(#000 80%, transparent);
+}
+.motion-hero:has(.hero-terrain[data-ready])::after { opacity: 0 }
+.motion-hero:not(:has(.hero-terrain[data-ready])) .hero-terrain {
+  background-image:
+    radial-gradient(circle, rgb(var(--sky-ice) / .76) .9px, transparent 1.4px),
+    radial-gradient(circle, rgb(var(--sky-blue) / .58) .7px, transparent 1px);
+  background-position: 0 0, 31px 13px;
+  background-size: 91px 79px, 67px 109px;
+  mask-image: linear-gradient(transparent, #000 40%, #000 70%, transparent);
+}
+.motion-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.motion-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-secondary);
+  font: 500 12px/1.5 var(--font-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.motion-eyebrow span { display: flex; align-items: center; gap: 2px; height: 20px }
+.motion-eyebrow i {
+  width: 3px;
+  height: 8px;
+  background: var(--accent-primary);
+  border-radius: 2px;
+}
+.motion-eyebrow i:nth-child(2) { height: 15px; animation-delay: -.4s }
+.motion-eyebrow i:nth-child(3) { height: 20px; animation-delay: -.8s }
+.motion-eyebrow i:nth-child(4) { height: 12px; animation-delay: -.2s }
+.motion-eyebrow i:nth-child(5) { height: 6px; animation-delay: -.6s }
+.motion-copy h1,
+.motion-phrase {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  column-gap: .175em;
+  white-space: nowrap;
+}
+.motion-copy h1 {
+  font-size: min(10.4vw, 150px);
+  font-weight: 580;
+  line-height: 1.08;
+  letter-spacing: -.066em;
+  word-spacing: .055em;
+  margin: clamp(18px, 3svh, 32px) 0 clamp(20px, 3.4svh, 38px);
+}
+.motion-phrase em {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.105em;
+  line-height: .9;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -.065em;
+  word-spacing: .025em;
+  padding-right: .045em;
+  transform: translateY(-.055em);
+}
+
+/* The switch scales with the letters. Keep the same footprint when paused. */
+.motion-switch {
+  position: relative;
+  flex: none;
+  font-size: inherit;
+  width: 1.33em;
+  height: .735em;
+  border-radius: 1em;
+  background: linear-gradient(160deg, #1d3aec 2%, #365cf5 44%, #6b9cff);
+  box-shadow: inset 0 .024em .04em #071b9470, inset 0 0 0 1px #689cff,
+    0 0 .42em #365cf545, 0 .08em .2em #0f35ea25;
+  transition: box-shadow .3s, transform .26s;
+}
+.motion-switch:focus-visible { border-radius: 1em; outline-offset: 6px }
+.motion-switch:active { transform: scale(.96) }
+.motion-switch svg {
+  position: absolute;
+  left: .155em;
+  top: 50%;
+  translate: 0 -50%;
+  width: .34em;
+  height: .34em;
+  color: #f0f6ff;
+  transition: opacity .25s;
+}
+.motion-knob {
+  position: absolute;
+  width: .625em;
+  height: .625em;
+  left: .055em;
+  top: .055em;
+  border-radius: 50%;
+  background: linear-gradient(155deg, #fcfdff 24%, #f3f7ff 51%, #cddaf5 96%);
+  box-shadow: inset 0 .018em .02em white, inset 0 -.016em .022em #859bd4,
+    0 .035em .075em #09164f80, 0 .006em .014em #152a7180;
+  transform: translateX(.595em);
+  transition: transform .48s cubic-bezier(.22,1.38,.38,1);
+}
+.motion-knob::before {
+  content: '';
+  position: absolute;
+  inset: 37% 38%;
+  background: repeating-linear-gradient(90deg, #adb8d2 0 10%, #fff 10% 19%, transparent 19% 40%);
+  border-radius: .02em;
+}
+.motion-switch[aria-checked=false] {
+  background: linear-gradient(150deg, #353946, #5a6073);
+  box-shadow: inset 0 .03em .055em #090c1799, inset 0 0 0 1px #838ca0;
+}
+.motion-switch[aria-checked=false] .motion-knob { transform: translateX(0) }
+.motion-switch[aria-checked=false] svg { opacity: 0 }
+.motion-summary {
+  max-width: 51ch;
+  color: var(--text-secondary);
+  font-size: clamp(17px, 1.45vw, 21px);
+  letter-spacing: -.018em;
+  text-wrap: balance;
+  line-height: 1.5;
+}
+.motion-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: clamp(24px, 4svh, 36px);
+}
+.motion-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  padding: 0 22px;
+  gap: 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--bg-surface);
+  font-size: 15px;
+  letter-spacing: -.015em;
+  font-weight: 560;
+  transition: transform .2s, background-color .2s;
+}
+.motion-actions button:first-child {
+  color: white;
+  border-color: transparent;
+  background: #365cf5;
+  background-image: linear-gradient(#ffffff19, transparent);
+  box-shadow: inset 0 1px #ffffff4d, 0 5px 26px #365cf533;
+}
+.motion-actions button:hover { transform: translateY(-2px); background-color: var(--bg-surface-subtle) }
+.motion-actions button:first-child:hover { background-color: #2747d9 }
+@media (prefers-reduced-motion: no-preference) {
+  .motion-hero[data-playing=true] .motion-eyebrow i {
+    animation-name: motion-pulse;
+    animation-duration: .85s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    animation-timing-function: ease-in-out;
+  }
+  .motion-switch:hover svg { animation: motion-nudge .85s ease-in-out infinite alternate }
+  @keyframes motion-pulse { to { transform: scaleY(.46) } }
+  @keyframes motion-nudge { to { transform: translateX(.05em) } }
+}
+@media (max-width: 760px) {
+  .motion-hero {
+    --horizon: 86%;
+    min-height: clamp(610px, calc(100svh - 84px), 775px);
+    padding-block: 38px clamp(150px, 21svh, 190px);
+  }
+  .motion-copy h1 {
+    font-size: min(18.5vw, 106px);
+    flex-direction: column;
+    line-height: 1;
+    row-gap: .05em;
+    margin-block: 24px;
+  }
+  .motion-phrase em { transform: translateY(-.03em) }
+  .motion-eyebrow { font-size: 10px; gap: 9px }
+  .motion-summary { max-width: 36ch; font-size: 16px }
+  .motion-actions { gap: 9px }
+  .motion-actions button { font-size: 13px; height: 46px; gap: 8px; padding-inline: 14px }
+  .hero-terrain { mask-image: linear-gradient(transparent, #0004 51%, #000 78%) }
+}
+@media (max-width: 370px) {
+  .motion-actions button { font-size: 12px; padding-inline: 10px; gap: 6px }
+  .motion-actions svg { width: 15px }
+}

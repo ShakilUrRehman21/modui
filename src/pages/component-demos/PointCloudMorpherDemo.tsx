@@ -1,16 +1,15 @@
+import { useDemoVariant } from './useDemoVariant';
 import React, { useState } from 'react';
 import { PointCloudMorpher } from '../../components/ui/point-cloud';
 import type { PointCloudTopology, PointCloudVariant } from '../../components/ui/point-cloud';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function PointCloudMorpherDemo({ theme }: DemoProps) {
+export default function PointCloudMorpherDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   const [pointCloudTopology, setPointCloudTopology] = useState<PointCloudTopology>('sphere');
-    const [pointCloudVariant, setPointCloudVariant] = useState<PointCloudVariant>('cyber-violet');
+    const [pointCloudVariant, setPointCloudVariant] = useDemoVariant<PointCloudVariant>(theme === 'dark' ? 'cyber-violet' : 'deep-ice');
     const [pointCloudParticles, setPointCloudParticles] = useState<number>(900);
     const [pointCloudConstellations, setPointCloudConstellations] = useState<boolean>(true);
     const [pointCloudAutoRotate, setPointCloudAutoRotate] = useState<boolean>(true);
@@ -20,8 +19,9 @@ export default function PointCloudMorpherDemo({ theme }: DemoProps) {
   return (
     <>
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
-        <div className="modui-bleed-surface">
+        <div className="modui-bleed-surface modui-bleed-surface--composite">
           <PointCloudMorpher
+            compact={thumbnail}
             theme={theme}
             topology={pointCloudTopology}
             variant={pointCloudVariant}
@@ -29,7 +29,7 @@ export default function PointCloudMorpherDemo({ theme }: DemoProps) {
             showConstellations={pointCloudConstellations}
             autoRotate={pointCloudAutoRotate}
             interactiveVortex={pointCloudVortex}
-            soundEnabled={pointCloudSound}
+            soundEnabled={!thumbnail && pointCloudSound}
             onTopologyChange={(t) => setPointCloudTopology(t)}
           />
         </div>
@@ -41,7 +41,7 @@ export default function PointCloudMorpherDemo({ theme }: DemoProps) {
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
                     <div className="modui-control-group">
                       <label className="modui-control-label">Chromatic Palette</label>
                       <select
@@ -122,7 +122,7 @@ export default function PointCloudMorpherDemo({ theme }: DemoProps) {
                         </label>
                       </div>
                     </div>
-                  </div>
+                  </div>}
     </>
   );
 }

@@ -1,11 +1,9 @@
 import React, { useState } from 'react';
 import { NumberTicker } from '../../components/ui/counter';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function NumberTickerDemo({ theme }: DemoProps) {
+export default function NumberTickerDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   const [tickerVal, setTickerVal] = useState(1420);
@@ -95,7 +93,7 @@ export default function NumberTickerDemo({ theme }: DemoProps) {
                       </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
                     <div className="modui-control-group">
                       <label className="modui-control-label">Target Value</label>
                       <input
@@ -153,7 +151,7 @@ export default function NumberTickerDemo({ theme }: DemoProps) {
                         style={{ width: '100%', accentColor: 'var(--accent-primary)' }}
                       />
                     </div>
-                  </div>
+                  </div>}
     </>
   );
 }

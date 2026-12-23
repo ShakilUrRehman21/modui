@@ -1,11 +1,9 @@
 import React, { useState } from 'react';
 import { CylindricalCarousel } from '../../components/ui/carousel';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function CylindricalCarouselDemo({ theme }: DemoProps) {
+export default function CylindricalCarouselDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   const [carouselRadius, setCarouselRadius] = useState(280);
@@ -37,7 +35,7 @@ export default function CylindricalCarouselDemo({ theme }: DemoProps) {
                       </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
                     <div className="modui-control-group">
                       <label className="modui-control-label">Items Count ({carouselCount})</label>
                       <div style={{ display: 'flex', gap: '0.4rem' }}>
@@ -91,7 +89,7 @@ export default function CylindricalCarouselDemo({ theme }: DemoProps) {
                         <span>Continuous Orbit</span>
                       </label>
                     </div>
-                  </div>
+                  </div>}
     </>
   );
 }

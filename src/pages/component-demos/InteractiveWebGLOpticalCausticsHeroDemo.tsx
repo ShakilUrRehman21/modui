@@ -5,11 +5,9 @@ import {
   type InteractiveWebGLOpticalCausticsHeroHandle,
 } from '../../components/ui/webgl-optical-caustics-hero';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveWebGLOpticalCausticsHeroDemo({ theme }: DemoProps) {
+export default function InteractiveWebGLOpticalCausticsHeroDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -33,16 +31,17 @@ export default function InteractiveWebGLOpticalCausticsHeroDemo({ theme }: DemoP
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <InteractiveWebGLOpticalCausticsHero
+            compact={thumbnail}
             ref={heroRef}
             variant={variant}
             causticScale={causticScale}
             speed={speed}
-            soundEnabled={soundEnabled}
+            soundEnabled={!thumbnail && soundEnabled}
           />
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Caustic Palette</label>
           <select
@@ -118,7 +117,7 @@ export default function InteractiveWebGLOpticalCausticsHeroDemo({ theme }: DemoP
             </button>
           </div>
         </div>
-      </div>
+      </div>}
     </>
   );
 }

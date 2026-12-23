@@ -315,7 +315,7 @@ export const QuantumOrbitBeacon: React.FC<QuantumOrbitBeaconProps> = ({
       const coreGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(4, coreRadius * 2.5));
       coreGrad.addColorStop(0, activeTheme === 'light' ? '#FFFFFF' : palette.head);
       coreGrad.addColorStop(0.35, palette.core);
-      coreGrad.addColorStop(1, 'rgba(0,0,0,0)');
+      coreGrad.addColorStop(1, palette.core + '00');
 
       ctx.fillStyle = coreGrad;
       ctx.beginPath();
@@ -478,7 +478,7 @@ export const QuantumOrbitBeacon: React.FC<QuantumOrbitBeaconProps> = ({
             </span>
             <span
               className="modui-quantum-beacon-sublabel"
-              style={{ color: palette.subText }}
+              style={{ color: activeTheme === 'light' ? 'color-mix(in srgb, ' + palette.subText + ' 68%, #0e1322)' : palette.subText }}
             >
               {activeSubLabel}
             </span>

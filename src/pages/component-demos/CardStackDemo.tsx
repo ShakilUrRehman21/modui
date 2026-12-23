@@ -2,11 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { CardStack } from '../../components/ui/card-stack';
 import type { CardStackVariant } from '../../components/ui/card-stack';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function CardStackDemo({ theme }: DemoProps) {
+export default function CardStackDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   const [cardStackVariant, setCardStackVariant] = useState<CardStackVariant>(() => isDark ? 'cinema-dark' : 'studio-light');
@@ -21,11 +19,11 @@ export default function CardStackDemo({ theme }: DemoProps) {
   return (
     <>
       <div className="modui-canvas-stage">
-        <div style={{ width: '100%', maxWidth: '540px', margin: '0 auto', padding: '1.5rem 0', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <div style={{ width: '100%', maxWidth: '540px', margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                         <CardStack
                           variant={cardStackVariant}
                           fanOutOnHover={cardStackFanOut}
-                          soundEnabled={cardStackSound}
+                          soundEnabled={!thumbnail && cardStackSound}
                           onCardChange={(item) => setCardStackActiveTitle(item.title)}
                         />
                         <div className="modui-stage-caption">
@@ -37,7 +35,7 @@ export default function CardStackDemo({ theme }: DemoProps) {
                       </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
                     <div className="modui-control-group">
                       <label className="modui-control-label">Surface Finish</label>
                       <select
@@ -79,7 +77,7 @@ export default function CardStackDemo({ theme }: DemoProps) {
                         </label>
                       </div>
                     </div>
-                  </div>
+                  </div>}
     </>
   );
 }

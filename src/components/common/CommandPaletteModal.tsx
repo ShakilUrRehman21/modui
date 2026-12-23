@@ -1,3 +1,4 @@
+import { Search, Box, FileText } from 'lucide-react';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { COMPONENT_REGISTRY } from '../../registry/components';
 import './CommandPaletteModal.css';
@@ -29,9 +30,9 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
   }, [isOpen]);
 
   const staticNavigation = useMemo(() => [
-    { title: 'Overview', path: '/', category: 'Navigation' },
-    { title: 'Component Catalogue', path: '/components', category: 'Navigation' },
-    { title: 'Documentation & Guides', path: '/docs', category: 'Docs' },
+    { title: 'Home', path: '/', category: 'Navigation' },
+    { title: 'Components', path: '/components', category: 'Navigation' },
+    { title: 'Developer guide', path: '/docs', category: 'Docs' },
   ], []);
 
   // Filtered list combining navigation and components
@@ -120,10 +121,11 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
   };
 
   return (
-    <div className="modui-cmdk-backdrop" onClick={onClose} role="dialog" aria-modal="true">
+    <div className="modui-cmdk-backdrop" onClick={onClose} role="dialog" aria-label="Search ModUI" aria-modal="true">
       <div className="modui-cmdk-box" onClick={(e) => e.stopPropagation()}>
         {/* Search Input Bar - Clean without icons */}
         <div className="modui-cmdk-header">
+          <Search size={20}/>
           <input
             ref={inputRef}
             type="text"
@@ -145,11 +147,11 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
               Clear
             </button>
           )}
-          <span className="modui-cmdk-esc-tag">ESC</span>
+          <button className="modui-cmdk-esc-tag" onClick={onClose}>Esc</button>
         </div>
 
         {/* Results List - Clean minimal typography */}
-        <div ref={listRef} className="modui-cmdk-results">
+        <div ref={listRef} className="modui-cmdk-results" data-lenis-prevent>
           {allResults.length > 0 ? (
             <div className="modui-cmdk-list-wrap">
               {allResults.map((item, idx) => {
@@ -162,6 +164,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
                     onMouseEnter={() => setSelectedIndex(idx)}
                   >
                     <div className="modui-cmdk-item-left">
+                      {item.isComponent ? <Box size={16}/> : <FileText size={16}/>}
                       <span className="modui-cmdk-item-title">{item.title}</span>
                     </div>
 
@@ -184,7 +187,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
 
         {/* Minimal Footer */}
         <div className="modui-cmdk-footer">
-          <span className="modui-cmdk-esc-hint">esc to close</span>
+          <span className="modui-cmdk-esc-hint">↑ ↓ Navigate · Enter to open</span>
           <span className="modui-cmdk-count-info">{allResults.length} {allResults.length === 1 ? 'result' : 'results'}</span>
         </div>
       </div>

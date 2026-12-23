@@ -2,11 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { FluidElasticAccordion } from '../../components/ui/accordion';
 import type { FluidAccordionOrientation, FluidAccordionVariant, FluidAccordionTrigger, FluidAccordionSpring } from '../../components/ui/accordion';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function FluidElasticAccordionDemo({ theme }: DemoProps) {
+export default function FluidElasticAccordionDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   const [accordionOrientation, setAccordionOrientation] = useState<FluidAccordionOrientation>('horizontal');
@@ -24,7 +22,7 @@ export default function FluidElasticAccordionDemo({ theme }: DemoProps) {
   return (
     <>
       <div className="modui-canvas-stage">
-        <div style={{ width: '100%', maxWidth: '960px', margin: '0 auto', padding: '1rem 0' }}>
+        <div style={{ width: '100%', maxWidth: '960px', margin: '0 auto', }}>
                         <FluidElasticAccordion
                           items={[
                             {
@@ -73,14 +71,14 @@ export default function FluidElasticAccordionDemo({ theme }: DemoProps) {
                           variant={accordionVariant}
                           trigger={accordionTrigger}
                           springTension={accordionSpring}
-                          soundEnabled={accordionSound}
+                          soundEnabled={!thumbnail && accordionSound}
                           enableLiquidEdge={accordionLiquidEdge}
                           expandedRatio={accordionRatio}
                         />
                       </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
                     <div className="modui-control-group">
                       <label className="modui-control-label">Layout Orientation</label>
                       <div style={{ display: 'flex', gap: '0.4rem' }}>
@@ -175,7 +173,7 @@ export default function FluidElasticAccordionDemo({ theme }: DemoProps) {
                         </label>
                       </div>
                     </div>
-                  </div>
+                  </div>}
     </>
   );
 }

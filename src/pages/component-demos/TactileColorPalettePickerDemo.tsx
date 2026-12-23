@@ -1,3 +1,4 @@
+import { useDemoVariant } from './useDemoVariant';
 import React, { useState, useRef } from 'react';
 import {
   TactileColorPalettePicker,
@@ -7,20 +8,16 @@ import {
   type ColorSwatch,
 } from '../../components/ui/color-palette-picker';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function TactileColorPalettePickerDemo({ theme }: DemoProps) {
+export default function TactileColorPalettePickerDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark =
     theme
       ? theme === 'dark'
       : typeof document !== 'undefined' &&
         document.documentElement.getAttribute('data-theme') === 'dark';
 
-  const [variant, setVariant] = useState<PalettePickerVariant>(() =>
-    isDark ? 'studio-obsidian' : 'clean-porcelain'
-  );
+  const [variant, setVariant] = useDemoVariant<PalettePickerVariant>(isDark ? 'studio-obsidian' : 'clean-porcelain');
   const [harmony, setHarmony] = useState<PaletteHarmony>('triadic');
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
   const [activePrimary, setActivePrimary] = useState<ColorSwatch | null>(null);
@@ -39,19 +36,17 @@ export default function TactileColorPalettePickerDemo({ theme }: DemoProps) {
             width: '100%',
             maxWidth: '680px',
             margin: '0 auto',
-            padding: '2.5rem 1rem',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            minHeight: '360px',
           }}
         >
           <TactileColorPalettePicker
             ref={pickerRef}
             variant={variant}
             harmony={harmony}
-            soundEnabled={soundEnabled}
+            soundEnabled={!thumbnail && soundEnabled}
             onChange={({ primary }) => setActivePrimary(primary)}
           />
 
@@ -63,7 +58,7 @@ export default function TactileColorPalettePickerDemo({ theme }: DemoProps) {
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Material Variant</label>
           <select
@@ -142,7 +137,7 @@ export default function TactileColorPalettePickerDemo({ theme }: DemoProps) {
             </button>
           </div>
         </div>
-      </div>
+      </div>}
     </>
   );
 }

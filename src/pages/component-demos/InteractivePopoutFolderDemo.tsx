@@ -1,3 +1,4 @@
+import { useDemoVariant } from './useDemoVariant';
 import React, { useState, useRef } from 'react';
 import {
   InteractivePopoutFolder,
@@ -7,20 +8,16 @@ import {
   type FolderImageItem,
 } from '../../components/ui/popout-folder';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractivePopoutFolderDemo({ theme }: DemoProps) {
+export default function InteractivePopoutFolderDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark =
     theme
       ? theme === 'dark'
       : typeof document !== 'undefined' &&
         document.documentElement.getAttribute('data-theme') === 'dark';
 
-  const [variant, setVariant] = useState<PopoutFolderVariant>(() =>
-    isDark ? 'obsidian-glass' : 'cobalt-studio'
-  );
+  const [variant, setVariant] = useDemoVariant<PopoutFolderVariant>(isDark ? 'obsidian-glass' : 'cobalt-studio');
   const [size, setSize] = useState<PopoutFolderSize>('md');
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
   const [lastOpened, setLastOpened] = useState<string | null>(null);
@@ -39,12 +36,10 @@ export default function InteractivePopoutFolderDemo({ theme }: DemoProps) {
             width: '100%',
             maxWidth: '680px',
             margin: '0 auto',
-            padding: '2.5rem 1rem',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            minHeight: '340px',
           }}
         >
           <InteractivePopoutFolder
@@ -52,7 +47,7 @@ export default function InteractivePopoutFolderDemo({ theme }: DemoProps) {
             title="Visual Captures"
             variant={variant}
             size={size}
-            soundEnabled={soundEnabled}
+            soundEnabled={!thumbnail && soundEnabled}
             onImageOpen={handleImageOpen}
           />
 
@@ -64,7 +59,7 @@ export default function InteractivePopoutFolderDemo({ theme }: DemoProps) {
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Folder Material</label>
           <select
@@ -150,7 +145,7 @@ export default function InteractivePopoutFolderDemo({ theme }: DemoProps) {
             </div>
           </div>
         )}
-      </div>
+      </div>}
     </>
   );
 }

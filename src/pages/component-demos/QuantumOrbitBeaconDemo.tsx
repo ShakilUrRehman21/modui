@@ -2,11 +2,9 @@ import React, { useState } from 'react';
 import { QuantumOrbitBeacon } from '../../components/ui/quantum-orbit-beacon';
 import type { QuantumOrbitState, QuantumOrbitSize } from '../../components/ui/quantum-orbit-beacon';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function QuantumOrbitBeaconDemo({ theme }: DemoProps) {
+export default function QuantumOrbitBeaconDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   const [beaconState, setBeaconState] = useState<QuantumOrbitState>('optimal');
@@ -19,14 +17,15 @@ export default function QuantumOrbitBeaconDemo({ theme }: DemoProps) {
   return (
     <>
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
-        <div className="modui-bleed-surface">
+        <div className="modui-bleed-surface modui-bleed-surface--composite">
           <QuantumOrbitBeacon
+            compact={thumbnail}
             theme={theme}
             state={beaconState}
             size={beaconSize}
             speed={beaconSpeed}
             interactive={beaconInteractive}
-            soundEnabled={beaconSound}
+            soundEnabled={!thumbnail && beaconSound}
             showTelemetry={beaconShowTelemetry}
             showControls={false}
             onStateChange={setBeaconState}
@@ -40,7 +39,7 @@ export default function QuantumOrbitBeaconDemo({ theme }: DemoProps) {
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
                     <div className="modui-control-group">
                       <label className="modui-control-label">Telemetry Status State</label>
                       <div className="modui-control-buttons">
@@ -137,7 +136,7 @@ export default function QuantumOrbitBeaconDemo({ theme }: DemoProps) {
                         </label>
                       </div>
                     </div>
-                  </div>
+                  </div>}
     </>
   );
 }

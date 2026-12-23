@@ -87,7 +87,7 @@ export const DocsPage: React.FC<DocsPageProps> = ({ onNavigate }) => {
     const element = document.getElementById(id);
     if (element) {
       const isMobile = window.innerWidth <= 960;
-      const topOffset = isMobile ? 120 : 96;
+      const topOffset = isMobile ? 168 : 96;
       const elementPosition = element.getBoundingClientRect().top + window.scrollY;
       window.scrollTo({
         top: Math.max(0, elementPosition - topOffset),
@@ -167,21 +167,12 @@ export const DocsPage: React.FC<DocsPageProps> = ({ onNavigate }) => {
 
   return (
     <div className="modui-docs-page">
-      <div className="modui-container">
-        {/* Top Header */}
-        <div className="modui-docs-header">
-          <h1 className="modui-docs-title">Documentation</h1>
-          <p className="modui-docs-subtitle">
-            How ModUI is put together: installing peer packages, the copy-paste workflow, design tokens,
-            theming and the accessibility rules every component follows.
-          </p>
-        </div>
-
+      <div className="frame">
         <div className="modui-docs-grid">
           {/* Sticky Sidebar Navigation */}
           <aside className="modui-docs-sidebar">
             <div className="modui-docs-sidebar-header">
-              <span className="modui-docs-sidebar-title">On this page</span>
+              <span className="modui-docs-sidebar-title">Documentation</span>
             </div>
             <div ref={navListRef} className="modui-docs-nav-list" role="navigation" aria-label="Documentation sections">
               {NAV_ITEMS.map((item, idx) => (
@@ -203,8 +194,14 @@ export const DocsPage: React.FC<DocsPageProps> = ({ onNavigate }) => {
 
           {/* Main Content Column */}
           <div className="modui-docs-content">
+            <header className="manual">
+              <h1>Developer guide</h1>
+              <p>Set up your project, copy a component and adapt its styles.</p>
+              <div>{['quick-start','frameworks','tokens'].map((id,i)=>
+                <button key={id} onClick={()=>scrollToSection(id)}>{['Quick start','Frameworks','Design tokens'][i]} ↓</button>)}</div>
+            </header>
             {/* Section 1: Introduction */}
-            <section id="introduction" className="modui-docs-card modui-reveal">
+            <section id="introduction" className="modui-docs-card">
               <div className="modui-docs-card-header">
                 <span className="modui-docs-section-tag">Overview</span>
                 <h2 className="modui-docs-section-title">Introduction to ModUI</h2>
@@ -237,16 +234,16 @@ export const DocsPage: React.FC<DocsPageProps> = ({ onNavigate }) => {
 
                 <div className="modui-docs-callout-item">
                   <div className="modui-docs-callout-tag">PERFORMANCE</div>
-                  <h4 className="modui-docs-callout-heading">Hardware-Accelerated 60 FPS</h4>
+                  <h4 className="modui-docs-callout-heading">On-demand previews</h4>
                   <p className="modui-docs-callout-body">
-                    All dynamic motion, rotation, and spring relaxation runs on the GPU compositor using CSS transforms and subpixel physics integration.
+                    Catalog previews load as you scroll near them. Switch to list view to browse without running demos.
                   </p>
                 </div>
               </div>
             </section>
 
             {/* Section 2: Quick Start & Peer Dependencies */}
-            <section id="quick-start" className="modui-docs-card modui-reveal">
+            <section id="quick-start" className="modui-docs-card">
               <div className="modui-docs-card-header">
                 <span className="modui-docs-section-tag">Setup</span>
                 <h2 className="modui-docs-section-title">Quick Start & Peer Dependencies</h2>
@@ -279,7 +276,7 @@ export const DocsPage: React.FC<DocsPageProps> = ({ onNavigate }) => {
                     <span>{copiedId === 'install-cmd' ? 'Copied' : 'Copy'}</span>
                   </button>
                 </div>
-                <pre className="modui-code-pre">
+                <pre className="modui-code-pre" data-lenis-prevent>
                   <code>{getInstallCommand()}</code>
                 </pre>
               </div>
@@ -293,7 +290,7 @@ export const DocsPage: React.FC<DocsPageProps> = ({ onNavigate }) => {
             </section>
 
             {/* Section 3: Copy-Paste Architecture */}
-            <section id="philosophy" className="modui-docs-card modui-reveal">
+            <section id="philosophy" className="modui-docs-card">
               <div className="modui-docs-card-header">
                 <span className="modui-docs-section-tag">Philosophy</span>
                 <h2 className="modui-docs-section-title">The Copy-Paste Architecture</h2>
@@ -339,7 +336,7 @@ export const DocsPage: React.FC<DocsPageProps> = ({ onNavigate }) => {
                     <span>{copiedId === 'structure' ? 'Copied' : 'Copy'}</span>
                   </button>
                 </div>
-                <pre className="modui-code-pre">{`your-project/
+                <pre className="modui-code-pre" data-lenis-prevent>{`your-project/
 ├── src/
 │   ├── components/
 │   │   └── ui/
@@ -382,7 +379,7 @@ export const DocsPage: React.FC<DocsPageProps> = ({ onNavigate }) => {
             </section>
 
             {/* Section 4: Framework Integration */}
-            <section id="frameworks" className="modui-docs-card modui-reveal">
+            <section id="frameworks" className="modui-docs-card">
               <div className="modui-docs-card-header">
                 <span className="modui-docs-section-tag">Integration</span>
                 <h2 className="modui-docs-section-title">Framework Integration</h2>
@@ -446,7 +443,7 @@ export default function AudioConsolePage() {
                       <span>{copiedId === 'next-example' ? 'Copied' : 'Copy'}</span>
                     </button>
                   </div>
-                  <pre className="modui-code-pre">{`'use client';
+                  <pre className="modui-code-pre" data-lenis-prevent>{`'use client';
 
 import React, { useState } from 'react';
 import { RotaryJogWheel } from '@/components/ui/rotary/RotaryJogWheel';
@@ -503,7 +500,7 @@ export function App() {
                       <span>{copiedId === 'vite-example' ? 'Copied' : 'Copy'}</span>
                     </button>
                   </div>
-                  <pre className="modui-code-pre">{`import React from 'react';
+                  <pre className="modui-code-pre" data-lenis-prevent>{`import React from 'react';
 import { NeuralGraph } from './components/ui/neural-graph/NeuralGraph';
 import './components/ui/neural-graph/NeuralGraph.css';
 
@@ -549,7 +546,7 @@ export default function Index() {
                       <span>{copiedId === 'remix-example' ? 'Copied' : 'Copy'}</span>
                     </button>
                   </div>
-                  <pre className="modui-code-pre">{`import { LinksFunction } from '@remix-run/node';
+                  <pre className="modui-code-pre" data-lenis-prevent>{`import { LinksFunction } from '@remix-run/node';
 import { ReelTapeDeck } from '~/components/ui/tape-deck/ReelTapeDeck';
 import tapeDeckStyles from '~/components/ui/tape-deck/ReelTapeDeck.css?url';
 
@@ -565,7 +562,7 @@ export default function Index() {
             </section>
 
             {/* Section 5: Design Tokens & Theming */}
-            <section id="tokens" className="modui-docs-card modui-reveal">
+            <section id="tokens" className="modui-docs-card">
               <div className="modui-docs-card-header">
                 <span className="modui-docs-section-tag">Tokens</span>
                 <h2 className="modui-docs-section-title">Design Tokens & Theming System</h2>
@@ -650,7 +647,7 @@ export default function Index() {
                     <span>{copiedId === 'tokens-spec' ? 'Copied' : 'Copy'}</span>
                   </button>
                 </div>
-                <pre className="modui-code-pre">{`:root {
+                <pre className="modui-code-pre" data-lenis-prevent>{`:root {
   --bg-app: #F3F4F7;
   --bg-surface: #FFFFFF;
   --bg-surface-subtle: #ECEEF3;
@@ -672,7 +669,7 @@ export default function Index() {
             </section>
 
             {/* Section 6: Component Lifecycle */}
-            <section id="workflow" className="modui-docs-card modui-reveal">
+            <section id="workflow" className="modui-docs-card">
               <div className="modui-docs-card-header">
                 <span className="modui-docs-section-tag">Craft</span>
                 <h2 className="modui-docs-section-title">Incremental Component Workflow</h2>
@@ -701,7 +698,7 @@ export default function Index() {
             </section>
 
             {/* Section 7: Contributing & Community */}
-            <section id="contributing" className="modui-docs-card modui-reveal">
+            <section id="contributing" className="modui-docs-card">
               <div className="modui-docs-card-header">
                 <span className="modui-docs-section-tag">Open source</span>
                 <h2 className="modui-docs-section-title">Contributing Guidelines & Community</h2>

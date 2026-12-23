@@ -1,3 +1,4 @@
+import { useDemoVariant } from './useDemoVariant';
 import React, { useState, useRef } from 'react';
 import {
   InteractiveLiveAvatarStack,
@@ -7,20 +8,16 @@ import {
   type InteractiveLiveAvatarStackHandle,
 } from '../../components/ui/live-avatar-stack';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveLiveAvatarStackDemo({ theme }: DemoProps) {
+export default function InteractiveLiveAvatarStackDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark =
     theme
       ? theme === 'dark'
       : typeof document !== 'undefined' &&
         document.documentElement.getAttribute('data-theme') === 'dark';
 
-  const [variant, setVariant] = useState<LiveAvatarStackVariant>(() =>
-    isDark ? 'studio-glass' : 'clean-porcelain'
-  );
+  const [variant, setVariant] = useDemoVariant<LiveAvatarStackVariant>(isDark ? 'studio-glass' : 'clean-porcelain');
   const [size, setSize] = useState<LiveAvatarStackSize>('md');
   const [maxVisible, setMaxVisible] = useState<number>(4);
   const [showStatusRings, setShowStatusRings] = useState<boolean>(true);
@@ -39,12 +36,10 @@ export default function InteractiveLiveAvatarStackDemo({ theme }: DemoProps) {
             width: '100%',
             maxWidth: '680px',
             margin: '0 auto',
-            padding: '3rem 1rem',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            minHeight: '280px',
           }}
         >
           <InteractiveLiveAvatarStack
@@ -55,7 +50,7 @@ export default function InteractiveLiveAvatarStackDemo({ theme }: DemoProps) {
             showStatusRings={showStatusRings}
             showTooltips={showTooltips}
             showInviteButton={showInviteButton}
-            soundEnabled={soundEnabled}
+            soundEnabled={!thumbnail && soundEnabled}
             onTeammateClick={(tm) => setActiveTeammate(tm)}
             onOverflowClick={(hidden) => {
               if (hidden.length > 0) setActiveTeammate(hidden[0]);
@@ -70,7 +65,7 @@ export default function InteractiveLiveAvatarStackDemo({ theme }: DemoProps) {
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Material Variant</label>
           <select
@@ -199,7 +194,7 @@ export default function InteractiveLiveAvatarStackDemo({ theme }: DemoProps) {
             </p>
           </div>
         )}
-      </div>
+      </div>}
     </>
   );
 }

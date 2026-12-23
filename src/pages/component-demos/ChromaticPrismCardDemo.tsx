@@ -2,11 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { ChromaticPrismCard } from '../../components/ui/prism';
 import type { PrismVariant } from '../../components/ui/prism';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function ChromaticPrismCardDemo({ theme }: DemoProps) {
+export default function ChromaticPrismCardDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   const [prismVariant, setPrismVariant] = useState<PrismVariant>(() => isDark ? 'obsidian-prism' : 'sapphire-crystal');
@@ -23,13 +21,13 @@ export default function ChromaticPrismCardDemo({ theme }: DemoProps) {
   return (
     <>
       <div className="modui-canvas-stage">
-        <div style={{ width: '100%', maxWidth: '520px', margin: '0 auto', padding: '1.5rem 0', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <div style={{ width: '100%', maxWidth: '520px', margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                         <ChromaticPrismCard
                           variant={prismVariant}
                           title={prismTitle}
                           maxTilt={prismTilt}
                           interactive={prismInteractive}
-                          soundEnabled={prismSound}
+                          soundEnabled={!thumbnail && prismSound}
                           onAction={() => setPrismActionClicked((c) => c + 1)}
                         />
                         <div className="modui-stage-caption">
@@ -41,7 +39,7 @@ export default function ChromaticPrismCardDemo({ theme }: DemoProps) {
                       </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
                     <div className="modui-control-group">
                       <label className="modui-control-label">Mineral Crystal Finish</label>
                       <select
@@ -101,7 +99,7 @@ export default function ChromaticPrismCardDemo({ theme }: DemoProps) {
                         </label>
                       </div>
                     </div>
-                  </div>
+                  </div>}
     </>
   );
 }

@@ -24,6 +24,8 @@ export interface InteractiveCursorSparkTrailProps
   enableSpark?: boolean;
   soundEnabled?: boolean;
   compact?: boolean;
+  /** Show a sample effect in a non-interactive catalog card. */
+  preview?: boolean;
 }
 
 export interface InteractiveCursorSparkTrailHandle {
@@ -91,6 +93,7 @@ export const InteractiveCursorSparkTrail = forwardRef<
     enableSpark = true,
     soundEnabled = true,
     compact = false,
+    preview = false,
     className = '',
     onPointerMove,
     onPointerDown,
@@ -194,9 +197,23 @@ export const InteractiveCursorSparkTrail = forwardRef<
     const container = containerRef.current;
     if (!canvas || !container) return;
 
+    const staticPreview = preview && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     const resize = () => {
       canvas.width = container.clientWidth;
       canvas.height = container.clientHeight;
+      if (staticPreview) {
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        ctx.fillStyle = 'rgb(' + VARIANT_COLORS[variant].stroke + ')';
+        for (let i = 0; i <= 36; i++) {
+          const t = i / 36;
+          ctx.globalAlpha = .18 + .82 * t;
+          ctx.beginPath();
+          ctx.arc(canvas.width * (.2 + t * .6), canvas.height * (.5 + .18 * Math.sin(t * 6.28)), 1 + t * 3, 0, 2 * Math.PI);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
     };
     resize();
 
@@ -210,6 +227,7 @@ export const InteractiveCursorSparkTrail = forwardRef<
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
+    let lastBurst = -Infinity;
     const render = () => {
       const ctx = canvas.getContext('2d');
       if (ctx) {
@@ -218,6 +236,16 @@ export const InteractiveCursorSparkTrail = forwardRef<
 
         // Update & draw trail ribbon
         const pts = trailRef.current;
+        if (preview && !prefersReduced && !soundEnabled) {
+          const now = performance.now();
+          const x = canvas.width * (.5 + .32 * Math.sin(now / 620));
+          const y = canvas.height * (.5 + .22 * Math.sin(now / 310));
+          if (enableTrail) pts.push({ x, y, life: 1 });
+          if (now - lastBurst > 680) {
+            spawnBurstAt(x, y);
+            lastBurst = now;
+          }
+        }
         for (let i = pts.length - 1; i >= 0; i--) {
           pts[i].life -= prefersReduced ? 0.2 : 0.04;
           if (pts[i].life <= 0) pts.splice(i, 1);
@@ -274,13 +302,13 @@ export const InteractiveCursorSparkTrail = forwardRef<
       rafRef.current = requestAnimationFrame(render);
     };
 
-    rafRef.current = requestAnimationFrame(render);
+    if (!staticPreview) rafRef.current = requestAnimationFrame(render);
 
     return () => {
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
       ro?.disconnect();
     };
-  }, [variant, enableTrail, trailWidth]);
+  }, [variant, enableTrail, trailWidth, preview, soundEnabled, spawnBurstAt]);
 
   const handlePointerMove = useCallback(
     (e: React.PointerEvent<HTMLDivElement>) => {
@@ -325,14 +353,14 @@ export const InteractiveCursorSparkTrail = forwardRef<
     >
       <canvas ref={canvasRef} className="cursor-spark-trail-canvas" aria-hidden="true" />
       <div className="cursor-spark-trail-content">
-        {children ?? (
+        {!preview && (children ?? (
           <div className="cursor-spark-trail-placeholder">
             <span className="cursor-spark-trail-title">Move &amp; Click Anywhere</span>
             <span className="cursor-spark-trail-sub">
               Vector velocity ribbon + radial spark burst
             </span>
           </div>
-        )}
+        ))}
       </div>
     </div>
   );

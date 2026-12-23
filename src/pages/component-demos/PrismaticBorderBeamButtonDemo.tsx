@@ -1,3 +1,4 @@
+import { useDemoVariant } from './useDemoVariant';
 import React, { useState, useRef } from 'react';
 import {
   PrismaticBorderBeamButton,
@@ -6,20 +7,16 @@ import {
   type PrismaticBorderBeamButtonHandle,
 } from '../../components/ui/prismatic-border-beam-button';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function PrismaticBorderBeamButtonDemo({ theme }: DemoProps) {
+export default function PrismaticBorderBeamButtonDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark =
     theme
       ? theme === 'dark'
       : typeof document !== 'undefined' &&
         document.documentElement.getAttribute('data-theme') === 'dark';
 
-  const [variant, setVariant] = useState<BorderBeamVariant>(() =>
-    isDark ? 'obsidian-prism' : 'porcelain-aurora'
-  );
+  const [variant, setVariant] = useDemoVariant<BorderBeamVariant>(isDark ? 'obsidian-prism' : 'porcelain-aurora');
   const [size, setSize] = useState<BorderBeamSize>('lg');
   const [beamDuration, setBeamDuration] = useState<number>(3.2);
   const [magnetic, setMagnetic] = useState<boolean>(true);
@@ -44,12 +41,10 @@ export default function PrismaticBorderBeamButtonDemo({ theme }: DemoProps) {
             width: '100%',
             maxWidth: '680px',
             margin: '0 auto',
-            padding: '2.5rem 1rem',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            minHeight: '300px',
           }}
         >
           <PrismaticBorderBeamButton
@@ -61,7 +56,7 @@ export default function PrismaticBorderBeamButtonDemo({ theme }: DemoProps) {
             spotlight={spotlight}
             loading={loading}
             loadingText="Deploying Edge..."
-            soundEnabled={soundEnabled}
+            soundEnabled={!thumbnail && soundEnabled}
             onClick={handleSimulatedDeploy}
           >
             Launch Workspace
@@ -75,7 +70,7 @@ export default function PrismaticBorderBeamButtonDemo({ theme }: DemoProps) {
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Material Variant</label>
           <select
@@ -158,7 +153,7 @@ export default function PrismaticBorderBeamButtonDemo({ theme }: DemoProps) {
             </label>
           </div>
         </div>
-      </div>
+      </div>}
     </>
   );
 }

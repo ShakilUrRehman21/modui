@@ -246,12 +246,9 @@ export const InteractiveSentimentRatingPill = forwardRef<
     const track = trackRef.current;
     if (!activeBtn || !track) return;
 
-    const trackRect = track.getBoundingClientRect();
-    const btnRect = activeBtn.getBoundingClientRect();
-
     setSliderStyle({
-      left: btnRect.left - trackRect.left,
-      width: btnRect.width,
+      left: activeBtn.offsetLeft,
+      width: activeBtn.offsetWidth,
     });
   }, [activeRating]);
 

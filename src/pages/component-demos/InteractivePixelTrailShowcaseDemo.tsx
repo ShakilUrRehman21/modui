@@ -6,11 +6,9 @@ import {
   type InteractivePixelTrailShowcaseHandle,
 } from '../../components/ui/pixel-trail-showcase';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractivePixelTrailShowcaseDemo({ theme }: DemoProps) {
+export default function InteractivePixelTrailShowcaseDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -34,11 +32,12 @@ export default function InteractivePixelTrailShowcaseDemo({ theme }: DemoProps) 
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <InteractivePixelTrailShowcase
+            compact={thumbnail}
             ref={trailRef}
             variant={variant}
             shape={shape}
             pixelSize={pixelSize}
-            soundEnabled={soundEnabled}
+            soundEnabled={!thumbnail && soundEnabled}
           />
         </div>
 
@@ -49,7 +48,7 @@ export default function InteractivePixelTrailShowcaseDemo({ theme }: DemoProps) 
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Color Variant</label>
           <select
@@ -123,7 +122,7 @@ export default function InteractivePixelTrailShowcaseDemo({ theme }: DemoProps) 
             </button>
           </div>
         </div>
-      </div>
+      </div>}
     </>
   );
 }

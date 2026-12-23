@@ -1,7 +1,6 @@
 import React, { useRef } from 'react';
 import './Footer.css';
 import { trackGithubClick } from '../../lib/analytics';
-import { COMPONENT_REGISTRY } from '../../registry/components';
 
 interface FooterProps {
   onNavigate: (path: string) => void;

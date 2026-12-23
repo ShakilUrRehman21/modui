@@ -24,7 +24,7 @@ export function App() {
     if (hash && hash.startsWith('/')) {
       return hash;
     }
-    return window.location.pathname || '/';
+    return window.location.pathname + window.location.search || '/';
   });
 
   // Command palette state
@@ -143,7 +143,7 @@ export function App() {
   useEffect(() => {
     const handleLocationChange = () => {
       const hash = window.location.hash.replace(/^#/, '');
-      const path = (hash && hash.startsWith('/')) ? hash : (window.location.pathname || '/');
+      const path = (hash && hash.startsWith('/')) ? hash : (window.location.pathname + window.location.search || '/');
       setCurrentPath(path);
       if (lenisRef.current) {
         lenisRef.current.scrollTo(0, { immediate: true });
@@ -241,7 +241,7 @@ export function App() {
   // Clean HTML5 Navigation
   const navigate = (path: string) => {
     if (typeof window !== 'undefined') {
-      if (window.location.pathname !== path) {
+      if (window.location.pathname + window.location.search !== path) {
         window.history.pushState(null, '', path);
       }
       if (window.location.hash) {
@@ -272,7 +272,7 @@ export function App() {
     if (cleanPath === '/components') {
       const urlParams = new URLSearchParams(currentPath.includes('?') ? currentPath.split('?')[1] : '');
       const initialCat = urlParams.get('category') || undefined;
-      return <ExplorerPage initialCategory={initialCat} onNavigate={navigate} theme={theme} />;
+      return <ExplorerPage key={initialCat} initialCategory={initialCat} onNavigate={navigate} theme={theme} />;
     }
 
     if (cleanPath === '/docs' || cleanPath.startsWith('/docs') || ['introduction', 'philosophy', 'tokens', 'accessibility', 'workflow', 'contributing'].includes(cleanPath)) {

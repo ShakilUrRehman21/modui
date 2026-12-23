@@ -5,11 +5,9 @@ import {
   type InteractiveStickyFeatureRevealHandle,
 } from '../../components/ui/sticky-feature-reveal';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveStickyFeatureRevealDemo({ theme }: DemoProps) {
+export default function InteractiveStickyFeatureRevealDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -30,11 +28,12 @@ export default function InteractiveStickyFeatureRevealDemo({ theme }: DemoProps)
   return (
     <>
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
-        <div className="modui-bleed-surface">
+        <div className="modui-bleed-surface modui-bleed-surface--composite">
           <InteractiveStickyFeatureReveal
+            compact={thumbnail}
             ref={revealRef}
             variant={variant}
-            soundEnabled={soundEnabled}
+            soundEnabled={!thumbnail && soundEnabled}
             onStepChange={(item) => setActiveTitle(item.title)}
           />
         </div>
@@ -46,7 +45,7 @@ export default function InteractiveStickyFeatureRevealDemo({ theme }: DemoProps)
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Color Variant</label>
           <select
@@ -91,7 +90,7 @@ export default function InteractiveStickyFeatureRevealDemo({ theme }: DemoProps)
             </button>
           </div>
         </div>
-      </div>
+      </div>}
     </>
   );
 }

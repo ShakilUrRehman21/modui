@@ -2,11 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { TimelineRoadmap } from '../../components/ui/timeline';
 import type { TimelineVariant, TimelineOrientation } from '../../components/ui/timeline';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function TimelineRoadmapDemo({ theme }: DemoProps) {
+export default function TimelineRoadmapDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   const [timelineVariant, setTimelineVariant] = useState<TimelineVariant>(() => isDark ? 'cinema-dark' : 'studio-light');
@@ -21,11 +19,11 @@ export default function TimelineRoadmapDemo({ theme }: DemoProps) {
   return (
     <>
       <div className="modui-canvas-stage">
-        <div style={{ width: '100%', maxWidth: timelineOrientation === 'vertical' ? '560px' : '900px', margin: '0 auto', padding: '1.5rem 0', display: 'flex', flexDirection: 'column' }}>
+        <div style={{ width: '100%', maxWidth: timelineOrientation === 'vertical' ? '560px' : '900px', margin: '0 auto', display: 'flex', flexDirection: 'column' }}>
                         <TimelineRoadmap
                           variant={timelineVariant}
                           orientation={timelineOrientation}
-                          soundEnabled={timelineSound}
+                          soundEnabled={!thumbnail && timelineSound}
                           onSelectMilestone={(item) => setTimelineActiveTitle(item.title)}
                         />
                         <div className="modui-stage-caption">
@@ -37,7 +35,7 @@ export default function TimelineRoadmapDemo({ theme }: DemoProps) {
                       </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
                     <div className="modui-control-group">
                       <label className="modui-control-label">Surface Finish</label>
                       <select
@@ -77,7 +75,7 @@ export default function TimelineRoadmapDemo({ theme }: DemoProps) {
                         </label>
                       </div>
                     </div>
-                  </div>
+                  </div>}
     </>
   );
 }

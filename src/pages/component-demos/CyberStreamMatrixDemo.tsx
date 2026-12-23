@@ -2,11 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { CyberStreamMatrix } from '../../components/ui/matrix';
 import type { MatrixVariant, MatrixCharset } from '../../components/ui/matrix';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function CyberStreamMatrixDemo({ theme }: DemoProps) {
+export default function CyberStreamMatrixDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   const [matrixVariant, setMatrixVariant] = useState<MatrixVariant>(() => isDark ? 'dark-obsidian' : 'studio-light');
@@ -30,7 +28,7 @@ export default function CyberStreamMatrixDemo({ theme }: DemoProps) {
             speed={matrixSpeed}
             density={matrixDensity}
             glow={matrixGlow}
-            soundEnabled={matrixSound}
+            soundEnabled={!thumbnail && matrixSound}
             style={{ width: '100%', height: '420px' }}
           >
             <div className="modui-demo-glass-card" aria-hidden="true">
@@ -49,7 +47,7 @@ export default function CyberStreamMatrixDemo({ theme }: DemoProps) {
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
                     <div className="modui-control-group">
                       <label className="modui-control-label">Surface Skin</label>
                       <select
@@ -128,7 +126,7 @@ export default function CyberStreamMatrixDemo({ theme }: DemoProps) {
                         </label>
                       </div>
                     </div>
-                  </div>
+                  </div>}
     </>
   );
 }

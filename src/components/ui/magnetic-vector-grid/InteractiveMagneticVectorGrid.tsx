@@ -49,22 +49,22 @@ const VARIANT_COLORS: Record<
   { idle: string; activeRgb: string; ringRgb: string }
 > = {
   'cobalt-field': {
-    idle: 'rgba(142, 142, 154, 0.28)',
+    idle: 'rgba(142, 142, 154, 0.46)',
     activeRgb: '92, 124, 255',
     ringRgb: '140, 165, 255',
   },
   'emerald-pulse': {
-    idle: 'rgba(142, 142, 154, 0.26)',
+    idle: 'rgba(142, 142, 154, 0.46)',
     activeRgb: '52, 211, 153',
     ringRgb: '110, 231, 183',
   },
   'obsidian-silver': {
-    idle: 'rgba(161, 161, 170, 0.24)',
+    idle: 'rgba(161, 161, 170, 0.46)',
     activeRgb: '244, 244, 246',
     ringRgb: '212, 212, 216',
   },
   'porcelain-ink': {
-    idle: 'rgba(82, 82, 91, 0.24)',
+    idle: 'rgba(82, 82, 91, 0.46)',
     activeRgb: '37, 99, 235',
     ringRgb: '59, 130, 246',
   },

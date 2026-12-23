@@ -1,3 +1,4 @@
+import { useDemoVariant } from './useDemoVariant';
 import React, { useState, useRef } from 'react';
 import { InteractiveSignaturePad } from '../../components/ui/signature-pad';
 import type {
@@ -6,20 +7,16 @@ import type {
   InteractiveSignaturePadHandle,
 } from '../../components/ui/signature-pad';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveSignaturePadDemo({ theme }: DemoProps) {
+export default function InteractiveSignaturePadDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark =
     theme
       ? theme === 'dark'
       : typeof document !== 'undefined' &&
         document.documentElement.getAttribute('data-theme') === 'dark';
 
-  const [variant, setVariant] = useState<SignatureVariant>(() =>
-    isDark ? 'executive-dark' : 'porcelain-clean'
-  );
+  const [variant, setVariant] = useDemoVariant<SignatureVariant>(isDark ? 'executive-dark' : 'porcelain-clean');
   const [size, setSize] = useState<SignatureSize>('md');
   const [trimExport, setTrimExport] = useState<boolean>(true);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
@@ -37,12 +34,10 @@ export default function InteractiveSignaturePadDemo({ theme }: DemoProps) {
             width: '100%',
             maxWidth: '680px',
             margin: '0 auto',
-            padding: '2.5rem 1rem',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            minHeight: '280px',
           }}
         >
           <InteractiveSignaturePad
@@ -50,7 +45,7 @@ export default function InteractiveSignaturePadDemo({ theme }: DemoProps) {
             variant={variant}
             size={size}
             trimExport={trimExport}
-            soundEnabled={soundEnabled}
+            soundEnabled={!thumbnail && soundEnabled}
             showBaseline={showBaseline}
             showPalette={showPalette}
             onExport={(dataUrl) => setLastExportUrl(dataUrl)}
@@ -64,7 +59,7 @@ export default function InteractiveSignaturePadDemo({ theme }: DemoProps) {
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Document Finish</label>
           <select
@@ -195,7 +190,7 @@ export default function InteractiveSignaturePadDemo({ theme }: DemoProps) {
             </div>
           </div>
         )}
-      </div>
+      </div>}
     </>
   );
 }

@@ -5,11 +5,9 @@ import {
   type InteractiveWebGLAuroraBackdropHandle,
 } from '../../components/ui/webgl-aurora-backdrop';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveWebGLAuroraBackdropDemo({ theme }: DemoProps) {
+export default function InteractiveWebGLAuroraBackdropDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -33,16 +31,17 @@ export default function InteractiveWebGLAuroraBackdropDemo({ theme }: DemoProps)
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <InteractiveWebGLAuroraBackdrop
+            compact={thumbnail}
             ref={auroraRef}
             variant={variant}
             intensity={intensity}
             speed={speed}
-            soundEnabled={soundEnabled}
+            soundEnabled={!thumbnail && soundEnabled}
           />
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Color Palette</label>
           <select
@@ -118,7 +117,7 @@ export default function InteractiveWebGLAuroraBackdropDemo({ theme }: DemoProps)
             </button>
           </div>
         </div>
-      </div>
+      </div>}
     </>
   );
 }

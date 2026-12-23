@@ -308,9 +308,9 @@ export const InteractiveSignaturePad = forwardRef<
     if (!canvas || !canvas.parentElement) return;
 
     const dpr = typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1;
-    const rect = canvas.parentElement.getBoundingClientRect();
-    const width = Math.round(rect.width || (compact ? 340 : 580));
-    const height = Math.round(rect.height || (compact ? 94 : 220));
+    const rect = canvas.parentElement;
+    const width = Math.round(rect.clientWidth || (compact ? 340 : 580));
+    const height = Math.round(rect.clientHeight || (compact ? 94 : 220));
 
     canvas.width = width * dpr;
     canvas.height = height * dpr;

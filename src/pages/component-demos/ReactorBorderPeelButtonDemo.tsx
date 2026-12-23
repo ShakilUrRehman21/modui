@@ -6,11 +6,9 @@ import {
   type ReactorBorderPeelButtonHandle,
 } from '../../components/ui/reactor-border-peel-button';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function ReactorBorderPeelButtonDemo({ theme }: DemoProps) {
+export default function ReactorBorderPeelButtonDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark =
     theme
       ? theme === 'dark'
@@ -34,12 +32,10 @@ export default function ReactorBorderPeelButtonDemo({ theme }: DemoProps) {
             width: '100%',
             maxWidth: '680px',
             margin: '0 auto',
-            padding: '2.5rem 1rem',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            minHeight: '300px',
           }}
         >
           <ReactorBorderPeelButton
@@ -48,7 +44,7 @@ export default function ReactorBorderPeelButtonDemo({ theme }: DemoProps) {
             size={size}
             peelDistance={peelDistance}
             magnetic={magnetic}
-            soundEnabled={soundEnabled}
+            soundEnabled={!thumbnail && soundEnabled}
             onClick={() => setClickCount((c) => c + 1)}
           >
             Explore Components
@@ -62,7 +58,7 @@ export default function ReactorBorderPeelButtonDemo({ theme }: DemoProps) {
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Reactor Variant</label>
           <select
@@ -134,7 +130,7 @@ export default function ReactorBorderPeelButtonDemo({ theme }: DemoProps) {
             </label>
           </div>
         </div>
-      </div>
+      </div>}
     </>
   );
 }

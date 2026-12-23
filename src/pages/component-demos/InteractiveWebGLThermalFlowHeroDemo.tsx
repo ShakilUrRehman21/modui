@@ -5,11 +5,9 @@ import {
   type InteractiveWebGLThermalFlowHeroHandle,
 } from '../../components/ui/webgl-thermal-flow-hero';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveWebGLThermalFlowHeroDemo({ theme }: DemoProps) {
+export default function InteractiveWebGLThermalFlowHeroDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -33,16 +31,17 @@ export default function InteractiveWebGLThermalFlowHeroDemo({ theme }: DemoProps
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <InteractiveWebGLThermalFlowHero
+            compact={thumbnail}
             ref={heroRef}
             variant={variant}
             speed={speed}
             heatIntensity={heatIntensity}
-            soundEnabled={soundEnabled}
+            soundEnabled={!thumbnail && soundEnabled}
           />
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Thermal Palette</label>
           <select
@@ -118,7 +117,7 @@ export default function InteractiveWebGLThermalFlowHeroDemo({ theme }: DemoProps
             </button>
           </div>
         </div>
-      </div>
+      </div>}
     </>
   );
 }

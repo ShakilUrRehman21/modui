@@ -2,11 +2,9 @@ import React, { useState } from 'react';
 import { PerspectiveTextRibbon } from '../../components/ui/perspective-text';
 import type { RibbonOrientation, RibbonVariant } from '../../components/ui/perspective-text';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function PerspectiveTextRibbonDemo({ theme }: DemoProps) {
+export default function PerspectiveTextRibbonDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   const [ribbonOrientation, setRibbonOrientation] = useState<RibbonOrientation>('dynamic');
@@ -19,8 +17,9 @@ export default function PerspectiveTextRibbonDemo({ theme }: DemoProps) {
   return (
     <>
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
-        <div className="modui-bleed-surface">
+        <div className="modui-bleed-surface modui-bleed-surface--composite">
           <PerspectiveTextRibbon
+            compact={thumbnail}
             theme={theme}
             orientation={ribbonOrientation}
             variant={ribbonVariant}
@@ -28,7 +27,7 @@ export default function PerspectiveTextRibbonDemo({ theme }: DemoProps) {
             direction={ribbonDirection}
             pauseOnHover={ribbonPauseOnHover}
             interactiveScrub={true}
-            soundEnabled={ribbonSound}
+            soundEnabled={!thumbnail && ribbonSound}
             showControls={false}
           />
         </div>
@@ -40,7 +39,7 @@ export default function PerspectiveTextRibbonDemo({ theme }: DemoProps) {
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
                     <div className="modui-control-group">
                       <label className="modui-control-label">Perspective Spatial Preset</label>
                       <select
@@ -109,7 +108,7 @@ export default function PerspectiveTextRibbonDemo({ theme }: DemoProps) {
                         </label>
                       </div>
                     </div>
-                  </div>
+                  </div>}
     </>
   );
 }

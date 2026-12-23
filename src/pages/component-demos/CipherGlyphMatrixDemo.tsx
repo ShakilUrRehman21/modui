@@ -1,3 +1,4 @@
+import { useDemoVariant } from './useDemoVariant';
 import React, { useState, useRef } from 'react';
 import { CipherGlyphMatrix } from '../../components/ui/cipher-glyph';
 import type {
@@ -6,9 +7,7 @@ import type {
   CipherVariant,
 } from '../../components/ui/cipher-glyph';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
 const PHRASES = [
   'QUANTUM_ENCRYPTED',
@@ -17,7 +16,7 @@ const PHRASES = [
   'DECENTRALIZED_NEXUS',
 ];
 
-export default function CipherGlyphMatrixDemo({ theme }: DemoProps) {
+export default function CipherGlyphMatrixDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark =
     theme
       ? theme === 'dark'
@@ -26,9 +25,7 @@ export default function CipherGlyphMatrixDemo({ theme }: DemoProps) {
 
   const [charset, setCharset] = useState<CipherCharset>('katakana');
   const [choreography, setChoreography] = useState<CipherChoreography>('wave');
-  const [variant, setVariant] = useState<CipherVariant>(() =>
-    isDark ? 'matrix-emerald' : 'cyber-cyan'
-  );
+  const [variant, setVariant] = useDemoVariant<CipherVariant>(isDark ? 'matrix-emerald' : 'cyber-cyan');
   const [speed, setSpeed] = useState<number>(38);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
   const [scrambleOnHover, setScrambleOnHover] = useState<boolean>(true);
@@ -42,8 +39,9 @@ export default function CipherGlyphMatrixDemo({ theme }: DemoProps) {
   return (
     <>
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
-        <div className="modui-bleed-surface">
+        <div className="modui-bleed-surface modui-bleed-surface--composite">
           <CipherGlyphMatrix
+            compact={thumbnail}
             text={PHRASES}
             charset={charset}
             choreography={choreography}
@@ -51,7 +49,7 @@ export default function CipherGlyphMatrixDemo({ theme }: DemoProps) {
             theme={theme}
             speed={speed}
             iterations={3}
-            soundEnabled={soundEnabled}
+            soundEnabled={!thumbnail && soundEnabled}
             scrambleOnHover={scrambleOnHover}
             showHud={true}
             onScrambleRef={(fn) => {
@@ -65,7 +63,7 @@ export default function CipherGlyphMatrixDemo({ theme }: DemoProps) {
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Character Glyph Set</label>
           <select
@@ -144,7 +142,7 @@ export default function CipherGlyphMatrixDemo({ theme }: DemoProps) {
             </button>
           </div>
         </div>
-      </div>
+      </div>}
     </>
   );
 }

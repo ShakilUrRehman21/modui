@@ -1,21 +1,18 @@
+import { useDemoVariant } from './useDemoVariant';
 import React, { useState } from 'react';
 import { TerminalCodeDiff } from '../../components/ui/terminal-diff';
 import type { TerminalVariant } from '../../components/ui/terminal-diff';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function TerminalCodeDiffDemo({ theme }: DemoProps) {
+export default function TerminalCodeDiffDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark =
     theme
       ? theme === 'dark'
       : typeof document !== 'undefined' &&
         document.documentElement.getAttribute('data-theme') === 'dark';
 
-  const [variant, setVariant] = useState<TerminalVariant>(() =>
-    isDark ? 'studio-dark' : 'clean-light'
-  );
+  const [variant, setVariant] = useDemoVariant<TerminalVariant>(isDark ? 'studio-dark' : 'clean-light');
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
   return (
@@ -26,17 +23,15 @@ export default function TerminalCodeDiffDemo({ theme }: DemoProps) {
             width: '100%',
             maxWidth: '680px',
             margin: '0 auto',
-            padding: '2.5rem 1rem',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            minHeight: '280px',
           }}
         >
           <TerminalCodeDiff
             variant={variant}
-            soundEnabled={soundEnabled}
+            soundEnabled={!thumbnail && soundEnabled}
           />
 
           <div className="modui-stage-caption" style={{ marginTop: '1.5rem' }}>
@@ -47,7 +42,7 @@ export default function TerminalCodeDiffDemo({ theme }: DemoProps) {
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Terminal Finish</label>
           <select
@@ -84,7 +79,7 @@ export default function TerminalCodeDiffDemo({ theme }: DemoProps) {
             Web Audio Micro-Ticks
           </label>
         </div>
-      </div>
+      </div>}
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { useDemoVariant } from './useDemoVariant';
 import React, { useState, useRef } from 'react';
 import {
   InteractiveSentimentRatingPill,
@@ -8,20 +9,16 @@ import {
   type FeedbackSubmission,
 } from '../../components/ui/sentiment-rating-pill';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveSentimentRatingPillDemo({ theme }: DemoProps) {
+export default function InteractiveSentimentRatingPillDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark =
     theme
       ? theme === 'dark'
       : typeof document !== 'undefined' &&
         document.documentElement.getAttribute('data-theme') === 'dark';
 
-  const [variant, setVariant] = useState<SentimentVariant>(() =>
-    isDark ? 'studio-obsidian' : 'clean-porcelain'
-  );
+  const [variant, setVariant] = useDemoVariant<SentimentVariant>(isDark ? 'studio-obsidian' : 'clean-porcelain');
   const [size, setSize] = useState<SentimentSize>('md');
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
   const [showAvatar, setShowAvatar] = useState<boolean>(true);
@@ -52,19 +49,17 @@ export default function InteractiveSentimentRatingPillDemo({ theme }: DemoProps)
             width: '100%',
             maxWidth: '680px',
             margin: '0 auto',
-            padding: '2.5rem 1rem',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            minHeight: '360px',
           }}
         >
           <InteractiveSentimentRatingPill
             ref={pillRef}
             variant={variant}
             size={size}
-            soundEnabled={soundEnabled}
+            soundEnabled={!thumbnail && soundEnabled}
             showAvatar={showAvatar}
             showLabels={showLabels}
             showFeedbackDrawer={showFeedbackDrawer}
@@ -83,7 +78,7 @@ export default function InteractiveSentimentRatingPillDemo({ theme }: DemoProps)
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Visual Variant</label>
           <select
@@ -205,7 +200,7 @@ export default function InteractiveSentimentRatingPillDemo({ theme }: DemoProps)
             </div>
           </div>
         )}
-      </div>
+      </div>}
     </>
   );
 }

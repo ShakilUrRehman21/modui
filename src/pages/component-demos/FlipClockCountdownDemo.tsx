@@ -1,3 +1,4 @@
+import { useDemoVariant } from './useDemoVariant';
 import React, { useState } from 'react';
 import { FlipClockCountdown } from '../../components/ui/flip-clock';
 import type {
@@ -6,20 +7,16 @@ import type {
   FlipClockMode,
 } from '../../components/ui/flip-clock';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function FlipClockCountdownDemo({ theme }: DemoProps) {
+export default function FlipClockCountdownDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark =
     theme
       ? theme === 'dark'
       : typeof document !== 'undefined' &&
         document.documentElement.getAttribute('data-theme') === 'dark';
 
-  const [variant, setVariant] = useState<FlipClockVariant>(() =>
-    isDark ? 'dark-monolith' : 'clean-porcelain'
-  );
+  const [variant, setVariant] = useDemoVariant<FlipClockVariant>(isDark ? 'dark-monolith' : 'clean-porcelain');
   const [size, setSize] = useState<FlipClockSize>('md');
   const [mode, setMode] = useState<FlipClockMode>('countdown');
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
@@ -34,19 +31,17 @@ export default function FlipClockCountdownDemo({ theme }: DemoProps) {
             width: '100%',
             maxWidth: '720px',
             margin: '0 auto',
-            padding: '2.5rem 1rem',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            minHeight: '280px',
           }}
         >
           <FlipClockCountdown
             variant={variant}
             size={size}
             mode={mode}
-            soundEnabled={soundEnabled}
+            soundEnabled={!thumbnail && soundEnabled}
             showDays={showDays}
             showLabels={showLabels}
           />
@@ -59,7 +54,7 @@ export default function FlipClockCountdownDemo({ theme }: DemoProps) {
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Material Finish</label>
           <select
@@ -163,7 +158,7 @@ export default function FlipClockCountdownDemo({ theme }: DemoProps) {
             </label>
           </div>
         </div>
-      </div>
+      </div>}
     </>
   );
 }

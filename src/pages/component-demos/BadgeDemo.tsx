@@ -2,9 +2,7 @@ import React, { useState } from 'react';
 import { Badge } from '../../components/ui/badge';
 import type { BadgeVariant } from '../../components/ui/badge';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
 const VARIANTS: { variant: BadgeVariant; label: string }[] = [
   { variant: 'default', label: 'Draft' },
@@ -22,7 +20,7 @@ const SERVICES: { name: string; region: string; variant: BadgeVariant; status: s
 ];
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-export default function BadgeDemo(_props: DemoProps) {
+export default function BadgeDemo({ thumbnail = false }: DemoProps) {
   const [showDot, setShowDot] = useState(true);
   const [pulse, setPulse] = useState(true);
 
@@ -52,7 +50,7 @@ export default function BadgeDemo(_props: DemoProps) {
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Indicators</label>
           <label className="modui-control-toggle">
@@ -64,7 +62,7 @@ export default function BadgeDemo(_props: DemoProps) {
             Pulse on live states
           </label>
         </div>
-      </div>
+      </div>}
     </>
   );
 }

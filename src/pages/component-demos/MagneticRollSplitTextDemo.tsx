@@ -1,3 +1,4 @@
+import { useDemoVariant } from './useDemoVariant';
 import React, { useState, useRef } from 'react';
 import { MagneticRollSplitText } from '../../components/ui/magnetic-roll-split';
 import type {
@@ -5,9 +6,7 @@ import type {
   SplitRollChoreography,
 } from '../../components/ui/magnetic-roll-split';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
 const DEMO_PHRASES = [
   'RESONANCE',
@@ -16,16 +15,14 @@ const DEMO_PHRASES = [
   'MODULAR CRAFT',
 ];
 
-export default function MagneticRollSplitTextDemo({ theme }: DemoProps) {
+export default function MagneticRollSplitTextDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark =
     theme
       ? theme === 'dark'
       : typeof document !== 'undefined' &&
         document.documentElement.getAttribute('data-theme') === 'dark';
 
-  const [variant, setVariant] = useState<SplitRollVariant>(() =>
-    isDark ? 'editorial-dark' : 'studio-light'
-  );
+  const [variant, setVariant] = useDemoVariant<SplitRollVariant>(isDark ? 'editorial-dark' : 'studio-light');
   const [choreography, setChoreography] = useState<SplitRollChoreography>('wave');
   const [direction, setDirection] = useState<'up' | 'down'>('up');
   const [stagger, setStagger] = useState<number>(35);
@@ -46,12 +43,10 @@ export default function MagneticRollSplitTextDemo({ theme }: DemoProps) {
             width: '100%',
             maxWidth: '860px',
             margin: '0 auto',
-            padding: '2.5rem 1rem',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            minHeight: '260px',
           }}
         >
           <MagneticRollSplitText
@@ -62,7 +57,7 @@ export default function MagneticRollSplitTextDemo({ theme }: DemoProps) {
             direction={direction}
             stagger={stagger}
             speed={speed}
-            soundEnabled={soundEnabled}
+            soundEnabled={!thumbnail && soundEnabled}
             trigger="hover"
             onRollRef={(fn) => {
               rollRef.current = fn;
@@ -77,7 +72,7 @@ export default function MagneticRollSplitTextDemo({ theme }: DemoProps) {
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Finish Variant</label>
           <select
@@ -153,7 +148,7 @@ export default function MagneticRollSplitTextDemo({ theme }: DemoProps) {
             </button>
           </div>
         </div>
-      </div>
+      </div>}
     </>
   );
 }

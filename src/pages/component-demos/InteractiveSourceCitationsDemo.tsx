@@ -1,3 +1,4 @@
+import { useDemoVariant } from './useDemoVariant';
 import React, { useState, useRef } from 'react';
 import {
   InteractiveSourceCitations,
@@ -7,20 +8,16 @@ import {
   type CitationSource,
 } from '../../components/ui/source-citations';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveSourceCitationsDemo({ theme }: DemoProps) {
+export default function InteractiveSourceCitationsDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark =
     theme
       ? theme === 'dark'
       : typeof document !== 'undefined' &&
         document.documentElement.getAttribute('data-theme') === 'dark';
 
-  const [variant, setVariant] = useState<SourceCitationsVariant>(() =>
-    isDark ? 'studio-obsidian' : 'clean-porcelain'
-  );
+  const [variant, setVariant] = useDemoVariant<SourceCitationsVariant>(isDark ? 'studio-obsidian' : 'clean-porcelain');
   const [size, setSize] = useState<SourceCitationsSize>('md');
   const [showConfidenceBadge, setShowConfidenceBadge] = useState<boolean>(true);
   const [showSourceStrip, setShowSourceStrip] = useState<boolean>(true);
@@ -43,12 +40,10 @@ export default function InteractiveSourceCitationsDemo({ theme }: DemoProps) {
             width: '100%',
             maxWidth: '680px',
             margin: '0 auto',
-            padding: '2.5rem 1rem',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            minHeight: '340px',
           }}
         >
           <InteractiveSourceCitations
@@ -57,7 +52,7 @@ export default function InteractiveSourceCitationsDemo({ theme }: DemoProps) {
             size={size}
             showConfidenceBadge={showConfidenceBadge}
             showSourceStrip={showSourceStrip}
-            soundEnabled={soundEnabled}
+            soundEnabled={!thumbnail && soundEnabled}
             onSourceSelect={handleSelect}
           />
 
@@ -69,7 +64,7 @@ export default function InteractiveSourceCitationsDemo({ theme }: DemoProps) {
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Visual Variant</label>
           <select
@@ -178,7 +173,7 @@ export default function InteractiveSourceCitationsDemo({ theme }: DemoProps) {
             </div>
           </div>
         )}
-      </div>
+      </div>}
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { useDemoVariant } from './useDemoVariant';
 import React, { useState, useRef } from 'react';
 import {
   InteractiveCursorSparkTrail,
@@ -5,12 +6,11 @@ import {
   type InteractiveCursorSparkTrailHandle,
 } from '../../components/ui/cursor-spark-trail';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveCursorSparkTrailDemo({ theme }: DemoProps) {
-  const [variant, setVariant] = useState<CursorSparkTrailVariant>('monochrome');
+export default function InteractiveCursorSparkTrailDemo({ theme, thumbnail = false }: DemoProps) {
+  const [idle, setIdle] = useState(true);
+  const [variant, setVariant] = useDemoVariant<CursorSparkTrailVariant>(theme === 'dark' ? 'prism-cyan' : 'monochrome');
   const [sparkCount, setSparkCount] = useState<number>(10);
   const [trailWidth, setTrailWidth] = useState<number>(3);
   const [enableTrail, setEnableTrail] = useState<boolean>(true);
@@ -22,15 +22,17 @@ export default function InteractiveCursorSparkTrailDemo({ theme }: DemoProps) {
   return (
     <>
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
-        <div className="modui-bleed-surface">
+        <div className="modui-bleed-surface" onPointerEnter={() => setIdle(false)} onFocus={() => setIdle(false)}>
           <InteractiveCursorSparkTrail
+            compact={thumbnail}
+            preview={thumbnail || idle}
             ref={surfaceRef}
             variant={variant}
             sparkCount={sparkCount}
             trailWidth={trailWidth}
             enableTrail={enableTrail}
             enableSpark={enableSpark}
-            soundEnabled={soundEnabled}
+            soundEnabled={!thumbnail && !idle && soundEnabled}
           />
         </div>
 
@@ -41,7 +43,7 @@ export default function InteractiveCursorSparkTrailDemo({ theme }: DemoProps) {
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel" onFocus={() => setIdle(false)}>
         <div className="modui-control-group">
           <label className="modui-control-label">Color Variant</label>
           <select
@@ -124,7 +126,7 @@ export default function InteractiveCursorSparkTrailDemo({ theme }: DemoProps) {
             </label>
           </div>
         </div>
-      </div>
+      </div>}
     </>
   );
 }

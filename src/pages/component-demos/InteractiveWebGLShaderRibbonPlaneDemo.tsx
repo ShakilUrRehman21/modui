@@ -6,11 +6,9 @@ import {
   type InteractiveWebGLShaderRibbonPlaneHandle,
 } from '../../components/ui/webgl-shader-ribbon-plane';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveWebGLShaderRibbonPlaneDemo({ theme }: DemoProps) {
+export default function InteractiveWebGLShaderRibbonPlaneDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -34,16 +32,17 @@ export default function InteractiveWebGLShaderRibbonPlaneDemo({ theme }: DemoPro
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <InteractiveWebGLShaderRibbonPlane
+            compact={thumbnail}
             ref={ribbonRef}
             variant={variant}
             pattern={pattern}
             amplitude={amplitude}
-            soundEnabled={soundEnabled}
+            soundEnabled={!thumbnail && soundEnabled}
           />
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Color Palette</label>
           <select
@@ -124,7 +123,7 @@ export default function InteractiveWebGLShaderRibbonPlaneDemo({ theme }: DemoPro
             </button>
           </div>
         </div>
-      </div>
+      </div>}
     </>
   );
 }

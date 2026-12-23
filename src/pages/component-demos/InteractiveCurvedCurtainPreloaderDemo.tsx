@@ -5,11 +5,9 @@ import {
   type InteractiveCurvedCurtainPreloaderHandle,
 } from '../../components/ui/curved-curtain-preloader';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveCurvedCurtainPreloaderDemo({ theme }: DemoProps) {
+export default function InteractiveCurvedCurtainPreloaderDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -31,15 +29,16 @@ export default function InteractiveCurvedCurtainPreloaderDemo({ theme }: DemoPro
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <InteractiveCurvedCurtainPreloader
+            compact={thumbnail}
             ref={preloaderRef}
             variant={variant}
             wordIntervalMs={wordIntervalMs}
-            soundEnabled={soundEnabled}
+            soundEnabled={!thumbnail && soundEnabled}
           />
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Theme Preset</label>
           <select
@@ -95,7 +94,7 @@ export default function InteractiveCurvedCurtainPreloaderDemo({ theme }: DemoPro
             </button>
           </div>
         </div>
-      </div>
+      </div>}
     </>
   );
 }

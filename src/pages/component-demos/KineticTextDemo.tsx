@@ -1,16 +1,14 @@
 import React, { useState } from 'react';
 import { KineticText } from '../../components/ui/motion/KineticText';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
 type KineticStyle = 'solid' | 'outline' | 'gradient';
 
 const PRESETS = ['Type that moves', 'Hover to wake it', 'Letters with weight'];
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-export default function KineticTextDemo(_props: DemoProps) {
+export default function KineticTextDemo({ thumbnail = false }: DemoProps) {
   const [text, setText] = useState(PRESETS[0]);
   const [style, setStyle] = useState<KineticStyle>('solid');
   const [wave, setWave] = useState(true);
@@ -43,7 +41,7 @@ export default function KineticTextDemo(_props: DemoProps) {
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Headline</label>
           <input
@@ -78,7 +76,7 @@ export default function KineticTextDemo(_props: DemoProps) {
             Reset letters
           </button>
         </div>
-      </div>
+      </div>}
     </>
   );
 }

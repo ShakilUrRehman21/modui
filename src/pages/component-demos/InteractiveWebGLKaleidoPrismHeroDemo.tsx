@@ -5,11 +5,9 @@ import {
   type InteractiveWebGLKaleidoPrismHeroHandle,
 } from '../../components/ui/webgl-kaleido-prism-hero';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveWebGLKaleidoPrismHeroDemo({ theme }: DemoProps) {
+export default function InteractiveWebGLKaleidoPrismHeroDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -33,16 +31,17 @@ export default function InteractiveWebGLKaleidoPrismHeroDemo({ theme }: DemoProp
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <InteractiveWebGLKaleidoPrismHero
+            compact={thumbnail}
             ref={heroRef}
             variant={variant}
             folds={folds}
             speed={speed}
-            soundEnabled={soundEnabled}
+            soundEnabled={!thumbnail && soundEnabled}
           />
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Prism Palette</label>
           <select
@@ -118,7 +117,7 @@ export default function InteractiveWebGLKaleidoPrismHeroDemo({ theme }: DemoProp
             </button>
           </div>
         </div>
-      </div>
+      </div>}
     </>
   );
 }

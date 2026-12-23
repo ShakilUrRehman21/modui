@@ -6,11 +6,9 @@ import {
   type FocusCardItem,
 } from '../../components/ui/focus-card-grid';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveFocusCardGridDemo({ theme }: DemoProps) {
+export default function InteractiveFocusCardGridDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -41,7 +39,6 @@ export default function InteractiveFocusCardGridDemo({ theme }: DemoProps) {
             width: '100%',
             maxWidth: '820px',
             margin: '0 auto',
-            padding: '1.75rem 1rem',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
@@ -51,7 +48,7 @@ export default function InteractiveFocusCardGridDemo({ theme }: DemoProps) {
             ref={gridRef}
             variant={variant}
             blurAmount={blurAmount}
-            soundEnabled={soundEnabled}
+            soundEnabled={!thumbnail && soundEnabled}
             onSelect={handleSelect}
           />
 
@@ -63,7 +60,7 @@ export default function InteractiveFocusCardGridDemo({ theme }: DemoProps) {
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Color Variant</label>
           <select
@@ -124,7 +121,7 @@ export default function InteractiveFocusCardGridDemo({ theme }: DemoProps) {
             </button>
           </div>
         </div>
-      </div>
+      </div>}
     </>
   );
 }

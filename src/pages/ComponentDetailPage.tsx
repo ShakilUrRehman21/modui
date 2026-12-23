@@ -141,7 +141,7 @@ export const ComponentDetailPage: React.FC<ComponentDetailPageProps> = ({
 
   return (
     <div className="modui-detail-page-wrap">
-      <div className="modui-container modui-detail-page">
+      <div className="frame modui-detail-page">
         {/* Breadcrumb */}
         <nav className="modui-breadcrumb" aria-label="Breadcrumb">
           <a
@@ -200,21 +200,22 @@ export const ComponentDetailPage: React.FC<ComponentDetailPageProps> = ({
           </div>
         </div>
 
-        {/* Interactive Studio Stage & Controls (Lazy-Loaded per Component) */}
-        <div className="modui-studio-workbench">
-          <Suspense fallback={<StageLoadingSkeleton />}>
-            {DemoComponent ? (
-              <DemoComponent theme={theme} />
-            ) : (
-              <div className="modui-canvas-stage">
-                <p style={{ color: 'var(--text-secondary)' }}>No interactive playground available for this module.</p>
-              </div>
-            )}
-          </Suspense>
-        </div>
+        <section aria-labelledby="demo-heading">
+          <h2 id="demo-heading" className="demo-heading">Live preview</h2>
+          <div className="modui-studio-workbench">
+            <Suspense fallback={<StageLoadingSkeleton />}>
+              {DemoComponent ? (
+                <DemoComponent theme={theme} />
+              ) : (
+                <div className="modui-canvas-stage">
+                  <p style={{ color: 'var(--text-secondary)' }}>No interactive playground available for this module.</p>
+                </div>
+              )}
+            </Suspense>
+          </div>
+        </section>
 
-        {/* Main Tabs Navigation & Documentation Section */}
-        <div className="modui-detail-tabs-section modui-reveal">
+        <div className="modui-detail-tabs-section">
           <div className="modui-detail-tabs-bar" role="tablist" ref={tabsRef}>
             <span
               className="modui-detail-tab-line"
@@ -256,7 +257,7 @@ export const ComponentDetailPage: React.FC<ComponentDetailPageProps> = ({
                   className={`modui-code-tab-pill ${selectedFile === 'tsx' ? 'modui-code-tab-pill--active' : ''}`}
                   onClick={() => setSelectedFile('tsx')}
                 >
-                  <span>{component.name}.tsx</span>
+                  <span>Component.tsx</span>
 
                 </button>
 
@@ -264,7 +265,7 @@ export const ComponentDetailPage: React.FC<ComponentDetailPageProps> = ({
                   className={`modui-code-tab-pill ${selectedFile === 'css' ? 'modui-code-tab-pill--active' : ''}`}
                   onClick={() => setSelectedFile('css')}
                 >
-                  <span>{component.name}.css</span>
+                  <span>Styles.css</span>
 
                 </button>
 
@@ -307,7 +308,7 @@ export const ComponentDetailPage: React.FC<ComponentDetailPageProps> = ({
                   </button>
                 </div>
 
-                <pre className="modui-code-pre" key={selectedFile}>
+                <pre className="modui-code-pre" data-lenis-prevent key={selectedFile}>
                   <code>{getActiveCode()}</code>
                 </pre>
               </div>
@@ -365,7 +366,6 @@ export const ComponentDetailPage: React.FC<ComponentDetailPageProps> = ({
           )}
         </div>
 
-        {/* Previous / next in the catalogue */}
         <nav className="modui-detail-pager" aria-label="More components">
           {[
             { comp: prevComp, label: 'Previous', dir: 'prev' },

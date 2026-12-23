@@ -1,11 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { FloatingDock } from '../../components/ui/dock';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function FloatingDockDemo({ theme }: DemoProps) {
+export default function FloatingDockDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   const [dockVariant, setDockVariant] = useState<'glass' | 'solid' | 'minimal' | 'dark'>(() => isDark ? 'dark' : 'solid');
@@ -21,13 +19,10 @@ export default function FloatingDockDemo({ theme }: DemoProps) {
       <div className="modui-canvas-stage">
         <div style={{
                         width: '100%',
-                        minHeight: '260px',
                         display: 'flex',
                         flexDirection: 'column',
                         alignItems: 'center',
-                        justifyContent: 'center',
-                        padding: '2.5rem 1rem',
-                      }}>
+                        justifyContent: 'center', }}>
                         <FloatingDock
                           items={[
                             {
@@ -112,7 +107,7 @@ export default function FloatingDockDemo({ theme }: DemoProps) {
                       </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
                     <div className="modui-control-group">
                       <label className="modui-control-label">Surface Shell</label>
                       <select
@@ -142,7 +137,7 @@ export default function FloatingDockDemo({ theme }: DemoProps) {
                         ))}
                       </div>
                     </div>
-                  </div>
+                  </div>}
     </>
   );
 }

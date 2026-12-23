@@ -2,11 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { StoryTimeline } from '../../components/ui/story-timeline';
 import type { StoryTimelineVariant } from '../../components/ui/story-timeline';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function StoryTimelineDemo({ theme }: DemoProps) {
+export default function StoryTimelineDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   // (Instagram Stories)
@@ -22,10 +20,10 @@ export default function StoryTimelineDemo({ theme }: DemoProps) {
   return (
     <>
       <div className="modui-canvas-stage">
-        <div style={{ width: '100%', maxWidth: '880px', margin: '0 auto', padding: '1rem 0', display: 'flex', flexDirection: 'column' }}>
+        <div style={{ width: '100%', maxWidth: '880px', margin: '0 auto', display: 'flex', flexDirection: 'column' }}>
           <StoryTimeline
             variant={storyVariant}
-            soundEnabled={storySound}
+            soundEnabled={!thumbnail && storySound}
             autoPlay={storyAutoPlay}
             onStoryChange={(st) => setStoryActiveTitle(st.title)}
           />
@@ -38,7 +36,7 @@ export default function StoryTimelineDemo({ theme }: DemoProps) {
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Aesthetic Theme</label>
           <select
@@ -80,7 +78,7 @@ export default function StoryTimelineDemo({ theme }: DemoProps) {
             </label>
           </div>
         </div>
-      </div>
+      </div>}
     </>
   );
 }

@@ -24,6 +24,8 @@ export interface InteractiveFluidInkSimulationProps {
   soundEnabled?: boolean;
   /** Compact sizing tuned for Explorer card previews */
   compact?: boolean;
+  /** Draw an initial ink sample until the user interacts. */
+  showSample?: boolean;
   /** Optional foreground content layered above the fluid canvas */
   children?: React.ReactNode;
   className?: string;
@@ -154,6 +156,7 @@ export const InteractiveFluidInkSimulation = forwardRef<
     density = 'airy-light',
     soundEnabled = true,
     compact = false,
+    showSample = compact,
     children,
     className = '',
     style,
@@ -162,6 +165,8 @@ export const InteractiveFluidInkSimulation = forwardRef<
 ) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const interacted = useRef(false);
+  const drawStill = useRef<(() => void) | null>(null);
   const plumesRef = useRef<InkPlume[]>([]);
   const lastPtrRef = useRef<{ x: number; y: number; active: boolean }>({
     x: 0,
@@ -177,6 +182,7 @@ export const InteractiveFluidInkSimulation = forwardRef<
     (x?: number, y?: number) => {
       const preset = DENSITY_PRESETS[density];
       const palette = VARIANT_PALETTES[variant];
+      interacted.current = true;
       const { width, height } = sizeRef.current;
       const cx = x ?? width * 0.5;
       const cy = y ?? height * 0.5;
@@ -195,6 +201,7 @@ export const InteractiveFluidInkSimulation = forwardRef<
         });
       }
 
+      drawStill.current?.();
       if (soundEnabled) {
         playInkBurstTone();
       }
@@ -203,7 +210,10 @@ export const InteractiveFluidInkSimulation = forwardRef<
   );
 
   const resetSimulation = useCallback(() => {
+    interacted.current = true;
     plumesRef.current = [];
+    const canvas = canvasRef.current;
+    if (canvas) canvas.getContext("2d")?.clearRect(0, 0, canvas.width, canvas.height);
     lastPtrRef.current.active = false;
   }, []);
 
@@ -238,6 +248,20 @@ export const InteractiveFluidInkSimulation = forwardRef<
       canvas.height = height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       sizeRef.current = { width, height };
+      if (reducedMotion && showSample && !interacted.current) {
+        const colors = VARIANT_PALETTES[variant].colors;
+        for (let i = 0; i < 18; i++) {
+          const t = i / 17;
+          const x = width * (.22 + .56 * t);
+          const y = height * (.5 + .16 * Math.sin(t * 6.28));
+          const gradient = ctx.createRadialGradient(x, y, 0, x, y, height * .22);
+          const rgb = colors[Math.floor(t * (colors.length - 1))];
+          gradient.addColorStop(0, 'rgba(' + rgb + ', .48)');
+          gradient.addColorStop(1, 'rgba(' + rgb + ', 0)');
+          ctx.fillStyle = gradient;
+          ctx.fillRect(0, 0, width, height);
+        }
+      }
     };
 
     updateSize();
@@ -260,8 +284,8 @@ export const InteractiveFluidInkSimulation = forwardRef<
       ctx.fillStyle = `rgba(${palette.bgRgba}, ${preset.fade})`;
       ctx.fillRect(0, 0, width, height);
 
-      // Gentle ambient wisp when compact or idle so Explorer card stays alive
-      if (compact && !reducedMotion && Math.random() < 0.28) {
+      // Stop the ambient sample on first input, including Clear.
+      if (showSample && !interacted.current && !reducedMotion && (idleTick === .03 || Math.random() < .28)) {
         const ix = width * 0.5 + Math.cos(idleTick) * (width * 0.28);
         const iy = height * 0.5 + Math.sin(idleTick * 1.3) * (height * 0.24);
         plumesRef.current.push({
@@ -269,7 +293,7 @@ export const InteractiveFluidInkSimulation = forwardRef<
           y: iy,
           vx: Math.cos(idleTick + 1.2) * 0.8,
           vy: Math.sin(idleTick + 1.2) * 0.8,
-          r: 16,
+          r: compact ? 16 : 32,
           alpha: preset.alpha * 0.9,
           color: palette.colors[Math.floor(idleTick) % palette.colors.length],
           spin: 0.03,
@@ -309,13 +333,21 @@ export const InteractiveFluidInkSimulation = forwardRef<
       }
     };
 
-    renderFrame();
+    if (reducedMotion) {
+      drawStill.current = () => {
+        renderFrame();
+        plumesRef.current = [];
+      };
+    } else {
+      renderFrame();
+    }
 
     return () => {
+      drawStill.current = null;
       cancelAnimationFrame(rafId);
       ro?.disconnect();
     };
-  }, [variant, density, compact]);
+  }, [variant, density, compact, showSample]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const rect = containerRef.current?.getBoundingClientRect();
@@ -324,6 +356,7 @@ export const InteractiveFluidInkSimulation = forwardRef<
     const y = e.clientY - rect.top;
     const preset = DENSITY_PRESETS[density];
     const palette = VARIANT_PALETTES[variant];
+    interacted.current = true;
     const last = lastPtrRef.current;
 
     if (last.active && Math.hypot(x - last.x, y - last.y) < preset.minStep) {
@@ -347,6 +380,7 @@ export const InteractiveFluidInkSimulation = forwardRef<
         spin: (Math.random() - 0.5) * 0.05,
       });
     }
+    drawStill.current?.();
   };
 
   const handlePointerLeave = () => {

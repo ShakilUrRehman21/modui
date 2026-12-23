@@ -56,6 +56,7 @@
 }
 
 .wft--porcelain-crt {
+  --title-veil: 250 251 255;
   --wft-bg: #f1f5f4;
   --wft-border: rgba(15, 23, 42, 0.12);
   --wft-accent: #059669;
@@ -83,6 +84,7 @@
 }
 
 .wft-overlay {
+  background: radial-gradient(ellipse 62% 78% at center, rgb(var(--title-veil, 5 8 19) / .76), rgb(var(--title-veil, 5 8 19) / .52) 42%, transparent 90%);
   position: relative;
   z-index: 2;
   height: 100%;

@@ -1,3 +1,4 @@
+import { useDemoVariant } from './useDemoVariant';
 import React, { useState, useRef } from 'react';
 import {
   InteractiveKineticBorderCard,
@@ -5,12 +6,10 @@ import {
   type InteractiveKineticBorderCardHandle,
 } from '../../components/ui/kinetic-border-card';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveKineticBorderCardDemo({ theme }: DemoProps) {
-  const [variant, setVariant] = useState<KineticBorderVariant>('obsidian-silver');
+export default function InteractiveKineticBorderCardDemo({ theme, thumbnail = false }: DemoProps) {
+  const [variant, setVariant] = useDemoVariant<KineticBorderVariant>(theme === 'dark' ? 'indigo-prism' : 'obsidian-silver');
   const [glowRadius, setGlowRadius] = useState<number>(180);
   const [tiltEnabled, setTiltEnabled] = useState<boolean>(true);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
@@ -25,12 +24,10 @@ export default function InteractiveKineticBorderCardDemo({ theme }: DemoProps) {
             width: '100%',
             maxWidth: '680px',
             margin: '0 auto',
-            padding: '2rem 1rem',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            minHeight: '300px',
           }}
         >
           <InteractiveKineticBorderCard
@@ -38,7 +35,7 @@ export default function InteractiveKineticBorderCardDemo({ theme }: DemoProps) {
             variant={variant}
             glowRadius={glowRadius}
             tiltEnabled={tiltEnabled}
-            soundEnabled={soundEnabled}
+            soundEnabled={!thumbnail && soundEnabled}
           />
 
           <div className="modui-stage-caption" style={{ marginTop: '1.75rem' }}>
@@ -49,7 +46,7 @@ export default function InteractiveKineticBorderCardDemo({ theme }: DemoProps) {
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Border Variant</label>
           <select
@@ -108,7 +105,7 @@ export default function InteractiveKineticBorderCardDemo({ theme }: DemoProps) {
             </label>
           </div>
         </div>
-      </div>
+      </div>}
     </>
   );
 }

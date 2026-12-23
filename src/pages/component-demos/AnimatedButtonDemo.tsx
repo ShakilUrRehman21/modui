@@ -2,9 +2,7 @@ import React, { useState } from 'react';
 import { AnimatedButton } from '../../components/ui/button';
 import type { ButtonVariant, ButtonSize } from '../../components/ui/button';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
 const VARIANTS: { id: ButtonVariant; label: string; hint: string }[] = [
   { id: 'shimmer', label: 'Shimmer', hint: 'Light sweeps across on hover' },
@@ -16,7 +14,7 @@ const VARIANTS: { id: ButtonVariant; label: string; hint: string }[] = [
   { id: 'minimal', label: 'Minimal', hint: 'Quiet secondary action' },
 ];
 
-export default function AnimatedButtonDemo({ theme }: DemoProps) {
+export default function AnimatedButtonDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   const [btnVariant, setBtnVariant] = useState<ButtonVariant>('shimmer');
@@ -48,7 +46,7 @@ export default function AnimatedButtonDemo({ theme }: DemoProps) {
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
                     <div className="modui-control-group">
                       <label className="modui-control-label">Variant</label>
                       <select
@@ -110,7 +108,7 @@ export default function AnimatedButtonDemo({ theme }: DemoProps) {
                         </label>
                       </div>
                     </div>
-                  </div>
+                  </div>}
     </>
   );
 }

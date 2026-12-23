@@ -5,11 +5,9 @@ import {
   type InteractiveLiquidTextMorphHandle,
 } from '../../components/ui/liquid-text-morph';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveLiquidTextMorphDemo({ theme }: DemoProps) {
+export default function InteractiveLiquidTextMorphDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -35,19 +33,17 @@ export default function InteractiveLiquidTextMorphDemo({ theme }: DemoProps) {
             width: '100%',
             maxWidth: '680px',
             margin: '0 auto',
-            padding: '2.5rem 1rem',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            minHeight: '280px',
           }}
         >
           <InteractiveLiquidTextMorph
             ref={morphRef}
             variant={variant}
             morphDuration={morphDuration}
-            soundEnabled={soundEnabled}
+            soundEnabled={!thumbnail && soundEnabled}
           />
 
           <div className="modui-stage-caption" style={{ marginTop: '1.5rem' }}>
@@ -58,7 +54,7 @@ export default function InteractiveLiquidTextMorphDemo({ theme }: DemoProps) {
         </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Color Variant</label>
           <select
@@ -109,7 +105,7 @@ export default function InteractiveLiquidTextMorphDemo({ theme }: DemoProps) {
             </label>
           </div>
         </div>
-      </div>
+      </div>}
     </>
   );
 }

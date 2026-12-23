@@ -2,11 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { FilmstripGallery } from '../../components/ui/filmstrip';
 import type { FilmstripVariant } from '../../components/ui/filmstrip';
 
-export interface DemoProps {
-  theme?: 'light' | 'dark';
-}
+export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function FilmstripGalleryDemo({ theme }: DemoProps) {
+export default function FilmstripGalleryDemo({ theme, thumbnail = false }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   const [filmstripVariant, setFilmstripVariant] = useState<FilmstripVariant>(() => isDark ? 'cinema-dark' : 'studio-light');
@@ -23,12 +21,12 @@ export default function FilmstripGalleryDemo({ theme }: DemoProps) {
   return (
     <>
       <div className="modui-canvas-stage">
-        <div style={{ width: '100%', maxWidth: '1080px', margin: '0 auto', padding: '1.25rem 0', display: 'flex', flexDirection: 'column' }}>
+        <div style={{ width: '100%', maxWidth: '1080px', margin: '0 auto', display: 'flex', flexDirection: 'column' }}>
                         <FilmstripGallery
                           variant={filmstripVariant}
                           showSprockets={filmstripSprockets}
                           showFrameNumbers={filmstripFrameNumbers}
-                          soundEnabled={filmstripSound}
+                          soundEnabled={!thumbnail && filmstripSound}
                           enableLightbox={filmstripLightbox}
                           onFrameSelect={(item) => setFilmstripActiveFrame(item.title)}
                         />
@@ -41,7 +39,7 @@ export default function FilmstripGalleryDemo({ theme }: DemoProps) {
                       </div>
       </div>
 
-      <div className="modui-controls-panel">
+      {!thumbnail && <div className="modui-controls-panel">
                     <div className="modui-control-group">
                       <label className="modui-control-label">Emulsion & Atmosphere Finish</label>
                       <select
@@ -100,7 +98,7 @@ export default function FilmstripGalleryDemo({ theme }: DemoProps) {
                         </label>
                       </div>
                     </div>
-                  </div>
+                  </div>}
     </>
   );
 }

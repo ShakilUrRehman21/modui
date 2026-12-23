@@ -12,7 +12,6 @@
   z-index: 900;
   display: flex;
   justify-content: center;
-  padding: 0 1.25rem;
   pointer-events: none;
   animation: modui-nav-drop 800ms var(--ease-out-expo) both;
 }
@@ -24,8 +23,9 @@
 
 .modui-navbar-pill {
   pointer-events: auto;
-  width: 100%;
-  max-width: 1180px;
+  /* Keep the logo and last action on the page edges, with the pill outside them. */
+  --nav-inset: min(12px, 2.5vw);
+  width: calc(var(--site-width) + 2 * var(--nav-inset));
   height: var(--nav-height);
   background: transparent;
   border: 1px solid transparent;
@@ -33,9 +33,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 0.5rem 0 1.1rem;
+  padding-inline: calc(var(--nav-inset) - 1px);
   transition:
-    max-width 600ms var(--ease-out-expo),
     height 600ms var(--ease-out-expo),
     background-color 400ms ease,
     border-color 400ms ease,
@@ -44,7 +43,6 @@
 }
 
 .modui-navbar-wrapper.is-scrolled .modui-navbar-pill {
-  max-width: 1000px;
   height: 52px;
   background: var(--bg-navbar);
   border-color: var(--border-default);
@@ -311,8 +309,9 @@
 .modui-mobile-drawer {
   position: fixed;
   top: 80px;
-  left: 1rem;
-  right: 1rem;
+  inset-inline: 0;
+  width: var(--site-width);
+  margin-inline: auto;
   max-height: calc(100vh - 96px);
   overflow-y: auto;
   background: var(--bg-surface);
@@ -398,6 +397,13 @@
 }
 
 /* Responsive */
+@media (min-width: 901px) and (max-width: 1050px) {
+  .modui-nav-link { padding-inline: 0.55rem; }
+  .modui-github-btn { padding-inline: 0.45rem; }
+  .modui-search-kbd { display: none; }
+  .modui-search-btn { padding-inline: 0.65rem; }
+}
+
 @media (max-width: 900px) {
   .modui-nav-center,
   .modui-search-btn,
@@ -417,8 +423,8 @@
 }
 
 @media (max-width: 640px) {
-  .modui-navbar-wrapper { top: 10px; padding: 0 0.75rem; }
-  .modui-navbar-pill { height: 52px; padding: 0 0.4rem 0 1rem; }
+  .modui-navbar-wrapper { top: 10px; }
+  .modui-navbar-pill { height: 52px; }
   .modui-navbar-wrapper.is-scrolled .modui-navbar-pill { height: 52px; }
-  .modui-mobile-drawer { top: 72px; left: 0.75rem; right: 0.75rem; }
+  .modui-mobile-drawer { top: 72px; }
 }

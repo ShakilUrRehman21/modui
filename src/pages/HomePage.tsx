@@ -1,37 +1,52 @@
-import React from 'react';
-import {
-  HeroSection,
-  ComponentMarquee,
-  FeaturedSection,
-  StackedCardsSection,
-  SandboxSection,
-} from '../components/home';
+import { useState } from 'react';
+import { ArrowRight, ArrowUpRight, Box, CircleDot, LayoutTemplate, MousePointerClick, Type } from 'lucide-react';
+import { COMPONENT_REGISTRY, COMPONENT_CATEGORIES } from '../registry/components';
+import { PreviewCard } from './PreviewCard';
+import SandboxSection from '../components/home/SandboxSection';
+import { MotionStudy } from '../components/home/MotionStudy';
 import './HomePage.css';
 
-interface HomePageProps {
-  onNavigate: (path: string) => void;
-  theme?: 'light' | 'dark';
+interface Props { onNavigate:(path:string)=>void; theme?:'light'|'dark' }
+const featured = ['reel-tape-deck','aperture-iris-lens','flip-clock-countdown',
+  'perspective-text-ribbon','tactile-color-palette-picker','interactive-popout-folder']
+  .flatMap(slug => COMPONENT_REGISTRY.filter(item => item.slug === slug));
+const latest = [...COMPONENT_REGISTRY]
+  .sort((a,b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''))
+  .slice(0,6);
+const icons = [MousePointerClick, CircleDot, Type, Box, LayoutTemplate];
+
+export function HomePage({onNavigate,theme}:Props) {
+  const [recent, setRecent] = useState(false);
+  return <div className="landing">
+    <MotionStudy onNavigate={onNavigate} theme={theme}/>
+
+    <section className="frame selection" aria-label="Component showcase">
+      <div className="line-title">
+        <h2>In the spotlight</h2>
+        <div className="selection-tabs">
+          <button aria-pressed={!recent} onClick={()=>setRecent(false)}>Featured</button>
+          <button aria-pressed={recent} onClick={()=>setRecent(true)}>Latest</button>
+        </div>
+        <a href="/components">View all {COMPONENT_REGISTRY.length} <ArrowRight size={16}/></a>
+      </div>
+      <div className="samples">{(recent ? latest : featured).map((comp,i)=>
+        <PreviewCard key={comp.slug} comp={comp} theme={theme} priority={i<3} onNavigate={onNavigate}/>)}
+      </div>
+    </section>
+
+    <section className="frame directory">
+      <div>
+        <h2>Explore by category</h2>
+        <p>From a single button to a full-screen WebGL hero.</p>
+      </div>
+      <div className="category-index">{COMPONENT_CATEGORIES.map((category,index)=>{
+        const count = COMPONENT_REGISTRY.filter(item=>item.category===category).length;
+        const Icon = icons[index] ?? Box;
+        return count>0 && <a key={category} href={'/components?category='+encodeURIComponent(category)}>
+          <span><Icon size={21}/></span>{category}<small>{String(count).padStart(2,'0')}</small><ArrowUpRight size={20}/></a>;
+      })}</div>
+    </section>
+    <SandboxSection onNavigate={onNavigate}/>
+  </div>;
 }
-
-export const HomePage: React.FC<HomePageProps> = ({ onNavigate, theme }) => {
-  return (
-    <div className="modui-home">
-      {/* 1. Creative Playground Hero Section */}
-      <HeroSection onNavigate={onNavigate} />
-
-      {/* 2. Endless index of every component */}
-      <ComponentMarquee onNavigate={onNavigate} />
-
-      {/* 3. Featured 3-Card Showcase Grid */}
-      <FeaturedSection onNavigate={onNavigate} theme={theme} />
-
-      {/* 4. Architectural Spec Sheet (Sticky Stacked Cards on Scroll) */}
-      <StackedCardsSection onNavigate={onNavigate} />
-
-      {/* 5. Developer Architectural Sandbox & Code Terminal */}
-      <SandboxSection onNavigate={onNavigate} />
-    </div>
-  );
-};
-
 export default HomePage;
