@@ -1,0 +1,181 @@
+/* ==========================================================================
+   InteractiveWebGLKaleidoPrismHero — 6-Fold Optical Kaleidoscope Hero
+   Pure standard CSS custom properties; zero Tailwind utility classes.
+   ========================================================================== */
+
+.webgl-kaleido-prism-hero {
+  --wkp-bg: #05060e;
+  --wkp-border: rgba(255, 255, 255, 0.1);
+  --wkp-accent: #6c8aff;
+  --wkp-text: #f5f6fa;
+  --wkp-sub: rgba(226, 232, 240, 0.78);
+  --wkp-kicker-bg: rgba(255, 255, 255, 0.08);
+  --wkp-kicker-border: rgba(255, 255, 255, 0.16);
+  --wkp-cta-bg: #f5f6fa;
+  --wkp-cta-text: #05060e;
+
+  position: relative;
+  width: 100%;
+  height: 360px;
+  border-radius: 14px;
+  border: 1px solid var(--wkp-border);
+  background: var(--wkp-bg);
+  overflow: hidden;
+  user-select: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.wkp-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  outline: none;
+}
+
+.webgl-kaleido-prism-hero:has(.wkp-stage:focus-visible) {
+  border-color: var(--wkp-accent);
+  box-shadow: 0 0 0 3px rgba(108, 138, 255, 0.28);
+}
+
+.wkp--compact {
+  height: 100%;
+  border: none;
+  border-radius: 0;
+}
+
+.wkp--emerald-facet {
+  --wkp-bg: #04090a;
+  --wkp-accent: #2ee0ad;
+}
+
+.wkp--ultraviolet-cut {
+  --wkp-bg: #08040e;
+  --wkp-accent: #b85cff;
+}
+
+.wkp--porcelain-prism {
+  --wkp-bg: #f2f4fa;
+  --wkp-border: rgba(15, 23, 42, 0.12);
+  --wkp-accent: #2563eb;
+  --wkp-text: #0f172a;
+  --wkp-sub: #475569;
+  --wkp-kicker-bg: rgba(255, 255, 255, 0.72);
+  --wkp-kicker-border: rgba(15, 23, 42, 0.14);
+  --wkp-cta-bg: #0f172a;
+  --wkp-cta-text: #ffffff;
+}
+
+.wkp-stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.wkp-fallback-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(108, 138, 255, 0.28), transparent 65%),
+    var(--wkp-bg);
+  pointer-events: none;
+}
+
+.wkp-overlay {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px 24px;
+  pointer-events: none;
+}
+
+.wkp--compact .wkp-overlay {
+  padding: 14px;
+}
+
+.wkp-kicker {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--wkp-kicker-bg);
+  border: 1px solid var(--wkp-kicker-border);
+  color: var(--wkp-text);
+  backdrop-filter: blur(8px);
+  margin-bottom: 14px;
+}
+
+.wkp--compact .wkp-kicker {
+  font-size: 9.5px;
+  padding: 3px 8px;
+  margin-bottom: 8px;
+}
+
+.wkp-title {
+  margin: 0;
+  font-size: clamp(24px, 3.8vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  max-width: 620px;
+  color: var(--wkp-text);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+.wkp--porcelain-prism .wkp-title {
+  text-shadow: none;
+}
+
+.wkp--compact .wkp-title {
+  font-size: 16px;
+  max-width: 240px;
+}
+
+.wkp-sub {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--wkp-sub);
+  max-width: 460px;
+}
+
+.wkp--compact .wkp-sub {
+  display: none;
+}
+
+.wkp-cta {
+  pointer-events: auto;
+  margin-top: 18px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: none;
+  background: var(--wkp-cta-bg);
+  color: var(--wkp-cta-text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.wkp-cta:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.wkp--compact .wkp-cta {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .webgl-kaleido-prism-hero,
+  .wkp-cta {
+    transition: none;
+  }
+}

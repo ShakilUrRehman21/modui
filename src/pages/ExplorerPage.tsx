@@ -67,6 +67,7 @@ import { InteractiveCurvedCurtainPreloader } from '../components/ui/curved-curta
 import { InteractiveWebGLFaultyTerminal } from '../components/ui/webgl-faulty-terminal';
 import { InteractiveWebGLThermalFlowHero } from '../components/ui/webgl-thermal-flow-hero';
 import { InteractiveWebGLOpticalCausticsHero } from '../components/ui/webgl-optical-caustics-hero';
+import { InteractiveWebGLKaleidoPrismHero } from '../components/ui/webgl-kaleido-prism-hero';
 import { trackPreviewOpen } from '../lib/analytics';
 import './ExplorerPage.css';
 
@@ -1417,6 +1418,16 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({
                         compact={true}
                         soundEnabled={false}
                         variant={isDark ? 'ocean-caustics' : 'porcelain-caustics'}
+                      />
+                    </div>
+                  )}
+
+                  {comp.slug === 'webgl-kaleido-prism-hero' && (
+                    <div className="modui-card-preview-surface modui-card-preview-surface--bleed">
+                      <InteractiveWebGLKaleidoPrismHero
+                        compact={true}
+                        soundEnabled={false}
+                        variant={isDark ? 'prism-cobalt' : 'porcelain-prism'}
                       />
                     </div>
                   )}
