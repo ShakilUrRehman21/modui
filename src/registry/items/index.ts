@@ -67,7 +67,6 @@ import { webglFaultyTerminalItem } from './webgl-faulty-terminal';
 import { webglThermalFlowHeroItem } from './webgl-thermal-flow-hero';
 import { webglOpticalCausticsHeroItem } from './webgl-optical-caustics-hero';
 import { webglKaleidoPrismHeroItem } from './webgl-kaleido-prism-hero';
-import { webglLightfallHeroItem } from './webgl-lightfall-hero';
 
 export const allRegistryItems: ComponentRegistryItem[] = [
   animatedButtonItem,
@@ -138,5 +137,4 @@ export const allRegistryItems: ComponentRegistryItem[] = [
   webglThermalFlowHeroItem,
   webglOpticalCausticsHeroItem,
   webglKaleidoPrismHeroItem,
-  webglLightfallHeroItem,
 ];
