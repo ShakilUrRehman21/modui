@@ -7,8 +7,6 @@
   --wlf-kicker-border: rgba(255, 255, 255, 0.16);
   --wlf-cta-bg: rgba(255, 255, 255, 0.94);
   --wlf-cta-text: #090a0e;
-  --wlf-fallback-1: rgba(96, 165, 250, 0.35);
-  --wlf-fallback-2: rgba(129, 140, 248, 0.24);
 
   position: relative;
   width: 100%;
@@ -31,19 +29,15 @@
 .modui-wlf--emerald-lightfall {
   --wlf-bg: #040b09;
   --wlf-accent: #34d399;
-  --wlf-fallback-1: rgba(52, 211, 153, 0.32);
-  --wlf-fallback-2: rgba(45, 212, 191, 0.22);
 }
 
 .modui-wlf--amber-lightfall {
   --wlf-bg: #0d0704;
   --wlf-accent: #fbbf24;
-  --wlf-fallback-1: rgba(251, 191, 36, 0.32);
-  --wlf-fallback-2: rgba(244, 114, 182, 0.22);
 }
 
 .modui-wlf--porcelain-lightfall {
-  --wlf-bg: #f8fafc;
+  --wlf-bg: #ffffff;
   --wlf-accent: #2563eb;
   --wlf-text: #0f172a;
   --wlf-sub: #475569;
@@ -51,31 +45,14 @@
   --wlf-kicker-border: rgba(37, 99, 235, 0.22);
   --wlf-cta-bg: #0f172a;
   --wlf-cta-text: #ffffff;
-  --wlf-fallback-1: rgba(147, 197, 253, 0.55);
-  --wlf-fallback-2: rgba(196, 181, 253, 0.45);
 }
 
-.modui-wlf-stage {
+.modui-wlf-canvas {
   position: absolute;
   inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
-}
-
-.modui-wlf-stage canvas {
-  display: block;
-  width: 100% !important;
-  height: 100% !important;
-}
-
-.modui-wlf-fallback {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 70% 45% at 50% 0%, var(--wlf-fallback-1), transparent 70%),
-    radial-gradient(ellipse 55% 40% at 50% 35%, var(--wlf-fallback-2), transparent 65%),
-    var(--wlf-bg);
-  pointer-events: none;
 }
 
 .modui-wlf-overlay {
