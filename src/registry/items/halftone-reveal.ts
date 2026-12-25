@@ -34,7 +34,7 @@ export function PrintReveal() {
     <InteractiveHalftoneReveal
       mode="duotone"
       shape="dot"
-      cellSize={7}
+      cellSize={4}
       angle={45}
       inkColor="#120f17"
       accentColor="#ff4f2a"
@@ -49,14 +49,8 @@ export function PrintReveal() {
     {
       name: 'src',
       type: 'string',
-      defaultValue: 'Default studio portrait URL',
-      description: 'CORS-enabled image URL to print as a halftone screen.',
-    },
-    {
-      name: 'fit',
-      type: "'cover' | 'contain'",
-      defaultValue: "'cover'",
-      description: 'Image scaling mode inside the container.',
+      defaultValue: "'/halftone-portrait.png'",
+      description: 'Image URL (supports transparent PNGs) to print as a halftone screen.',
     },
     {
       name: 'mode',
@@ -73,7 +67,7 @@ export function PrintReveal() {
     {
       name: 'cellSize',
       type: 'number',
-      defaultValue: '7',
+      defaultValue: '4',
       description: 'Halftone screen grid cell size in CSS pixels.',
     },
     {

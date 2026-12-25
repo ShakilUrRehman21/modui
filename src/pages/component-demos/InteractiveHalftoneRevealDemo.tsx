@@ -19,7 +19,7 @@ export default function InteractiveHalftoneRevealDemo({
 
   const [mode, setMode] = useState<HalftoneMode>('mono');
   const [shape, setShape] = useState<HalftoneShape>('dot');
-  const [cellSize, setCellSize] = useState<number>(7);
+  const [cellSize, setCellSize] = useState<number>(4);
   const [angle, setAngle] = useState<number>(45);
   const [dotScale, setDotScale] = useState<number>(1);
   const [roughness, setRoughness] = useState<number>(0);

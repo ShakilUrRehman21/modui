@@ -18,11 +18,9 @@ export type HalftoneShape =
   | 'diamond'
   | 'line'
   | 'cross';
-export type HalftoneFit = 'cover' | 'contain';
 
 export interface InteractiveHalftoneRevealProps {
   src?: string;
-  fit?: HalftoneFit;
   mode?: HalftoneMode;
   shape?: HalftoneShape;
   cellSize?: number;
@@ -50,8 +48,7 @@ export interface InteractiveHalftoneRevealHandle {
   triggerBurst: () => void;
 }
 
-const DEFAULT_IMAGE =
-  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85';
+const DEFAULT_IMAGE = '/halftone-portrait.png';
 
 const SHAPE_INDEX: Record<HalftoneShape, number> = {
   dot: 0,
@@ -61,6 +58,18 @@ const SHAPE_INDEX: Record<HalftoneShape, number> = {
   line: 4,
   cross: 5,
 };
+
+function setHexColorSrgb(target: THREE.Color, hex: string) {
+  const clean = hex.replace('#', '');
+  if (clean.length === 6) {
+    const r = parseInt(clean.slice(0, 2), 16) / 255;
+    const g = parseInt(clean.slice(2, 4), 16) / 255;
+    const b = parseInt(clean.slice(4, 6), 16) / 255;
+    target.setRGB(r, g, b);
+  } else {
+    target.set(hex);
+  }
+}
 
 const MODE_INDEX: Record<HalftoneMode, number> = {
   mono: 0,
@@ -74,44 +83,45 @@ function createFallbackPortraitTexture(): THREE.CanvasTexture {
   canvas.height = 768;
   const ctx = canvas.getContext('2d');
   if (ctx) {
-    // Rich high-contrast editorial studio composition for crisp halftone dots
-    const bg = ctx.createLinearGradient(0, 0, 768, 768);
-    bg.addColorStop(0, '#f8fafc');
-    bg.addColorStop(0.55, '#cbd5e1');
-    bg.addColorStop(1, '#334155');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, 768, 768);
+    // Transparent background (zero box edges)
+    ctx.clearRect(0, 0, 768, 768);
 
-    // Sculptural sunlit sphere
-    const orb = ctx.createRadialGradient(290, 260, 24, 384, 360, 260);
+    // Sculptural 3D-lit sphere cutout
+    const orb = ctx.createRadialGradient(295, 255, 20, 384, 370, 260);
     orb.addColorStop(0, '#ffffff');
-    orb.addColorStop(0.32, '#e2e8f0');
-    orb.addColorStop(0.68, '#475569');
+    orb.addColorStop(0.28, '#e2e8f0');
+    orb.addColorStop(0.66, '#475569');
     orb.addColorStop(1, '#09090b');
     ctx.fillStyle = orb;
     ctx.beginPath();
-    ctx.arc(384, 360, 230, 0, Math.PI * 2);
+    ctx.arc(384, 370, 225, 0, Math.PI * 2);
     ctx.fill();
 
-    // Accent geometric ribbons
-    const accent = ctx.createLinearGradient(140, 560, 620, 200);
+    // Sweeping studio accent ribbon
+    const accent = ctx.createLinearGradient(140, 560, 620, 180);
     accent.addColorStop(0, '#ff4f2a');
     accent.addColorStop(0.5, '#f59e0b');
     accent.addColorStop(1, '#2563eb');
     ctx.strokeStyle = accent;
-    ctx.lineWidth = 42;
+    ctx.lineWidth = 44;
+    ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.arc(384, 360, 285, -Math.PI * 0.15, Math.PI * 0.85);
+    ctx.arc(384, 370, 285, -Math.PI * 0.22, Math.PI * 0.78);
     ctx.stroke();
 
-    // Subtle crisp typography mark
-    ctx.fillStyle = '#0f172a';
-    ctx.font = '700 84px system-ui, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('MODUI', 384, 675);
+    // Floating highlight rim arc
+    ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+    ctx.lineWidth = 14;
+    ctx.beginPath();
+    ctx.arc(384, 370, 285, Math.PI * 1.05, Math.PI * 1.55);
+    ctx.stroke();
   }
   const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.generateMipmaps = false;
+  tex.minFilter = THREE.LinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.wrapS = THREE.ClampToEdgeWrapping;
+  tex.wrapT = THREE.ClampToEdgeWrapping;
   tex.needsUpdate = true;
   return tex;
 }
@@ -124,7 +134,7 @@ const VERTEX_SHADER = /* glsl */ `
   }
 `;
 
-// Original ModUI GLSL Halftone Print & Cursor Reveal shader
+// Original ModUI GLSL ES 1.00 Halftone Print & Cursor Reveal shader
 const FRAGMENT_SHADER = /* glsl */ `
   precision highp float;
 
@@ -133,7 +143,6 @@ const FRAGMENT_SHADER = /* glsl */ `
   uniform sampler2D uTexture;
   uniform vec2 uResolution;
   uniform vec2 uImageSize;
-  uniform float uFitContain;
   uniform float uCellSize;
   uniform float uAngleRad;
   uniform float uDotScale;
@@ -145,8 +154,8 @@ const FRAGMENT_SHADER = /* glsl */ `
   uniform vec3 uInkColor;
   uniform vec3 uAccentColor;
   uniform vec3 uPaperColor;
-  uniform int uMode;
-  uniform int uShape;
+  uniform float uMode;
+  uniform float uShape;
   uniform vec2 uPointer;
   uniform float uPointerActive;
   uniform float uRevealRadius;
@@ -163,20 +172,15 @@ const FRAGMENT_SHADER = /* glsl */ `
   vec2 computeMediaUv(vec2 uv) {
     float canvasAspect = uResolution.x / max(uResolution.y, 1.0);
     float imgAspect = uImageSize.x / max(uImageSize.y, 1.0);
-    vec2 scale = vec2(1.0);
+    vec2 scale = vec2(1.0, 1.0);
 
-    if (uFitContain > 0.5) {
-      if (canvasAspect > imgAspect) scale.x = canvasAspect / imgAspect;
-      else scale.y = imgAspect / canvasAspect;
-    } else {
-      if (canvasAspect > imgAspect) scale.y = imgAspect / canvasAspect;
-      else scale.x = canvasAspect / imgAspect;
-    }
+    if (canvasAspect > imgAspect) scale.x = canvasAspect / imgAspect;
+    else scale.y = imgAspect / canvasAspect;
 
     return (uv - 0.5) * scale + 0.5;
   }
 
-  float luminance(vec3 c) {
+  float calcLuma(vec3 c) {
     return dot(c, vec3(0.299, 0.587, 0.114));
   }
 
@@ -199,24 +203,18 @@ const FRAGMENT_SHADER = /* glsl */ `
     float roughOffset = (jitter - 0.5) * 0.14 * uRoughness;
 
     float d = 1.0;
-    if (uShape == 0) {
-      // Dot
+    if (uShape < 0.5) {
       d = length(p) - (r + roughOffset);
-    } else if (uShape == 1) {
-      // Ellipse
+    } else if (uShape < 1.5) {
       d = length(p * vec2(0.82, 1.24)) - (r + roughOffset);
-    } else if (uShape == 2) {
-      // Square
+    } else if (uShape < 2.5) {
       vec2 q = abs(p) - vec2(r * 0.92 + roughOffset);
       d = max(q.x, q.y);
-    } else if (uShape == 3) {
-      // Diamond
+    } else if (uShape < 3.5) {
       d = (abs(p.x) + abs(p.y)) * 0.72 - (r + roughOffset);
-    } else if (uShape == 4) {
-      // Line
+    } else if (uShape < 4.5) {
       d = abs(p.y) - (r * 0.85 + roughOffset);
     } else {
-      // Cross
       float arm = r * 0.95 + roughOffset;
       float thick = r * 0.34;
       float h = max(abs(p.x) - arm, abs(p.y) - thick);
@@ -227,37 +225,42 @@ const FRAGMENT_SHADER = /* glsl */ `
     return 1.0 - smoothstep(-aa, aa, d);
   }
 
-  float sampleScreen(vec2 fragPx, float angle, vec2 offsetPx, out vec3 sampledRgb) {
+  vec4 sampleScreen(vec2 fragPx, float angle, vec2 offsetPx) {
+    float cell = max(uCellSize, 3.0);
     vec2 shifted = fragPx + offsetPx;
     mat2 R = rot2d(angle);
     mat2 Rinv = rot2d(-angle);
-    vec2 grid = R * shifted / max(uCellSize, 2.0);
+    vec2 grid = (R * shifted) / cell;
     vec2 cellIdx = floor(grid);
     vec2 local = fract(grid);
 
-    vec2 cellCenterPx = Rinv * ((cellIdx + 0.5) * max(uCellSize, 2.0));
-    vec2 cellMediaUv = computeMediaUv(cellCenterPx / uResolution);
-    vec2 clampedUv = clamp(cellMediaUv, 0.0, 1.0);
-    sampledRgb = gradeColor(texture2D(uTexture, clampedUv).rgb);
+    vec2 cellCenterPx = Rinv * ((cellIdx + 0.5) * cell);
+    vec2 cellMediaUv = clamp(computeMediaUv(cellCenterPx / max(uResolution, vec2(1.0))), 0.0, 1.0);
+    vec4 texel = texture2D(uTexture, cellMediaUv);
+    float whiteCut = 1.0 - smoothstep(0.94, 0.99, min(texel.r, min(texel.g, texel.b)));
+    float alpha = texel.a * whiteCut;
+    vec3 sampledRgb = gradeColor(texel.rgb);
 
-    float inkDensity = 1.0 - luminance(sampledRgb);
-    float aa = max(1.1 / max(uCellSize, 2.0), 0.025);
+    float inkDensity = (1.0 - calcLuma(sampledRgb)) * alpha;
+    float aa = max(1.1 / cell, 0.025);
     float jitter = hash21(cellIdx + floor(local * 5.0) * 0.13);
+    float mask = shapeMask(local, sqrt(max(inkDensity, 0.0)), aa, jitter) * alpha;
 
-    return shapeMask(local, sqrt(max(inkDensity, 0.0)), aa, jitter);
+    return vec4(sampledRgb, mask);
   }
 
   void main() {
     vec2 fragPx = vUv * uResolution;
     vec2 mediaUv = computeMediaUv(vUv);
-    bool insideImg = mediaUv.x >= 0.0 && mediaUv.x <= 1.0 && mediaUv.y >= 0.0 && mediaUv.y <= 1.0;
 
-    if (!insideImg) {
+    if (mediaUv.x < 0.0 || mediaUv.x > 1.0 || mediaUv.y < 0.0 || mediaUv.y > 1.0) {
       gl_FragColor = vec4(uPaperColor, 1.0);
       return;
     }
 
-    vec3 photoColor = texture2D(uTexture, mediaUv).rgb;
+    vec4 photoTexel = texture2D(uTexture, mediaUv);
+    float photoWhiteCut = 1.0 - smoothstep(0.94, 0.99, min(photoTexel.r, min(photoTexel.g, photoTexel.b)));
+    vec3 photoColor = mix(uPaperColor, photoTexel.rgb, photoTexel.a * photoWhiteCut);
     float aspect = uResolution.x / max(uResolution.y, 1.0);
 
     // Cursor reveal mask
@@ -265,14 +268,14 @@ const FRAGMENT_SHADER = /* glsl */ `
     float distPtr = length(toPtr);
     float hoverReveal = smoothstep(uRevealRadius, uRevealRadius * 0.22, distPtr) * uPointerActive;
 
-    // Click burst rippling ring
+    // Click burst rippling ring (no negative-base pow)
     float burstReveal = 0.0;
     if (uBurstTime > 0.0 && uBurstTime < 1.6) {
       vec2 toBurst = (vUv - uBurstCenter) * vec2(aspect, 1.0);
       float bd = length(toBurst);
       float ringPos = uBurstTime * 0.72;
-      float ringWidth = 0.14;
-      float ring = exp(-pow((bd - ringPos) / ringWidth, 2.0));
+      float dRing = (bd - ringPos) / 0.14;
+      float ring = exp(-dRing * dRing);
       burstReveal = ring * (1.0 - uBurstTime / 1.6) * 0.92;
     }
 
@@ -284,34 +287,26 @@ const FRAGMENT_SHADER = /* glsl */ `
     vec3 printCol = uPaperColor;
     vec2 misOffset = vec2(uMisreg * uCellSize * 0.65, -uMisreg * uCellSize * 0.4);
 
-    if (uMode == 0) {
-      // Mono ink on paper
-      vec3 sRgb;
-      float m = sampleScreen(fragPx, uAngleRad, vec2(0.0), sRgb) * introMask;
-      printCol = mix(uPaperColor, uInkColor, m);
-    } else if (uMode == 1) {
-      // Duotone: primary ink + angled accent ink plate
-      vec3 rgbA;
-      vec3 rgbB;
-      float mA = sampleScreen(fragPx, uAngleRad, -misOffset * 0.5, rgbA) * introMask;
-      float mB = sampleScreen(fragPx, uAngleRad + 0.5236, misOffset * 0.5, rgbB) * introMask;
-
-      float warmBias = clamp((rgbB.r - rgbB.b) * 1.4 + 0.45, 0.0, 1.0);
-      printCol = mix(uPaperColor, uAccentColor, mB * warmBias * 0.92);
-      printCol = mix(printCol, uInkColor, mA * 0.94);
+    if (uMode < 0.5) {
+      vec4 s = sampleScreen(fragPx, uAngleRad, vec2(0.0));
+      printCol = mix(uPaperColor, uInkColor, s.a * introMask);
+    } else if (uMode < 1.5) {
+      vec4 sA = sampleScreen(fragPx, uAngleRad, -misOffset * 0.5);
+      vec4 sB = sampleScreen(fragPx, uAngleRad + 0.5236, misOffset * 0.5);
+      float warmBias = clamp((sB.r - sB.b) * 1.4 + 0.45, 0.0, 1.0);
+      printCol = mix(uPaperColor, uAccentColor, sB.a * introMask * warmBias * 0.92);
+      printCol = mix(printCol, uInkColor, sA.a * introMask * 0.94);
     } else {
-      // Full color halftone (offset RGB plates for press look)
-      vec3 rgbC;
-      vec3 rgbM;
-      vec3 rgbY;
-      float mR = sampleScreen(fragPx, uAngleRad, -misOffset, rgbC) * introMask;
-      float mG = sampleScreen(fragPx, uAngleRad + 0.2618, vec2(0.0), rgbM) * introMask;
-      float mB = sampleScreen(fragPx, uAngleRad + 0.7854, misOffset, rgbY) * introMask;
-
+      vec4 sR = sampleScreen(fragPx, uAngleRad, -misOffset);
+      vec4 sG = sampleScreen(fragPx, uAngleRad + 0.2618, vec2(0.0));
+      vec4 sB = sampleScreen(fragPx, uAngleRad + 0.7854, misOffset);
+      float mR = sR.a * introMask;
+      float mG = sG.a * introMask;
+      float mB = sB.a * introMask;
       vec3 plateInk = vec3(
-        mix(uPaperColor.r, rgbC.r, mR),
-        mix(uPaperColor.g, rgbM.g, mG),
-        mix(uPaperColor.b, rgbY.b, mB)
+        mix(uPaperColor.r, sR.r, mR),
+        mix(uPaperColor.g, sG.g, mG),
+        mix(uPaperColor.b, sB.b, mB)
       );
       float avgMask = max(mR, max(mG, mB));
       printCol = mix(uPaperColor, plateInk, avgMask);
@@ -364,10 +359,9 @@ export const InteractiveHalftoneReveal = forwardRef<
 >(function InteractiveHalftoneReveal(
   {
     src = DEFAULT_IMAGE,
-    fit = 'cover',
     mode = 'mono',
     shape = 'dot',
-    cellSize = 7,
+    cellSize = 4,
     angle = 45,
     dotScale = 1,
     inkColor = '#120f17',
@@ -399,7 +393,6 @@ export const InteractiveHalftoneReveal = forwardRef<
   const burstRef = useRef({ time: -1, x: 0.5, y: 0.5 });
 
   const configRef = useRef({
-    fit,
     mode,
     shape,
     cellSize,
@@ -417,7 +410,6 @@ export const InteractiveHalftoneReveal = forwardRef<
     wander,
   });
   configRef.current = {
-    fit,
     mode,
     shape,
     cellSize,
@@ -473,7 +465,7 @@ export const InteractiveHalftoneReveal = forwardRef<
     try {
       renderer = new THREE.WebGLRenderer({
         antialias: true,
-        alpha: false,
+        alpha: true,
         powerPreference: 'high-performance',
       });
     } catch {
@@ -503,7 +495,6 @@ export const InteractiveHalftoneReveal = forwardRef<
         uTexture: { value: activeTex },
         uResolution: { value: new THREE.Vector2(width, height) },
         uImageSize: { value: new THREE.Vector2(768, 768) },
-        uFitContain: { value: fit === 'contain' ? 1 : 0 },
         uCellSize: { value: cellSize * Math.min(window.devicePixelRatio || 1, 2) },
         uAngleRad: { value: (angle * Math.PI) / 180 },
         uDotScale: { value: dotScale },
@@ -530,26 +521,30 @@ export const InteractiveHalftoneReveal = forwardRef<
     scene.add(mesh);
 
     // Load real CORS-friendly image when provided
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = () => {
-      if (disposed) return;
-      const loadedTex = new THREE.Texture(img);
-      loadedTex.colorSpace = THREE.SRGBColorSpace;
-      loadedTex.minFilter = THREE.LinearFilter;
-      loadedTex.magFilter = THREE.LinearFilter;
-      loadedTex.needsUpdate = true;
-      activeTex = loadedTex;
-      material.uniforms.uTexture.value = loadedTex;
-      material.uniforms.uImageSize.value.set(
-        img.naturalWidth || 1,
-        img.naturalHeight || 1
-      );
-    };
-    img.onerror = () => {
-      // Keep crisp built-in procedural fallback texture
-    };
-    img.src = src;
+    if (src) {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        if (disposed) return;
+        const loadedTex = new THREE.Texture(img);
+        loadedTex.generateMipmaps = false;
+        loadedTex.minFilter = THREE.LinearFilter;
+        loadedTex.magFilter = THREE.LinearFilter;
+        loadedTex.wrapS = THREE.ClampToEdgeWrapping;
+        loadedTex.wrapT = THREE.ClampToEdgeWrapping;
+        loadedTex.needsUpdate = true;
+        activeTex = loadedTex;
+        material.uniforms.uTexture.value = loadedTex;
+        material.uniforms.uImageSize.value.set(
+          img.naturalWidth || 1,
+          img.naturalHeight || 1
+        );
+      };
+      img.onerror = () => {
+        // Keep crisp built-in procedural fallback texture
+      };
+      img.src = src;
+    }
 
     const reducedMotion =
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
@@ -605,7 +600,9 @@ export const InteractiveHalftoneReveal = forwardRef<
       renderer.setPixelRatio(dpr);
       renderer.setSize(w, h, false);
       material.uniforms.uResolution.value.set(w * dpr, h * dpr);
+      renderer.render(scene, camera);
     };
+    renderer.setClearColor(0x000000, 0);
     syncSize();
 
     const ro =
@@ -647,7 +644,6 @@ export const InteractiveHalftoneReveal = forwardRef<
         pc.active += (pt.active - pc.active) * 0.1;
       }
 
-      material.uniforms.uFitContain.value = c.fit === 'contain' ? 1 : 0;
       material.uniforms.uCellSize.value = Math.max(3, c.cellSize) * dpr;
       material.uniforms.uAngleRad.value = (c.angle * Math.PI) / 180;
       material.uniforms.uDotScale.value = c.dotScale;
@@ -656,9 +652,9 @@ export const InteractiveHalftoneReveal = forwardRef<
       material.uniforms.uInvert.value = c.invert ? 1 : 0;
       material.uniforms.uRoughness.value = c.roughness;
       material.uniforms.uMisreg.value = c.misregistration;
-      material.uniforms.uInkColor.value.set(c.inkColor);
-      material.uniforms.uAccentColor.value.set(c.accentColor);
-      material.uniforms.uPaperColor.value.set(c.paperColor);
+      setHexColorSrgb(material.uniforms.uInkColor.value, c.inkColor);
+      setHexColorSrgb(material.uniforms.uAccentColor.value, c.accentColor);
+      setHexColorSrgb(material.uniforms.uPaperColor.value, c.paperColor);
       material.uniforms.uMode.value = MODE_INDEX[c.mode];
       material.uniforms.uShape.value = SHAPE_INDEX[c.shape];
       material.uniforms.uPointer.value.set(pc.x, pc.y);
