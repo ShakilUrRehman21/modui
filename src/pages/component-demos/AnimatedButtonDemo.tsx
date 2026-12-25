@@ -23,26 +23,36 @@ export default function AnimatedButtonDemo({ theme, thumbnail = false }: DemoPro
     const [btnDisabled, setBtnDisabled] = useState(false);
     const [btnText, setBtnText] = useState('Get started');
 
+  const activeVariant = VARIANTS.find((v) => v.id === btnVariant) ?? VARIANTS[0];
+
   return (
     <>
       <div className="modui-canvas-stage">
-        <div className="modui-button-gallery">
-          {VARIANTS.map(({ id, label, hint }) => (
-            <div key={id} className={`modui-button-gallery__cell ${btnVariant === id ? 'is-selected' : ''}`}>
-              <AnimatedButton
-                variant={id}
-                size={btnSize}
-                loading={btnLoading}
-                loadingText="Saving"
-                disabled={btnDisabled}
-                onClick={() => setBtnVariant(id)}
-              >
-                {btnText}
-              </AnimatedButton>
-              <span className="modui-button-gallery__name">{label}</span>
-              <span className="modui-button-gallery__hint">{hint}</span>
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '0.75rem',
+            padding: '2rem',
+          }}
+        >
+          <AnimatedButton
+            variant={activeVariant.id}
+            size={btnSize}
+            loading={btnLoading}
+            loadingText="Saving"
+            disabled={btnDisabled}
+          >
+            {btnText}
+          </AnimatedButton>
+          {!thumbnail && (
+            <div style={{ textAlign: 'center' }}>
+              <div className="modui-button-gallery__name">{activeVariant.label}</div>
+              <div className="modui-button-gallery__hint">{activeVariant.hint}</div>
             </div>
-          ))}
+          )}
         </div>
       </div>
 

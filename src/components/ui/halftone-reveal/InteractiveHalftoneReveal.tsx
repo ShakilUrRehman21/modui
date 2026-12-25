@@ -520,10 +520,12 @@ export const InteractiveHalftoneReveal = forwardRef<
     const mesh = new THREE.Mesh(geometry, material);
     scene.add(mesh);
 
-    // Load real CORS-friendly image when provided
+    // Load real image when provided (avoid setting crossOrigin on same-origin paths)
     if (src) {
       const img = new Image();
-      img.crossOrigin = 'anonymous';
+      if (src.startsWith('http://') || src.startsWith('https://')) {
+        img.crossOrigin = 'anonymous';
+      }
       img.onload = () => {
         if (disposed) return;
         const loadedTex = new THREE.Texture(img);
@@ -539,6 +541,7 @@ export const InteractiveHalftoneReveal = forwardRef<
           img.naturalWidth || 1,
           img.naturalHeight || 1
         );
+        renderer?.render(scene, camera);
       };
       img.onerror = () => {
         // Keep crisp built-in procedural fallback texture
