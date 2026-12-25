@@ -5,20 +5,21 @@ export const halftoneRevealItem: ComponentRegistryItem = {
   slug: 'halftone-reveal',
   name: 'Interactive Halftone Reveal',
   description:
-    'Canvas 2D staggered halftone dot-matrix reveal with radial, diagonal, top-down, and pointer-lens modes, plus click-to-replay and Web Audio feedback.',
+    'Real-time WebGL halftone print shader that renders any photo with rotated mono, duotone, or color ink screens and reveals the crisp full-detail image beneath your cursor and click bursts.',
   category: 'Typography & Motion',
   tags: [
     'halftone',
     'reveal',
-    'canvas',
-    'dot-grid',
-    'transition',
-    'animation',
+    'webgl',
+    'glsl',
+    'shader',
+    'print',
+    'image',
   ],
   status: 'published',
   publishedAt: '2026-12-25',
   updatedAt: '2026-12-25',
-  version: '1.0.0',
+  version: '2.0.0',
   sourceLocation:
     'src/components/ui/halftone-reveal/InteractiveHalftoneReveal.tsx',
   githubUrl:
@@ -28,14 +29,17 @@ import { InteractiveHalftoneReveal } from '@/components/ui/halftone-reveal';`,
   codeSnippet: `import React from 'react';
 import { InteractiveHalftoneReveal } from '@/components/ui/halftone-reveal';
 
-export function RevealShowcase() {
+export function PrintReveal() {
   return (
     <InteractiveHalftoneReveal
-      variant="cobalt-halftone"
-      mode="radial"
-      kicker="Halftone Matrix"
-      headline="Crisp dot-grid reveal at 60fps"
-      soundEnabled
+      mode="duotone"
+      shape="dot"
+      cellSize={7}
+      angle={45}
+      inkColor="#120f17"
+      accentColor="#ff4f2a"
+      paperColor="#ffffff"
+      wander
     />
   );
 }`,
@@ -43,44 +47,81 @@ export function RevealShowcase() {
   rawCssCode: '',
   propsDoc: [
     {
-      name: 'variant',
-      type: "'cobalt-halftone' | 'emerald-halftone' | 'amber-halftone' | 'porcelain-halftone'",
-      defaultValue: "'cobalt-halftone'",
-      description: 'Color palette for the reveal surface and halftone mask.',
+      name: 'src',
+      type: 'string',
+      defaultValue: 'Default studio portrait URL',
+      description: 'CORS-enabled image URL to print as a halftone screen.',
+    },
+    {
+      name: 'fit',
+      type: "'cover' | 'contain'",
+      defaultValue: "'cover'",
+      description: 'Image scaling mode inside the container.',
     },
     {
       name: 'mode',
-      type: "'radial' | 'diagonal' | 'top-down' | 'pointer-lens'",
-      defaultValue: "'radial'",
-      description: 'Reveal wave pattern or interactive cursor lens mode.',
+      type: "'mono' | 'duotone' | 'color'",
+      defaultValue: "'mono'",
+      description: 'Print mode: single ink, two angled ink plates, or offset RGB color.',
     },
     {
-      name: 'dotSpacing',
+      name: 'shape',
+      type: "'dot' | 'ellipse' | 'square' | 'diamond' | 'line' | 'cross'",
+      defaultValue: "'dot'",
+      description: 'Geometric SDF mark shape used for the halftone screen.',
+    },
+    {
+      name: 'cellSize',
       type: 'number',
-      defaultValue: '18',
-      description: 'Spacing in pixels between halftone grid dots.',
+      defaultValue: '7',
+      description: 'Halftone screen grid cell size in CSS pixels.',
     },
     {
-      name: 'speed',
+      name: 'angle',
+      type: 'number',
+      defaultValue: '45',
+      description: 'Rotation angle of the halftone screen in degrees.',
+    },
+    {
+      name: 'dotScale',
       type: 'number',
       defaultValue: '1',
-      description: 'Reveal wave animation speed multiplier.',
+      description: 'Multiplier for halftone mark size.',
     },
     {
-      name: 'soundEnabled',
+      name: 'roughness',
+      type: 'number',
+      defaultValue: '0',
+      description: 'Simulated ink spread edge roughness (0 to 1).',
+    },
+    {
+      name: 'misregistration',
+      type: 'number',
+      defaultValue: '0',
+      description: 'Print plate offset between ink layers (0 to 1).',
+    },
+    {
+      name: 'invert',
+      type: 'boolean',
+      defaultValue: 'false',
+      description: 'Prints a negative halftone of the image.',
+    },
+    {
+      name: 'wander',
       type: 'boolean',
       defaultValue: 'true',
-      description: 'Play synthesized Web Audio tick on replay.',
+      description: 'Gently drifts the reveal spotlight when the pointer is idle.',
     },
   ],
   accessibilityNotes: [
-    'Interactive container uses role="button" with keyboard Enter/Space replay.',
-    'Respects prefers-reduced-motion by showing the revealed state immediately.',
+    'Interactive container uses role="button" with keyboard Enter/Space burst activation.',
+    'Respects prefers-reduced-motion by disabling idle wander and intro animation.',
+    'Includes a CSS dot-grid fallback when WebGL is unavailable.',
   ],
   features: [
-    'Staggered Canvas 2D halftone dot-matrix mask with crisp HiDPI scaling',
-    '4 reveal modes: Radial, Diagonal, Top-Down, and interactive Pointer Lens',
-    '4 built-in themes including Porcelain Halftone for light mode',
-    'IntersectionObserver & visibilitychange auto-pause for 60fps efficiency',
+    '100% original Three.js + GLSL SDF halftone print engine',
+    '3 print modes (Mono, Duotone, Color) and 6 mark shapes (Dot, Ellipse, Square, Diamond, Line, Cross)',
+    'Real-time cursor reveal, idle wander spotlight, click-burst rippling ring, and center-out intro',
+    'Offline-safe built-in procedural studio texture fallback if external image fails to load',
   ],
 };

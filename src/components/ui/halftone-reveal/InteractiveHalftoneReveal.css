@@ -1,116 +1,67 @@
 .modui-hrv {
-  --hrv-bg: #09090b;
-  --hrv-surface: #111115;
-  --hrv-border: rgba(255, 255, 255, 0.1);
-  --hrv-text: #f4f4f6;
-  --hrv-sub: #a1a1aa;
-  --hrv-accent: #3b82f6;
-  --hrv-dot: #09090b;
+  --hrv-paper: #ffffff;
+  --hrv-border: rgba(15, 23, 42, 0.12);
+  --hrv-accent: #ff4f2a;
 
   position: relative;
   width: 100%;
   height: 100%;
-  min-height: 420px;
-  border-radius: 18px;
+  min-height: 440px;
+  border-radius: 16px;
   border: 1px solid var(--hrv-border);
-  background: var(--hrv-bg);
+  background: var(--hrv-paper);
   overflow: hidden;
-  cursor: pointer;
+  cursor: crosshair;
   user-select: none;
   outline: none;
   box-sizing: border-box;
+  touch-action: none;
 }
 
 .modui-hrv:focus-visible {
   box-shadow: 0 0 0 2px var(--hrv-accent);
 }
 
-.modui-hrv--emerald-halftone {
-  --hrv-accent: #10b981;
-}
-
-.modui-hrv--amber-halftone {
-  --hrv-accent: #f59e0b;
-}
-
-.modui-hrv--porcelain-halftone {
-  --hrv-bg: #f8fafc;
-  --hrv-surface: #ffffff;
-  --hrv-border: rgba(15, 23, 42, 0.1);
-  --hrv-text: #0f172a;
-  --hrv-sub: #475569;
-  --hrv-accent: #2563eb;
-  --hrv-dot: #f8fafc;
-}
-
-.modui-hrv-content {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 28px;
-  background:
-    radial-gradient(circle at 75% 25%, rgba(59, 130, 246, 0.35), transparent 55%),
-    radial-gradient(circle at 25% 75%, rgba(168, 85, 247, 0.28), transparent 55%),
-    linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #09090b 100%);
-  color: #f8fafc;
-}
-
-.modui-hrv--emerald-halftone .modui-hrv-content {
-  background:
-    radial-gradient(circle at 75% 25%, rgba(16, 185, 129, 0.38), transparent 55%),
-    radial-gradient(circle at 25% 75%, rgba(6, 182, 212, 0.28), transparent 55%),
-    linear-gradient(135deg, #022c22 0%, #0f172a 60%, #09090b 100%);
-}
-
-.modui-hrv--amber-halftone .modui-hrv-content {
-  background:
-    radial-gradient(circle at 75% 25%, rgba(245, 158, 11, 0.38), transparent 55%),
-    radial-gradient(circle at 25% 75%, rgba(244, 63, 94, 0.28), transparent 55%),
-    linear-gradient(135deg, #271204 0%, #1c1917 60%, #09090b 100%);
-}
-
-.modui-hrv--porcelain-halftone .modui-hrv-content {
-  background:
-    radial-gradient(circle at 75% 25%, rgba(59, 130, 246, 0.22), transparent 55%),
-    radial-gradient(circle at 25% 75%, rgba(139, 92, 246, 0.18), transparent 55%),
-    linear-gradient(135deg, #eff6ff 0%, #f8fafc 55%, #eef2ff 100%);
-  color: #0f172a;
-}
-
-.modui-hrv-kicker {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--hrv-accent);
-  margin-bottom: 8px;
-}
-
-.modui-hrv-title {
-  margin: 0;
-  font-size: clamp(22px, 3vw, 32px);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.15;
-  max-width: 520px;
-}
-
-.modui-hrv-sub {
-  margin: 8px 0 0;
-  font-size: 14px;
-  line-height: 1.5;
-  opacity: 0.8;
-  max-width: 440px;
-}
-
-.modui-hrv-canvas {
+.modui-hrv-stage {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+.modui-hrv-stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.modui-hrv-fallback {
+  position: absolute;
+  inset: 0;
+  background-color: var(--hrv-paper);
+  background-image: radial-gradient(rgba(18, 15, 23, 0.35) 1.5px, transparent 1.5px);
+  background-size: 8px 8px;
+}
+
+.modui-hrv-badge {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 3;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(18, 15, 23, 0.72);
+  color: #f8fafc;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
   pointer-events: none;
-  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modui-hrv {
+    cursor: default;
+  }
 }

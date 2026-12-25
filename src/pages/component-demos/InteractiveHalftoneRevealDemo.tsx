@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   InteractiveHalftoneReveal,
   type HalftoneMode,
-  type HalftoneVariant,
+  type HalftoneShape,
   type InteractiveHalftoneRevealHandle,
 } from '../../components/ui/halftone-reveal';
 
@@ -17,18 +17,29 @@ export default function InteractiveHalftoneRevealDemo({
     : typeof document !== 'undefined' &&
       document.documentElement.getAttribute('data-theme') === 'dark';
 
-  const [variant, setVariant] = useState<HalftoneVariant>(() =>
-    isDark ? 'cobalt-halftone' : 'porcelain-halftone'
-  );
-  const [mode, setMode] = useState<HalftoneMode>('radial');
-  const [dotSpacing, setDotSpacing] = useState<number>(18);
-  const [speed, setSpeed] = useState<number>(1);
+  const [mode, setMode] = useState<HalftoneMode>('mono');
+  const [shape, setShape] = useState<HalftoneShape>('dot');
+  const [cellSize, setCellSize] = useState<number>(7);
+  const [angle, setAngle] = useState<number>(45);
+  const [dotScale, setDotScale] = useState<number>(1);
+  const [roughness, setRoughness] = useState<number>(0);
+  const [misregistration, setMisregistration] = useState<number>(0);
+  const [invert, setInvert] = useState<boolean>(false);
+  const [wander, setWander] = useState<boolean>(true);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
+
+  const [paperColor, setPaperColor] = useState<string>(() =>
+    isDark ? '#121016' : '#ffffff'
+  );
+  const [inkColor, setInkColor] = useState<string>(() =>
+    isDark ? '#f4f4f6' : '#120f17'
+  );
 
   const revealRef = useRef<InteractiveHalftoneRevealHandle>(null);
 
   useEffect(() => {
-    setVariant(isDark ? 'cobalt-halftone' : 'porcelain-halftone');
+    setPaperColor(isDark ? '#121016' : '#ffffff');
+    setInkColor(isDark ? '#f4f4f6' : '#120f17');
   }, [isDark]);
 
   return (
@@ -38,10 +49,18 @@ export default function InteractiveHalftoneRevealDemo({
           <InteractiveHalftoneReveal
             compact={thumbnail}
             ref={revealRef}
-            variant={variant}
             mode={mode}
-            dotSpacing={dotSpacing}
-            speed={speed}
+            shape={shape}
+            cellSize={cellSize}
+            angle={angle}
+            dotScale={dotScale}
+            roughness={roughness}
+            misregistration={misregistration}
+            invert={invert}
+            wander={wander}
+            paperColor={paperColor}
+            inkColor={inkColor}
+            accentColor="#ff4f2a"
             soundEnabled={!thumbnail && soundEnabled}
           />
         </div>
@@ -50,75 +69,134 @@ export default function InteractiveHalftoneRevealDemo({
       {!thumbnail && (
         <div className="modui-controls-panel">
           <div className="modui-control-group">
-            <label className="modui-control-label">Color Palette</label>
-            <select
-              className="modui-control-select"
-              value={variant}
-              onChange={(e) => setVariant(e.target.value as HalftoneVariant)}
-            >
-              <option value="cobalt-halftone">Cobalt Halftone</option>
-              <option value="emerald-halftone">Emerald Halftone</option>
-              <option value="amber-halftone">Amber Halftone</option>
-              <option value="porcelain-halftone">Porcelain Halftone</option>
-            </select>
-          </div>
-
-          <div className="modui-control-group">
-            <label className="modui-control-label">Reveal Mode</label>
+            <label className="modui-control-label">Print Mode</label>
             <select
               className="modui-control-select"
               value={mode}
-              onChange={(e) => {
-                setMode(e.target.value as HalftoneMode);
-                revealRef.current?.replay();
-              }}
+              onChange={(e) => setMode(e.target.value as HalftoneMode)}
             >
-              <option value="radial">Radial Wave</option>
-              <option value="diagonal">Diagonal Sweep</option>
-              <option value="top-down">Top-Down Curtain</option>
-              <option value="pointer-lens">Pointer Lens</option>
+              <option value="mono">Mono</option>
+              <option value="duotone">Duotone</option>
+              <option value="color">Color</option>
+            </select>
+          </div>
+
+          <div className="modui-control-group">
+            <label className="modui-control-label">Mark Shape</label>
+            <select
+              className="modui-control-select"
+              value={shape}
+              onChange={(e) => setShape(e.target.value as HalftoneShape)}
+            >
+              <option value="dot">Dot</option>
+              <option value="ellipse">Ellipse</option>
+              <option value="square">Square</option>
+              <option value="diamond">Diamond</option>
+              <option value="line">Line</option>
+              <option value="cross">Cross</option>
             </select>
           </div>
 
           <div className="modui-control-group">
             <label className="modui-control-label">
-              Dot Spacing ({dotSpacing}px)
+              Cell Size ({cellSize}px)
             </label>
             <input
               className="modui-control-range"
               type="range"
-              min="12"
-              max="32"
-              step="2"
-              value={dotSpacing}
-              onChange={(e) => setDotSpacing(parseInt(e.target.value, 10))}
+              min="4"
+              max="18"
+              step="1"
+              value={cellSize}
+              onChange={(e) => setCellSize(parseInt(e.target.value, 10))}
             />
           </div>
 
           <div className="modui-control-group">
             <label className="modui-control-label">
-              Speed ({speed.toFixed(1)}x)
+              Screen Angle ({angle}°)
             </label>
             <input
               className="modui-control-range"
               type="range"
-              min="0.4"
-              max="2.2"
-              step="0.1"
-              value={speed}
-              onChange={(e) => setSpeed(parseFloat(e.target.value))}
+              min="0"
+              max="90"
+              step="5"
+              value={angle}
+              onChange={(e) => setAngle(parseInt(e.target.value, 10))}
             />
           </div>
 
           <div className="modui-control-group">
-            <label className="modui-control-label">Actions &amp; Audio</label>
+            <label className="modui-control-label">
+              Dot Scale ({dotScale.toFixed(2)}x)
+            </label>
+            <input
+              className="modui-control-range"
+              type="range"
+              min="0.5"
+              max="1.6"
+              step="0.05"
+              value={dotScale}
+              onChange={(e) => setDotScale(parseFloat(e.target.value))}
+            />
+          </div>
+
+          <div className="modui-control-group">
+            <label className="modui-control-label">
+              Roughness ({roughness.toFixed(2)})
+            </label>
+            <input
+              className="modui-control-range"
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+              value={roughness}
+              onChange={(e) => setRoughness(parseFloat(e.target.value))}
+            />
+          </div>
+
+          <div className="modui-control-group">
+            <label className="modui-control-label">
+              Misregistration ({misregistration.toFixed(2)})
+            </label>
+            <input
+              className="modui-control-range"
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+              value={misregistration}
+              onChange={(e) => setMisregistration(parseFloat(e.target.value))}
+            />
+          </div>
+
+          <div className="modui-control-group">
+            <label className="modui-control-label">Actions &amp; Toggles</label>
             <div className="modui-control-row">
               <button
                 type="button"
                 className="modui-control-btn"
                 onClick={() => revealRef.current?.replay()}
               >
-                Replay Reveal
+                Replay Intro
+              </button>
+              <button
+                type="button"
+                className="modui-control-btn"
+                data-active={invert}
+                onClick={() => setInvert((v) => !v)}
+              >
+                {invert ? 'Invert: On' : 'Invert: Off'}
+              </button>
+              <button
+                type="button"
+                className="modui-control-btn"
+                data-active={wander}
+                onClick={() => setWander((v) => !v)}
+              >
+                {wander ? 'Wander: On' : 'Wander: Off'}
               </button>
               <button
                 type="button"
