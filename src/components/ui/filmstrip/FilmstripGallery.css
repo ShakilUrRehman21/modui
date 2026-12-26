@@ -113,7 +113,7 @@
 }
 
 .modui-filmstrip-header-info::after {
-  content: 'KODAK 5219 · 500T';
+  content: 'MODUI 35MM · 400T';
   font-family: var(--font-mono, 'Geist Mono Variable', ui-monospace, monospace);
   font-size: 9.5px;
   letter-spacing: 0.16em;

@@ -145,13 +145,15 @@ export const InteractiveLiquidTextMorph = forwardRef<
         return;
       }
 
+      const easeOut = 1 - Math.pow(1 - t, 2.2);
+      const easeIn = Math.pow(t, 2.2);
       if (w1) {
-        w1.style.opacity = String(Math.pow(1 - t, 0.45));
-        w1.style.filter = `blur(${Math.min(8, 8 / Math.max(0.05, 1 - t) - 8).toFixed(2)}px)`;
+        w1.style.opacity = String(1 - easeIn);
+        w1.style.filter = `blur(${(Math.sin(t * Math.PI * 0.5) * 9.5).toFixed(2)}px)`;
       }
       if (w2) {
-        w2.style.opacity = String(Math.pow(t, 0.45));
-        w2.style.filter = `blur(${Math.min(8, 8 / Math.max(0.05, t) - 8).toFixed(2)}px)`;
+        w2.style.opacity = String(easeOut);
+        w2.style.filter = `blur(${(Math.cos(t * Math.PI * 0.5) * 9.5).toFixed(2)}px)`;
       }
 
       rafRef.current = requestAnimationFrame(step);
@@ -238,7 +240,7 @@ export const InteractiveLiquidTextMorph = forwardRef<
             <feColorMatrix
               in="SourceGraphic"
               type="matrix"
-              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 255 -140"
+              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -11"
             />
           </filter>
         </defs>
