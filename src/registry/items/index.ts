@@ -68,6 +68,7 @@ import { webglThermalFlowHeroItem } from './webgl-thermal-flow-hero';
 import { webglOpticalCausticsHeroItem } from './webgl-optical-caustics-hero';
 import { webglKaleidoPrismHeroItem } from './webgl-kaleido-prism-hero';
 import { halftoneRevealItem } from './halftone-reveal';
+import { liquidDragItem } from './liquid-drag';
 
 export const allRegistryItems: ComponentRegistryItem[] = [
   animatedButtonItem,
@@ -139,4 +140,5 @@ export const allRegistryItems: ComponentRegistryItem[] = [
   webglOpticalCausticsHeroItem,
   webglKaleidoPrismHeroItem,
   halftoneRevealItem,
+  liquidDragItem,
 ];

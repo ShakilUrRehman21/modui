@@ -76,6 +76,7 @@ export const DEMO_LOADERS = {
   'webgl-optical-caustics-hero': () => import('./InteractiveWebGLOpticalCausticsHeroDemo'),
   'webgl-kaleido-prism-hero': () => import('./InteractiveWebGLKaleidoPrismHeroDemo'),
   'halftone-reveal': () => import('./InteractiveHalftoneRevealDemo'),
+  'liquid-drag': () => import('./InteractiveLiquidDragDemo'),
 };
 
 type Demo = React.ComponentType<ComponentDemoProps>;
