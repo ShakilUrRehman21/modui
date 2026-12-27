@@ -77,6 +77,7 @@ export const DEMO_LOADERS = {
   'webgl-kaleido-prism-hero': () => import('./InteractiveWebGLKaleidoPrismHeroDemo'),
   'halftone-reveal': () => import('./InteractiveHalftoneRevealDemo'),
   'liquid-drag': () => import('./InteractiveLiquidDragDemo'),
+  'flex-carousel': () => import('./InteractiveFlexCarouselDemo'),
 };
 
 type Demo = React.ComponentType<ComponentDemoProps>;
