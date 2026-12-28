@@ -70,6 +70,7 @@ import { webglKaleidoPrismHeroItem } from './webgl-kaleido-prism-hero';
 import { halftoneRevealItem } from './halftone-reveal';
 import { liquidDragItem } from './liquid-drag';
 import { flexCarouselItem } from './flex-carousel';
+import { silkRibbonsItem } from './silk-ribbons';
 
 export const allRegistryItems: ComponentRegistryItem[] = [
   animatedButtonItem,
@@ -143,4 +144,5 @@ export const allRegistryItems: ComponentRegistryItem[] = [
   halftoneRevealItem,
   liquidDragItem,
   flexCarouselItem,
+  silkRibbonsItem,
 ];
