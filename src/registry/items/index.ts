@@ -71,6 +71,7 @@ import { halftoneRevealItem } from './halftone-reveal';
 import { liquidDragItem } from './liquid-drag';
 import { flexCarouselItem } from './flex-carousel';
 import { silkRibbonsItem } from './silk-ribbons';
+import { acidSquaresItem } from './acid-squares';
 
 export const allRegistryItems: ComponentRegistryItem[] = [
   animatedButtonItem,
@@ -145,4 +146,5 @@ export const allRegistryItems: ComponentRegistryItem[] = [
   liquidDragItem,
   flexCarouselItem,
   silkRibbonsItem,
+  acidSquaresItem,
 ];

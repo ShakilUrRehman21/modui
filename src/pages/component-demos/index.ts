@@ -79,6 +79,7 @@ export const DEMO_LOADERS = {
   'liquid-drag': () => import('./InteractiveLiquidDragDemo'),
   'flex-carousel': () => import('./InteractiveFlexCarouselDemo'),
   'silk-ribbons': () => import('./InteractiveSilkRibbonsDemo'),
+  'acid-squares': () => import('./InteractiveAcidSquaresDemo'),
 };
 
 type Demo = React.ComponentType<ComponentDemoProps>;
