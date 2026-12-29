@@ -44,64 +44,50 @@ export default function InteractiveSilkRibbonsDemo({
 
   return (
     <>
-      <div
-        className="modui-canvas-stage"
-        style={{
-          padding: 0,
-          height: thumbnail ? '260px' : '420px',
-          position: 'relative',
-        }}
-      >
-        <InteractiveSilkRibbons
-          compact={thumbnail}
-          colors={activeColors}
-          variant={variant}
-          thickness={thickness}
-          spread={spread}
-          stiffness={stiffness}
-          bounce={bounce}
-          wave={wave}
-          specular={specular}
-          autoPlay={thumbnail || autoPlay}
-        />
+      <div className="modui-canvas-stage modui-canvas-stage--bleed">
+        <div className="modui-bleed-surface">
+          <InteractiveSilkRibbons
+            compact={thumbnail}
+            colors={activeColors}
+            variant={variant}
+            thickness={thickness}
+            spread={spread}
+            stiffness={stiffness}
+            bounce={bounce}
+            wave={wave}
+            specular={specular}
+            autoPlay={thumbnail || autoPlay}
+          />
+        </div>
       </div>
 
       {!thumbnail && (
         <div className="modui-controls-panel">
           <div className="modui-control-group">
             <label className="modui-control-label">Palette</label>
-            <div className="modui-control-row">
+            <select
+              className="modui-control-select"
+              value={paletteKey}
+              onChange={(e) => setPaletteKey(e.target.value)}
+            >
               {Object.entries(PALETTES).map(([key, item]) => (
-                <button
-                  key={key}
-                  type="button"
-                  className={`modui-control-btn${paletteKey === key ? ' active' : ''}`}
-                  onClick={() => setPaletteKey(key)}
-                >
+                <option key={key} value={key}>
                   {item.label}
-                </button>
+                </option>
               ))}
-            </div>
+            </select>
           </div>
 
           <div className="modui-control-group">
             <label className="modui-control-label">Stage Theme</label>
-            <div className="modui-control-row">
-              <button
-                type="button"
-                className={`modui-control-btn${variant === 'obsidian' ? ' active' : ''}`}
-                onClick={() => setVariant('obsidian')}
-              >
-                Obsidian
-              </button>
-              <button
-                type="button"
-                className={`modui-control-btn${variant === 'porcelain' ? ' active' : ''}`}
-                onClick={() => setVariant('porcelain')}
-              >
-                Porcelain
-              </button>
-            </div>
+            <select
+              className="modui-control-select"
+              value={variant}
+              onChange={(e) => setVariant(e.target.value as SilkRibbonsTheme)}
+            >
+              <option value="obsidian">Obsidian</option>
+              <option value="porcelain">Porcelain</option>
+            </select>
           </div>
 
           <div className="modui-control-group">
@@ -179,17 +165,21 @@ export default function InteractiveSilkRibbonsDemo({
 
           <div className="modui-control-group">
             <label className="modui-control-label">Toggles</label>
-            <div className="modui-control-row">
+            <div className="modui-control-buttons">
               <button
                 type="button"
-                className={`modui-control-btn${specular ? ' active' : ''}`}
+                className={`modui-control-btn ${
+                  specular ? 'modui-control-btn--active' : ''
+                }`}
                 onClick={() => setSpecular((v) => !v)}
               >
                 Specular: {specular ? 'On' : 'Off'}
               </button>
               <button
                 type="button"
-                className={`modui-control-btn${autoPlay ? ' active' : ''}`}
+                className={`modui-control-btn ${
+                  autoPlay ? 'modui-control-btn--active' : ''
+                }`}
                 onClick={() => setAutoPlay((v) => !v)}
               >
                 Auto: {autoPlay ? 'On' : 'Off'}

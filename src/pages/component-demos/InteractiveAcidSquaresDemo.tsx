@@ -31,89 +31,78 @@ export default function InteractiveAcidSquaresDemo({
 
   return (
     <>
-      <div
-        className="modui-canvas-stage"
-        style={{
-          padding: 0,
-          height: thumbnail ? '260px' : '500px',
-          position: 'relative',
-          background: preset.light ? '#eceff4' : '#050507',
-        }}
-      >
-        <InteractiveAcidSquares
-          compact={thumbnail}
-          color={preset.color}
-          accentColor={preset.accent}
-          secondaryColor={preset.secondary}
-          lightMode={preset.light}
-          lighting={lighting}
-          shape={shape}
-          hoverEffect={hoverEffect}
-          gloss={gloss}
-          tilt={tilt}
-          rotation={rotation}
-          waves={waves}
-        />
+      <div className="modui-canvas-stage modui-canvas-stage--bleed">
+        <div className="modui-bleed-surface">
+          <InteractiveAcidSquares
+            compact={thumbnail}
+            color={preset.color}
+            accentColor={preset.accent}
+            secondaryColor={preset.secondary}
+            lightMode={preset.light}
+            lighting={lighting}
+            shape={shape}
+            hoverEffect={hoverEffect}
+            gloss={gloss}
+            tilt={tilt}
+            rotation={rotation}
+            waves={waves}
+          />
+        </div>
       </div>
 
       {!thumbnail && (
         <div className="modui-controls-panel">
           <div className="modui-control-group">
             <label className="modui-control-label">Colorway</label>
-            <div className="modui-control-row">
+            <select
+              className="modui-control-select"
+              value={presetIdx}
+              onChange={(e) => setPresetIdx(parseInt(e.target.value, 10))}
+            >
               {PRESETS.map((p, idx) => (
-                <button
-                  key={p.label}
-                  type="button"
-                  className={`modui-control-btn${presetIdx === idx ? ' active' : ''}`}
-                  onClick={() => setPresetIdx(idx)}
-                >
+                <option key={p.label} value={idx}>
                   {p.label}
-                </button>
+                </option>
               ))}
-            </div>
+            </select>
           </div>
 
           <div className="modui-control-group">
             <label className="modui-control-label">Lighting Rig</label>
-            <div className="modui-control-row">
-              {(['split', 'backlit', 'overhead'] as AcidLightingRig[]).map((rig) => (
-                <button
-                  key={rig}
-                  type="button"
-                  className={`modui-control-btn${lighting === rig ? ' active' : ''}`}
-                  onClick={() => setLighting(rig)}
-                >
-                  {rig.charAt(0).toUpperCase() + rig.slice(1)}
-                </button>
-              ))}
-            </div>
+            <select
+              className="modui-control-select"
+              value={lighting}
+              onChange={(e) => setLighting(e.target.value as AcidLightingRig)}
+            >
+              <option value="split">Split</option>
+              <option value="backlit">Backlit</option>
+              <option value="overhead">Overhead</option>
+            </select>
           </div>
 
           <div className="modui-control-group">
-            <label className="modui-control-label">Ripple Shape &amp; Hover</label>
-            <div className="modui-control-row">
-              {(['square', 'round'] as AcidTileShape[]).map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  className={`modui-control-btn${shape === s ? ' active' : ''}`}
-                  onClick={() => setShape(s)}
-                >
-                  {s === 'square' ? 'Square' : 'Round'}
-                </button>
-              ))}
-              {(['press', 'lift', 'none'] as AcidHoverMode[]).map((h) => (
-                <button
-                  key={h}
-                  type="button"
-                  className={`modui-control-btn${hoverEffect === h ? ' active' : ''}`}
-                  onClick={() => setHoverEffect(h)}
-                >
-                  Hover: {h.charAt(0).toUpperCase() + h.slice(1)}
-                </button>
-              ))}
-            </div>
+            <label className="modui-control-label">Ripple Shape</label>
+            <select
+              className="modui-control-select"
+              value={shape}
+              onChange={(e) => setShape(e.target.value as AcidTileShape)}
+            >
+              <option value="square">Square</option>
+              <option value="round">Round</option>
+            </select>
+          </div>
+
+          <div className="modui-control-group">
+            <label className="modui-control-label">Hover Effect</label>
+            <select
+              className="modui-control-select"
+              value={hoverEffect}
+              onChange={(e) => setHoverEffect(e.target.value as AcidHoverMode)}
+            >
+              <option value="press">Press</option>
+              <option value="lift">Lift</option>
+              <option value="none">None</option>
+            </select>
           </div>
 
           <div className="modui-control-group">
