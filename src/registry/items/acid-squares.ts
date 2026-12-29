@@ -6,7 +6,7 @@ export const acidSquaresItem: ComponentRegistryItem = {
   name: 'Interactive Acid Squares',
   description:
     'Perspective-tilted 3D beveled tile heightfield driven by Three.js and custom GLSL shaders with orbiting dual-hue specular lighting, periodic squircle/round pulse ripples, pointer press/lift physics, and film grain.',
-  category: '3D & Interactive Showcase',
+  category: 'Hero Sections',
   tags: [
     'webgl',
     'threejs',

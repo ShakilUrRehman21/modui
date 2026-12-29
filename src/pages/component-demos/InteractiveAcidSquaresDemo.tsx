@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   InteractiveAcidSquares,
   type AcidHoverMode,
@@ -16,9 +16,15 @@ const PRESETS = [
 ];
 
 export default function InteractiveAcidSquaresDemo({
+  theme,
   thumbnail = false,
 }: DemoProps) {
-  const [presetIdx, setPresetIdx] = useState(0);
+  const isDark = theme
+    ? theme === 'dark'
+    : typeof document !== 'undefined' &&
+      document.documentElement.getAttribute('data-theme') === 'dark';
+
+  const [presetIdx, setPresetIdx] = useState<number>(() => (isDark ? 0 : 3));
   const [lighting, setLighting] = useState<AcidLightingRig>('split');
   const [shape, setShape] = useState<AcidTileShape>('square');
   const [hoverEffect, setHoverEffect] = useState<AcidHoverMode>('press');
@@ -26,6 +32,13 @@ export default function InteractiveAcidSquaresDemo({
   const [tilt, setTilt] = useState(0.7);
   const [rotation, setRotation] = useState(35);
   const [waves, setWaves] = useState(1);
+
+  useEffect(() => {
+    setPresetIdx((curr) => {
+      if (!isDark) return 3;
+      return curr === 3 ? 0 : curr;
+    });
+  }, [isDark]);
 
   const preset = PRESETS[presetIdx];
 

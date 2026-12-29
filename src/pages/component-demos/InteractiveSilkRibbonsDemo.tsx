@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   InteractiveSilkRibbons,
   type SilkRibbonsTheme,
@@ -25,10 +25,18 @@ const PALETTES: Record<string, { label: string; dark: string[]; light: string[] 
 };
 
 export default function InteractiveSilkRibbonsDemo({
+  theme,
   thumbnail = false,
 }: DemoProps) {
+  const isDark = theme
+    ? theme === 'dark'
+    : typeof document !== 'undefined' &&
+      document.documentElement.getAttribute('data-theme') === 'dark';
+
   const [paletteKey, setPaletteKey] = useState<string>('botanical');
-  const [variant, setVariant] = useState<SilkRibbonsTheme>('obsidian');
+  const [variant, setVariant] = useState<SilkRibbonsTheme>(() =>
+    isDark ? 'obsidian' : 'porcelain'
+  );
   const [thickness, setThickness] = useState<number>(28);
   const [spread, setSpread] = useState<number>(11);
   const [stiffness, setStiffness] = useState<number>(0.55);
@@ -36,6 +44,10 @@ export default function InteractiveSilkRibbonsDemo({
   const [wave, setWave] = useState<number>(0.45);
   const [specular, setSpecular] = useState<boolean>(true);
   const [autoPlay, setAutoPlay] = useState<boolean>(true);
+
+  useEffect(() => {
+    setVariant(isDark ? 'obsidian' : 'porcelain');
+  }, [isDark]);
 
   const activeColors =
     variant === 'porcelain'
