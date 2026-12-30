@@ -13,7 +13,6 @@ export default function InteractiveRippleTileGridDemo({ theme, thumbnail = false
     : typeof document !== 'undefined' &&
       document.documentElement.getAttribute('data-theme') === 'dark';
 
-  const [idle, setIdle] = useState(true);
   const [variant, setVariant] = useState<RippleTileGridVariant>(() =>
     isDark ? 'cobalt-grid' : 'porcelain-ink'
   );
@@ -29,10 +28,10 @@ export default function InteractiveRippleTileGridDemo({ theme, thumbnail = false
   return (
     <>
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
-        <div className="modui-bleed-surface" onPointerEnter={() => setIdle(false)} onFocus={() => setIdle(false)}>
+        <div className="modui-bleed-surface">
           <InteractiveRippleTileGrid
             compact={thumbnail}
-            preview={thumbnail || idle}
+            preview={thumbnail}
             ref={gridRef}
             variant={variant}
             waveSpeed={waveSpeed}
@@ -47,7 +46,7 @@ export default function InteractiveRippleTileGridDemo({ theme, thumbnail = false
         </div>
       </div>
 
-      {!thumbnail && <div className="modui-controls-panel" onFocus={() => setIdle(false)}>
+      {!thumbnail && <div className="modui-controls-panel">
         <div className="modui-control-group">
           <label className="modui-control-label">Color Variant</label>
           <select

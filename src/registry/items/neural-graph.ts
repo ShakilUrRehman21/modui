@@ -6,7 +6,7 @@ export const neuralGraphItem: ComponentRegistryItem = {
     name: 'Synaptic Neural Graph',
     description:
       'Force-directed synaptic canvas graph with physics spring relaxation, real-time action potential wave propagation, interactive node dragging, cluster filtering, and synthesized micro-tonal Web Audio haptics.',
-    category: '3D & Interactive Showcase',
+    category: '3D & WebGL',
     tags: [
       'Neural Network',
       'Graph',

@@ -5,7 +5,7 @@ export const rotaryJogWheelItem: ComponentRegistryItem = {
     slug: 'rotary-jog-wheel',
     name: 'Rotary Jog Wheel',
     description: 'Hardware-grade brushed aluminum rotary dial with circular scrub physics, rotational momentum inertia, detent notch snapping, and synthesized micro-haptic audio clicks.',
-    category: 'Buttons and Actions',
+    category: 'Interactive Controls',
     tags: ['rotary', 'dial', 'jog-wheel', 'haptics', 'audio', 'inertia', 'controller', 'knob'],
     status: 'published',
     publishedAt: '2026-10-19',

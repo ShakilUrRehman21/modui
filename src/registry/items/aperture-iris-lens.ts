@@ -6,7 +6,7 @@ export const apertureIrisLensItem: ComponentRegistryItem = {
     name: 'Mechanical Aperture Iris Lens',
     description:
       'Precision optical camera aperture iris mechanism featuring interlocking curved blades, rotary knurled ring drag scrub, standard f-stop presets (f/1.4 to f/22), synthesized Web Audio brass leaf ratchet ticks, and dynamic SVG polygon clipping for revealed subject content.',
-    category: '3D & Interactive Showcase',
+    category: 'Interactive Controls',
     tags: ['Aperture', 'Camera Lens', 'Mechanical', 'Rotary', 'Interactive', 'Web Audio', 'Optics', 'SVG'],
     status: 'published',
     publishedAt: '2026-10-23',

@@ -5,7 +5,7 @@ export const cyberStreamMatrixItem: ComponentRegistryItem = {
     slug: 'cyber-stream-matrix',
     name: 'Cyber Stream Matrix',
     description: 'Hardware-accelerated generative glyph streaming canvas with cursor shockwave dispersion, tactile particle bursts, and customizable technical character sets.',
-    category: '3D & Interactive Showcase',
+    category: 'Hero Sections',
     tags: ['matrix', 'canvas', 'stream', 'generative', 'interactive', 'particles', 'haptics', 'shimmer'],
     status: 'published',
     publishedAt: '2026-10-20',

@@ -6,7 +6,7 @@ export const webglShaderRibbonPlaneItem: ComponentRegistryItem = {
   name: 'Interactive WebGL Shader Ribbon Plane',
   description:
     '3D perspective Three.js GLSL silk-wave wireframe lattice tilted in space with Gaussian pointer elevation field, wave topology presets, and Web Audio harmonic ripples.',
-  category: '3D & Interactive Showcase',
+  category: 'Hero Sections',
   tags: [
     'webgl',
     'threejs',

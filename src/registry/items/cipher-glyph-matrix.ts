@@ -6,7 +6,7 @@ export const cipherGlyphMatrixItem: ComponentRegistryItem = {
   name: 'Cipher Glyph Matrix',
   description:
     'High-velocity cryptographic typography scrambler and decoder featuring progressive wavefront algorithms, variable cryptographic charsets, procedural audio tick DSP, and full Light/Dark mode styling.',
-  category: 'Typography & Motion',
+  category: 'Typography',
   tags: ['typography', 'cipher', 'matrix', 'scramble', 'decoder', 'katakana', 'kinetic', 'web-audio', 'haptics'],
   status: 'published',
   publishedAt: '2026-11-11',

@@ -6,7 +6,7 @@ export const magneticRollSplitTextItem: ComponentRegistryItem = {
   name: 'Magnetic Roll Split Text',
   description:
     'Tactile 3D tumbling character drum array inspired by vintage mechanical departure split-flap displays and luxury editorial kinetic typography. Features staggered spring choreographies, duplicate face color inversions, and synthesized solenoid acoustics.',
-  category: 'Typography & Motion',
+  category: 'Typography',
   tags: [
     'typography',
     'kinetic',

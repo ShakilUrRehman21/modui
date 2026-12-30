@@ -30,14 +30,7 @@ export default function CyberStreamMatrixDemo({ theme, thumbnail = false }: Demo
             glow={matrixGlow}
             soundEnabled={!thumbnail && matrixSound}
             style={{ width: '100%', height: '420px' }}
-          >
-            <div className="modui-demo-glass-card" aria-hidden="true">
-              <div className="modui-demo-glass-card__title">Move to repel, click to burst</div>
-              <p className="modui-demo-glass-card__text">
-                Glyph rain that parts around your cursor and scatters on click, with optional synth chirps.
-              </p>
-            </div>
-          </CyberStreamMatrix>
+          />
         </div>
         <div className="modui-stage-caption">
           Rendering: <span className="modui-stage-caption-value">60 fps canvas</span>

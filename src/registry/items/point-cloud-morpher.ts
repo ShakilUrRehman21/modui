@@ -6,7 +6,7 @@ export const pointCloudMorpherItem: ComponentRegistryItem = {
   name: '3D Point Cloud Mesh Morpher',
   description:
     'Hardware-accelerated 3D mathematical particle sculpture featuring seamless spring-damped topology morphing (Fibonacci Sphere, Clifford Torus, Double Helix DNA, Quantum Wave, Tesseract Cube, Galactic Spiral), cursor gravitational vortex, orbit drag physics, and chromatic depth shading.',
-  category: '3D & Interactive Showcase',
+  category: '3D & WebGL',
   tags: [
     '3D Point Cloud',
     'Particle Mesh',

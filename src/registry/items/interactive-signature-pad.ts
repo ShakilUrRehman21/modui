@@ -6,7 +6,7 @@ export const interactiveSignaturePadItem: ComponentRegistryItem = {
   name: 'Interactive Signature Pad',
   description:
     'Studio-grade vector ink signature canvas with velocity-responsive stroke tapering, legal baseline guide, undo/redo stroke history, executive ink palette, and literal PNG image export with whitespace trimming.',
-  category: 'Buttons and Actions',
+  category: 'Interactive Controls',
   tags: [
     'signature',
     'canvas',

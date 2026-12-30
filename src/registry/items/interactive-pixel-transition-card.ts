@@ -6,7 +6,7 @@ export const interactivePixelTransitionCardItem: ComponentRegistryItem = {
   name: 'Interactive Pixel Transition Card',
   description:
     'Staggered pixel-mosaic reveal card inspired by React Bits PixelTransition. Hovering or clicking dissolves the front showcase artwork into an animated grid of square, rounded, or circular pixels across random, diagonal, or ripple patterns.',
-  category: '3D & Interactive Showcase',
+  category: 'Cards & Surfaces',
   tags: [
     'pixel',
     'transition',

@@ -6,7 +6,7 @@ export const spatialHexahedronDeckItem: ComponentRegistryItem = {
   name: 'Spatial Hexahedron Deck',
   description:
     '3D navigable isometric cube product stage in hardware-accelerated CSS 3D space with continuous pointer drag, momentum inertia damping, 6-face capability inspection, 1-click directional face snaps, and multi-angle exploded view.',
-  category: '3D & Interactive Showcase',
+  category: 'Galleries & Carousels',
   tags: [
     '3d',
     'cube',

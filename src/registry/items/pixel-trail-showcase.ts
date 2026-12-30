@@ -6,7 +6,7 @@ export const pixelTrailShowcaseItem: ComponentRegistryItem = {
   name: 'Interactive Pixel Trail Showcase',
   description:
     'HiDPI HTML5 Canvas pixel-grid showcase where pointer movement ignites decaying square, rounded, or circular pixel trails with click bursts and Web Audio chimes.',
-  category: '3D & Interactive Showcase',
+  category: 'Cursor & Canvas FX',
   tags: [
     'canvas',
     'pixel-trail',

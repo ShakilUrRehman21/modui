@@ -6,7 +6,7 @@ export const tactileStepWizardItem: ComponentRegistryItem = {
   name: 'Tactile Step Wizard',
   description:
     'Production-grade multi-step form and onboarding wizard orchestrator. Features connected progress track nodes, step validation, fluid slide transitions, keyboard shortcuts (Enter to advance, Cmd/Ctrl+Backspace to return), and acoustic haptics.',
-  category: 'Buttons and Actions',
+  category: 'Layout & Timelines',
   tags: [
     'wizard',
     'stepper',

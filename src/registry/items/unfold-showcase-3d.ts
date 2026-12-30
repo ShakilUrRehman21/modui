@@ -6,7 +6,7 @@ export const unfoldShowcase3dItem: ComponentRegistryItem = {
   name: 'Interactive 3D Unfold Showcase',
   description:
     'Isometric 3D product showcase console that smoothly unfolds from pitched perspective to flat head-on view on scroll, pointer scrub, click, or keyboard navigation.',
-  category: '3D & Interactive Showcase',
+  category: 'Cards & Surfaces',
   tags: [
     '3d',
     'perspective',

@@ -6,7 +6,7 @@ export const webglCrystalFacetItem: ComponentRegistryItem = {
   name: 'Interactive WebGL Crystal Facet',
   description:
     'Flat-shaded Three.js 3D crystal polyhedron that smoothly morphs between four iconic jewel cuts on click, with drag-to-orbit inertia, dual pointer-steered lights, and Web Audio chimes.',
-  category: '3D & Interactive Showcase',
+  category: '3D & WebGL',
   tags: [
     'webgl',
     'threejs',

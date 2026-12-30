@@ -6,7 +6,7 @@ export const fluidInkSimulationItem: ComponentRegistryItem = {
   name: 'Interactive Fluid Ink Simulation',
   description:
     'Translucent velocity-driven fluid ink wisps injected along your pointer path with swirling radial diffusion, configurable airy density, and click-triggered color bursts.',
-  category: '3D & Interactive Showcase',
+  category: 'Cursor & Canvas FX',
   tags: [
     'canvas',
     'fluid',

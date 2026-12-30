@@ -6,7 +6,7 @@ export const pageTurnBookItem: ComponentRegistryItem = {
   name: '3D Page Turn Book',
   description:
     'Hardware-accelerated 3D dual-page book featuring tactile paper folding geometry, dynamic subsurface specular sheen, interactive drag-to-peel corners, and synthesized Web Audio paper rustle DSP.',
-  category: '3D & Interactive Showcase',
+  category: 'Galleries & Carousels',
   tags: [
     '3D Book',
     'Page Turn',

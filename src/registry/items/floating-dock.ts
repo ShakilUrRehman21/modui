@@ -5,7 +5,7 @@ export const floatingDockItem: ComponentRegistryItem = {
     slug: 'floating-dock',
     name: 'Tactile Floating Dock',
     description: 'macOS-inspired floating action dock featuring tactile icon hover lift, keyboard shortcuts, accessible ARIA roles, and luminous frosted glassmorphism.',
-    category: '3D & Interactive Showcase',
+    category: 'Interactive Controls',
     tags: ['dock', 'navigation', 'floating', 'tactile', 'glassmorphism', 'shortcuts'],
     status: 'published',
     publishedAt: '2026-10-15',

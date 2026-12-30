@@ -6,7 +6,7 @@ export const stickyFeatureRevealItem: ComponentRegistryItem = {
   name: 'Interactive Sticky Feature Reveal',
   description:
     'Split-pane interactive feature walkthrough with a ResizeObserver-tracked sliding rail indicator synced to a live visual showcase panel and Web Audio ticks.',
-  category: '3D & Interactive Showcase',
+  category: 'Layout & Timelines',
   tags: [
     'walkthrough',
     'features',

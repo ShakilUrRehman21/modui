@@ -6,7 +6,7 @@ export const polaroidItem: ComponentRegistryItem = {
   name: 'Polaroid Gallery',
   description:
     'Tactile, physics-driven Polaroid tabletop gallery and portfolio showcase. Features organic dragging and tossing with depth layering, 3D card flipping between photo and archival back metadata, authentic chemical film development animation, washi paper tape strips, and Web Audio mechanical shutter acoustics.',
-  category: '3D & Interactive Showcase',
+  category: 'Galleries & Carousels',
   tags: [
     'Polaroid',
     'Gallery',

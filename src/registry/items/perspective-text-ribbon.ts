@@ -6,7 +6,7 @@ export const perspectiveTextRibbonItem: ComponentRegistryItem = {
   name: '3D Perspective Text Ribbon',
   description:
     'Hardware-accelerated 3D kinetic typography marquee streaming across multi-axis spatial perspective coordinates with mouse drag momentum scrub physics, customizable 3D orientation presets, alternating stroke/fill typographic treatments, synthesized audio tick haptics, and complete Light/Dark theme adaptation.',
-  category: 'Typography & Motion',
+  category: 'Typography',
   tags: [
     '3D Perspective',
     'Typography',

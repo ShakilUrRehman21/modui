@@ -5,7 +5,7 @@ export const kineticTextItem: ComponentRegistryItem = {
     slug: 'kinetic-text',
     name: 'Kinetic Text',
     description: 'Expressive typography interaction with GSAP character-level splitting, magnetic wave elevation, and kinetic bounce.',
-    category: 'Typography & Motion',
+    category: 'Typography',
     tags: ['gsap', 'typography', 'kinetic', 'motion', 'text', 'wave', 'split-text'],
     status: 'published',
     publishedAt: '2026-10-11',

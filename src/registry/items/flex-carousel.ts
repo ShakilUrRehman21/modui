@@ -6,7 +6,7 @@ export const flexCarouselItem: ComponentRegistryItem = {
   name: 'Interactive Flex Carousel',
   description:
     'Two-pass WebGL liquid-lens gallery carousel with super-ellipse optical refraction, RGB chromatic dispersion, spring inertia, choreographed intros, click-to-focus zoom, and odometer index counter.',
-  category: '3D & Interactive Showcase',
+  category: 'Galleries & Carousels',
   tags: [
     'carousel',
     'webgl',

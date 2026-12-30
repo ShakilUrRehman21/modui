@@ -6,7 +6,7 @@ export const curvedCurtainPreloaderItem: ComponentRegistryItem = {
   name: 'Interactive Curved Curtain Preloader',
   description:
     'Awwwards & Skiper UI inspired page-entry preloader cycling through multilingual greeting words before lifting an SVG Bezier curved curtain to unveil your landing page.',
-  category: 'Typography & Motion',
+  category: 'Preloaders',
   tags: [
     'preloader',
     'curtain',

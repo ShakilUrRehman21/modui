@@ -6,7 +6,7 @@ export const magneticProjectListItem: ComponentRegistryItem = {
   name: 'Magnetic Project List',
   description:
     'High-density editorial case study index inspired by Rauno Freiberg. Features a velocity-damped 3D cursor-following floating preview card that tilts with mouse momentum, micro-haptic acoustic ticks, deliverable chips, and full keyboard navigation.',
-  category: '3D & Interactive Showcase',
+  category: 'Layout & Timelines',
   tags: [
     'Project',
     'Portfolio',

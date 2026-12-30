@@ -6,7 +6,7 @@ export const liquidTextMorphItem: ComponentRegistryItem = {
   name: 'Interactive Liquid Text Morph',
   description:
     'Hover-triggered dual-layer SVG threshold cross-dissolve where words organically melt and reform into the next phrase, with configurable morph duration and Web Audio shimmer.',
-  category: 'Typography & Motion',
+  category: 'Typography',
   tags: [
     'typography',
     'text',

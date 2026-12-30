@@ -6,7 +6,7 @@ export const causticRippleSurfaceItem: ComponentRegistryItem = {
     name: 'Caustic Ripple Surface',
     description:
       'Clean interactive 2D fluid wave propagation with real-time sunlight caustic light refraction, ambient rain simulation, and synthesized acoustic droplet haptics.',
-    category: '3D & Interactive Showcase',
+    category: '3D & WebGL',
     tags: ['Fluid', 'Water', 'Caustics', 'Physics', 'Refraction', 'Web Audio', 'Canvas'],
     status: 'published',
     publishedAt: '2026-10-21',

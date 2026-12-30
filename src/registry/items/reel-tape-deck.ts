@@ -6,7 +6,7 @@ export const reelTapeDeckItem: ComponentRegistryItem = {
     name: 'Studio Reel-to-Reel Tape Deck',
     description:
       'Precision analog reel-to-reel tape console featuring dual rotating spools with dynamic tape pack thickness physics, twin ballistic galvanometer VU meters, tactile piano-key transport controls, and synthesized capstan motor hum and solenoid acoustics.',
-    category: '3D & Interactive Showcase',
+    category: 'Interactive Controls',
     tags: [
       'Audio',
       'Analog',

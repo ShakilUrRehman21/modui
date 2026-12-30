@@ -1,69 +1,70 @@
 /* ==========================================================================
-   InteractiveRippleTileGrid — Tactile hover-trail & diamond wave tile grid
+   InteractiveRippleTileGrid — Architectural hover-trail & wave tile surface
    Pure standard CSS custom properties; zero external runtime dependencies.
    ========================================================================== */
 
 .ripple-tile-grid {
-  --rtg-bg: #08080b;
-  --rtg-cell-bg: #101015;
-  --rtg-cell-border: rgba(255, 255, 255, 0.04);
-  --rtg-border: rgba(255, 255, 255, 0.1);
-  --rtg-lit-bg: rgba(92, 124, 255, 0.36);
-  --rtg-lit-border: rgba(92, 124, 255, 0.78);
-  --rtg-wave-bg: rgba(52, 211, 153, 0.34);
-  --rtg-wave-border: rgba(52, 211, 153, 0.78);
+  --rtg-bg: transparent;
+  --rtg-cell-bg: rgba(255, 255, 255, 0.025);
+  --rtg-cell-border: rgba(255, 255, 255, 0.055);
+  --rtg-lit-bg: rgba(124, 154, 255, 0.34);
+  --rtg-lit-border: rgba(165, 188, 255, 0.85);
+  --rtg-lit-glow: rgba(92, 124, 255, 0.42);
+  --rtg-wave-bg: rgba(92, 124, 255, 0.22);
+  --rtg-wave-border: rgba(124, 154, 255, 0.58);
+  --rtg-wave-glow: rgba(92, 124, 255, 0.26);
   --rtg-text: #f4f4f6;
   --rtg-focus: #5c7cff;
 
   position: relative;
   width: 100%;
-  height: 290px;
-  border-radius: 12px;
-  border: 1px solid var(--rtg-border);
+  height: 100%;
+  min-height: 280px;
   background: var(--rtg-bg);
   overflow: hidden;
   cursor: pointer;
   user-select: none;
   outline: none;
-  transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .ripple-tile-grid:focus-visible {
-  border-color: var(--rtg-focus);
-  box-shadow: 0 0 0 3px rgba(92, 124, 255, 0.28);
+  box-shadow: inset 0 0 0 2px var(--rtg-focus);
 }
 
 .rtg--compact {
+  min-height: 0;
   height: 100%;
-  border: none;
-  border-radius: 0;
 }
 
 .rtg--emerald-matrix {
-  --rtg-lit-bg: rgba(52, 211, 153, 0.36);
-  --rtg-lit-border: rgba(52, 211, 153, 0.8);
-  --rtg-wave-bg: rgba(92, 124, 255, 0.36);
-  --rtg-wave-border: rgba(92, 124, 255, 0.8);
+  --rtg-lit-bg: rgba(52, 211, 153, 0.34);
+  --rtg-lit-border: rgba(110, 231, 183, 0.85);
+  --rtg-lit-glow: rgba(16, 185, 129, 0.4);
+  --rtg-wave-bg: rgba(52, 211, 153, 0.18);
+  --rtg-wave-border: rgba(52, 211, 153, 0.55);
+  --rtg-wave-glow: rgba(16, 185, 129, 0.22);
   --rtg-focus: #34d399;
 }
 
 .rtg--obsidian-silver {
-  --rtg-lit-bg: rgba(244, 244, 246, 0.22);
-  --rtg-lit-border: rgba(244, 244, 246, 0.65);
-  --rtg-wave-bg: rgba(92, 124, 255, 0.32);
-  --rtg-wave-border: rgba(92, 124, 255, 0.75);
+  --rtg-lit-bg: rgba(244, 244, 246, 0.26);
+  --rtg-lit-border: rgba(255, 255, 255, 0.72);
+  --rtg-lit-glow: rgba(255, 255, 255, 0.25);
+  --rtg-wave-bg: rgba(244, 244, 246, 0.12);
+  --rtg-wave-border: rgba(255, 255, 255, 0.38);
+  --rtg-wave-glow: rgba(255, 255, 255, 0.14);
   --rtg-focus: #e4e4e7;
 }
 
 .rtg--porcelain-ink {
-  --rtg-bg: #f1f5f9;
-  --rtg-cell-bg: #ffffff;
+  --rtg-cell-bg: rgba(15, 23, 42, 0.025);
   --rtg-cell-border: rgba(15, 23, 42, 0.08);
-  --rtg-border: rgba(15, 23, 42, 0.14);
-  --rtg-lit-bg: rgba(37, 99, 235, 0.22);
-  --rtg-lit-border: rgba(37, 99, 235, 0.62);
-  --rtg-wave-bg: rgba(16, 185, 129, 0.24);
-  --rtg-wave-border: rgba(16, 185, 129, 0.65);
+  --rtg-lit-bg: rgba(37, 99, 235, 0.24);
+  --rtg-lit-border: rgba(37, 99, 235, 0.65);
+  --rtg-lit-glow: rgba(37, 99, 235, 0.22);
+  --rtg-wave-bg: rgba(37, 99, 235, 0.12);
+  --rtg-wave-border: rgba(37, 99, 235, 0.36);
+  --rtg-wave-glow: rgba(37, 99, 235, 0.14);
   --rtg-text: #0f172a;
   --rtg-focus: #2563eb;
 }
@@ -72,38 +73,70 @@
   position: absolute;
   inset: 0;
   display: grid;
-  gap: 2px;
-  padding: 6px;
+  gap: 3px;
+  padding: 0;
+  -webkit-mask-image: radial-gradient(ellipse 88% 82% at 50% 50%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 82% at 50% 50%, #000 58%, transparent 100%);
 }
 
 .rtg-cell {
-  border-radius: 4px;
+  border-radius: 3px;
   background: var(--rtg-cell-bg);
   border: 1px solid var(--rtg-cell-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
   transition:
-    background 420ms ease,
-    border-color 420ms ease,
-    transform 220ms ease;
+    background 480ms ease,
+    border-color 480ms ease,
+    box-shadow 480ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .rtg-cell--lit {
   background: var(--rtg-lit-bg);
   border-color: var(--rtg-lit-border);
-  transform: scale(0.94);
+  box-shadow:
+    0 0 16px var(--rtg-lit-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  transform: scale(0.95);
   transition:
-    background 60ms ease,
-    border-color 60ms ease,
-    transform 90ms ease;
+    background 55ms ease,
+    border-color 55ms ease,
+    box-shadow 55ms ease,
+    transform 80ms ease;
 }
 
 .rtg-cell--wave {
   background: var(--rtg-wave-bg);
   border-color: var(--rtg-wave-border);
-  transform: scale(0.92);
+  box-shadow:
+    0 0 14px var(--rtg-wave-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transform: scale(0.94);
   transition:
-    background 80ms ease,
-    border-color 80ms ease,
-    transform 120ms ease;
+    background 75ms ease,
+    border-color 75ms ease,
+    box-shadow 75ms ease,
+    transform 110ms ease;
+}
+
+.rtg-cell--preview-core {
+  background: var(--rtg-lit-bg);
+  border-color: var(--rtg-lit-border);
+  box-shadow:
+    0 0 18px var(--rtg-lit-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  transform: scale(0.95);
+}
+
+.rtg-cell--preview-mid {
+  background: var(--rtg-wave-bg);
+  border-color: var(--rtg-wave-border);
+  box-shadow: 0 0 12px var(--rtg-wave-glow);
+}
+
+.rtg-cell--preview-outer {
+  background: color-mix(in srgb, var(--rtg-wave-bg) 45%, transparent);
+  border-color: color-mix(in srgb, var(--rtg-wave-border) 48%, transparent);
 }
 
 .rtg-overlay {

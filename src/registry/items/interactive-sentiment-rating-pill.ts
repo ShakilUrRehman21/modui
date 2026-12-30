@@ -6,7 +6,7 @@ export const interactiveSentimentRatingPillItem: ComponentRegistryItem = {
   name: 'Interactive Sentiment Rating Pill',
   description:
     'Tactile customer sentiment and CSAT/NPS feedback scrubber featuring fluid elastic track transitions, expressive squash-and-stretch avatar emojis, temperature-responsive aura glow, qualitative tags drawer, and synthesized pentatonic musical chime arpeggios.',
-  category: 'Buttons and Actions',
+  category: 'Buttons & Actions',
   tags: [
     'sentiment',
     'rating',

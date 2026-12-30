@@ -6,7 +6,7 @@ export const rippleTileGridItem: ComponentRegistryItem = {
   name: 'Interactive Ripple Tile Grid',
   description:
     'Tactile micro-tile mosaic background with trailing hover luminescence, click-triggered Manhattan diamond shockwaves, and synthesized Web Audio chimes.',
-  category: '3D & Interactive Showcase',
+  category: 'Hero Sections',
   tags: [
     'grid',
     'tiles',

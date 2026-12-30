@@ -6,7 +6,7 @@ export const neuralClothMeshItem: ComponentRegistryItem = {
     name: 'Neural Cloth Mesh',
     description:
       'Real-time physical 2D Verlet integration particle lattice connected by elastic relaxation constraints, featuring dynamic 3D surface normal lighting, pointer turbulence wake, and harmonic wind acoustics.',
-    category: '3D & Interactive Showcase',
+    category: '3D & WebGL',
     tags: ['Cloth', 'Verlet', 'Physics', 'Simulation', 'Mesh', 'Silk', 'Canvas', 'Web Audio'],
     status: 'published',
     publishedAt: '2026-10-22',

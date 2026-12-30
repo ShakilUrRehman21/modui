@@ -6,7 +6,7 @@ export const tactileColorPalettePickerItem: ComponentRegistryItem = {
   name: 'Tactile Color Palette Picker',
   description:
     'Interactive chromatic token studio and mathematical color harmony generator featuring high-precision polar wheel scrubbing, live WCAG AA/AAA contrast telemetry, CSS custom property tokens, and synthesized micro-detent acoustics.',
-  category: 'Buttons and Actions',
+  category: 'Interactive Controls',
   tags: [
     'color',
     'palette',

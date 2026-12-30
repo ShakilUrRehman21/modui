@@ -6,7 +6,7 @@ export const prismaticBorderBeamButtonItem: ComponentRegistryItem = {
   name: 'Prismatic Border Beam Button',
   description:
     'Flagship SaaS hero CTA featuring an orbiting @property conic-gradient prismatic energy beam, cursor-reactive specular glass spotlight, 3D magnetic tilt, radial click pulse rings, and synthesized Web Audio crystal chimes.',
-  category: 'Buttons and Actions',
+  category: 'Buttons & Actions',
   tags: [
     'button',
     'cta',

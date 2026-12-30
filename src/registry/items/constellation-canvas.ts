@@ -6,7 +6,7 @@ export const constellationCanvasItem: ComponentRegistryItem = {
   name: 'Interactive Constellation Canvas',
   description:
     '60fps HiDPI HTML5 Canvas geometric node constellation with distance-faded filaments, cursor-linked magnetic webs, and click-spawned node bursts.',
-  category: '3D & Interactive Showcase',
+  category: 'Hero Sections',
   tags: [
     'canvas',
     'constellation',

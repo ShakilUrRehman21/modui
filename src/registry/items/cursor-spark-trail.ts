@@ -6,7 +6,7 @@ export const cursorSparkTrailItem: ComponentRegistryItem = {
   name: 'Interactive Cursor Spark Trail',
   description:
     'Interactive pointer-velocity vector ribbon canvas combined with shockwave rings and radial geometric spark bursts at exact mouse-click coordinates, plus Web Audio crystalline pop haptics.',
-  category: '3D & Interactive Showcase',
+  category: 'Cursor & Canvas FX',
   tags: [
     'cursor',
     'mouse',

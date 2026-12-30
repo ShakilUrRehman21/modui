@@ -5,7 +5,7 @@ export const fluidElasticAccordionItem: ComponentRegistryItem = {
     slug: 'fluid-elastic-accordion',
     name: 'Fluid Elastic Accordion',
     description: 'Multi-panel media accordion featuring non-linear spring expansion, interactive liquid bezier edge deformation, Web Audio haptics, and dual orientation.',
-    category: '3D & Interactive Showcase',
+    category: 'Layout & Timelines',
     tags: ['accordion', 'elastic', 'spring', 'liquid', 'filmstrip', 'showcase', 'physics', 'interactive'],
     status: 'published',
     publishedAt: '2026-10-17',

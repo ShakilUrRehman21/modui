@@ -6,7 +6,7 @@ export const filmstripGalleryItem: ComponentRegistryItem = {
     name: 'Filmstrip Gallery',
     description:
       'Continuous 35mm cinematographic film reel gallery featuring calibrated sprocket perforations, smooth drag scrub physics, frame elevation micro-interactions, full-bleed lightbox inspection, and synthesized analog sprocket clicks.',
-    category: '3D & Interactive Showcase',
+    category: 'Galleries & Carousels',
     tags: [
       'Gallery',
       'Filmstrip',

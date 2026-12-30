@@ -6,7 +6,7 @@ export const spatialGalleryItem: ComponentRegistryItem = {
   name: 'Spatial Gallery',
   description:
     'High-end 3D spatial cylindrical ribbon showcase with real-time ground mirror reflections and specular glare. Inspired by ThreeUI, Skiper UI, and luxury automotive/spatial tech digital experiences. Features touch/drag scrubbing with deadzone protection, wheel scrub, keyboard arrows navigation, procedural Web Audio acoustic ticks, and full inspection lightbox modal.',
-  category: '3D & Interactive Showcase',
+  category: 'Galleries & Carousels',
   tags: [
     'Spatial',
     '3D',

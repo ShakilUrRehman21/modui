@@ -6,7 +6,7 @@ export const chromaticPrismCardItem: ComponentRegistryItem = {
     name: 'Chromatic Prism Specimen Card',
     description:
       'Optical quartz specimen card featuring 3D perspective gyro tilt, dynamic incident light glare tracking, subpixel chromatic dispersion fringes, frosted silica depth refraction, and synthesized crystalline glass chime haptics.',
-    category: '3D & Interactive Showcase',
+    category: 'Cards & Surfaces',
     tags: ['Prism', 'Chromatic', 'Glassmorphism', '3D Tilt', 'Dispersion', 'Optics', 'Web Audio', 'Showcase'],
     status: 'published',
     publishedAt: '2026-10-24',

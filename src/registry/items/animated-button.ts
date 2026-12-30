@@ -5,7 +5,7 @@ export const animatedButtonItem: ComponentRegistryItem = {
     slug: 'animated-button',
     name: 'Animated Button',
     description: 'Polished button component with micro-interactions including shimmer sheen, magnetic pull, click ripples, glowing borders, and icon slides.',
-    category: 'Buttons and Actions',
+    category: 'Buttons & Actions',
     tags: ['button', 'interaction', 'shimmer', 'ripple', 'magnetic', 'micro-interactions'],
     status: 'published',
     publishedAt: '2026-10-10',

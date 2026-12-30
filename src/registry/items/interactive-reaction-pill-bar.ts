@@ -6,7 +6,7 @@ export const interactiveReactionPillBarItem: ComponentRegistryItem = {
   name: 'Interactive Reaction Pill Bar',
   description:
     'Multiplayer emoji reaction dock featuring spring-bounce toggle pills, rolling tabular counters, floating micro-spark activations, quick-add emoji popover, hover reactor tooltips, and ascending Web Audio marimba pop acoustics.',
-  category: 'Buttons and Actions',
+  category: 'Buttons & Actions',
   tags: [
     'reactions',
     'emoji',

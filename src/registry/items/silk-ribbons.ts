@@ -6,7 +6,7 @@ export const silkRibbonsItem: ComponentRegistryItem = {
   name: 'Interactive Silk Ribbons',
   description:
     'Velocity-reactive calligraphic silk ribbon trail with spring-damped multi-strand physics, speed-driven width swelling, specular spine highlights, tapered linear gradients, and zero WebGL dependencies.',
-  category: '3D & Interactive Showcase',
+  category: 'Cursor & Canvas FX',
   tags: [
     'ribbons',
     'silk',

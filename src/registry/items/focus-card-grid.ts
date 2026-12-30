@@ -6,7 +6,7 @@ export const focusCardGridItem: ComponentRegistryItem = {
   name: 'Interactive Focus Card Grid',
   description:
     'Multi-card showcase grid where hovering or focusing any card brings it into razor-sharp luminous elevation while smoothly dimming and blurring sibling cards.',
-  category: '3D & Interactive Showcase',
+  category: 'Cards & Surfaces',
   tags: [
     'cards',
     'focus',

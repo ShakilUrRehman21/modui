@@ -6,7 +6,7 @@ export const trueFocusTextItem: ComponentRegistryItem = {
   name: 'Interactive True Focus Text',
   description:
     'Corner-bracket focus reticle that glides smoothly between headline words on auto-cycle, hover, or keyboard navigation while softly blurring inactive terms.',
-  category: 'Typography & Motion',
+  category: 'Typography',
   tags: [
     'typography',
     'focus',

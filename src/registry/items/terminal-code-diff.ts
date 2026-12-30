@@ -6,7 +6,7 @@ export const terminalCodeDiffItem: ComponentRegistryItem = {
   name: 'Terminal Code Diff Inspector',
   description:
     'Developer landing page centerpiece featuring macOS traffic lights, multi-file code tabs, line hover highlighting, before/after diff reduction view (+/-), and working one-click copy with acoustic micro-haptics.',
-  category: '3D & Interactive Showcase',
+  category: 'Layout & Timelines',
   tags: [
     'terminal',
     'code',

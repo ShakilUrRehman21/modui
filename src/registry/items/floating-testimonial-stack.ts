@@ -6,7 +6,7 @@ export const floatingTestimonialStackItem: ComponentRegistryItem = {
   name: 'Interactive Floating Testimonial Stack',
   description:
     'Spring-fanned portrait card deck paired with synchronized customer quotes, role attribution, optional hover-pausing autoplay, and Web Audio card-flip detents.',
-  category: '3D & Interactive Showcase',
+  category: 'Galleries & Carousels',
   tags: [
     'testimonials',
     'social-proof',

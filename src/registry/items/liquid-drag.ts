@@ -6,7 +6,7 @@ export const liquidDragItem: ComponentRegistryItem = {
   name: 'Interactive Liquid Drag',
   description:
     'WebGL liquid-glass slide carousel with pointer-driven fluid meniscus bending, RGB chromatic dispersion, specular glass crest shine, spring snap physics, and keyboard navigation.',
-  category: '3D & Interactive Showcase',
+  category: 'Galleries & Carousels',
   tags: [
     'carousel',
     'liquid',

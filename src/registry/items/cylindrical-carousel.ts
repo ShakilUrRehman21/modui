@@ -5,7 +5,7 @@ export const cylindricalCarouselItem: ComponentRegistryItem = {
     slug: 'cylindrical-carousel',
     name: 'Cylindrical 3D Carousel',
     description: '3D cylindrical projection carousel with touch/mouse inertia drag physics, real-time depth-of-field blur, and click-to-focus orientation.',
-    category: '3D & Interactive Showcase',
+    category: 'Galleries & Carousels',
     tags: ['carousel', '3d', 'inertia', 'physics', 'perspective', 'depth-of-field', 'slider', 'interactive'],
     status: 'published',
     publishedAt: '2026-10-14',

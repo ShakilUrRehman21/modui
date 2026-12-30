@@ -5,7 +5,7 @@ export const numberTickerItem: ComponentRegistryItem = {
     slug: 'number-ticker',
     name: 'Number Ticker',
     description: 'Smooth vertical slot-machine rolling number counter with spring physics, individual column staggering, tabular numerals, and prefix/suffix formatting.',
-    category: 'Typography & Motion',
+    category: 'Cards & Surfaces',
     tags: ['counter', 'ticker', 'odometer', 'motion', 'spring', 'typography', 'numbers'],
     status: 'published',
     publishedAt: '2026-10-13',

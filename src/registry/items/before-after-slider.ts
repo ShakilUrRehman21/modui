@@ -5,7 +5,7 @@ export const beforeAfterSliderItem: ComponentRegistryItem = {
     slug: 'before-after-slider',
     name: 'Before-After Slider',
     description: 'Clean split comparison slider featuring smooth clip-path masking, tactile frosted glass handle, horizontal and vertical orientation, and center snap haptics.',
-    category: '3D & Interactive Showcase',
+    category: 'Galleries & Carousels',
     tags: ['slider', 'compare', 'before-after', 'split-view', 'clip-path', 'interactive', 'haptics'],
     status: 'published',
     publishedAt: '2026-10-18',

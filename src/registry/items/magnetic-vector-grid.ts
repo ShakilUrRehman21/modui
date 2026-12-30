@@ -6,7 +6,7 @@ export const magneticVectorGridItem: ComponentRegistryItem = {
   name: 'Interactive Magnetic Vector Grid',
   description:
     'Cursor-tracking HTML5 Canvas vector matrix with shortest-angle interpolation, ambient idle wave, and click-triggered radial shockwaves.',
-  category: '3D & Interactive Showcase',
+  category: 'Hero Sections',
   tags: [
     'canvas',
     'magnetic',

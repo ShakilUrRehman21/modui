@@ -5,7 +5,7 @@ export const radialOrbitHubItem: ComponentRegistryItem = {
     slug: 'radial-orbit-hub',
     name: 'Radial Orbit Hub',
     description: 'Central tactile core that blossoms into an elastic circular spring wheel with rotational inertia, haptic sound synthesis, and multiple layout modes.',
-    category: 'Buttons and Actions',
+    category: 'Interactive Controls',
     tags: ['radial', 'orbit', 'wheel', 'elastic', 'spring', 'action-menu', 'haptics', 'inertia'],
     status: 'published',
     publishedAt: '2026-10-16',

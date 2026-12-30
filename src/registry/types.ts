@@ -1,9 +1,15 @@
 export type ComponentCategory =
-  | 'Buttons and Actions'
+  | 'Hero Sections'
+  | '3D & WebGL'
+  | 'Galleries & Carousels'
+  | 'Cards & Surfaces'
+  | 'Cursor & Canvas FX'
+  | 'Typography'
+  | 'Buttons & Actions'
+  | 'Interactive Controls'
   | 'Status & Indicators'
-  | 'Typography & Motion'
-  | '3D & Interactive Showcase'
-  | 'Hero Sections';
+  | 'Layout & Timelines'
+  | 'Preloaders';
 
 export type ComponentStatus = 'published' | 'in-progress';
 
@@ -38,9 +44,15 @@ export interface ComponentRegistryItem {
 }
 
 export const COMPONENT_CATEGORIES: ComponentCategory[] = [
-  'Buttons and Actions',
-  'Status & Indicators',
-  'Typography & Motion',
-  '3D & Interactive Showcase',
   'Hero Sections',
+  '3D & WebGL',
+  'Galleries & Carousels',
+  'Cards & Surfaces',
+  'Cursor & Canvas FX',
+  'Typography',
+  'Buttons & Actions',
+  'Interactive Controls',
+  'Status & Indicators',
+  'Layout & Timelines',
+  'Preloaders',
 ];

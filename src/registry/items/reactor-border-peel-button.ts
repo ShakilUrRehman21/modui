@@ -6,7 +6,7 @@ export const reactorBorderPeelButtonItem: ComponentRegistryItem = {
   name: 'Reactor Border Peel Button',
   description:
     'Modern CTA button with decorative corner brackets that peel outward with spring physics on hover to reveal a chromatic glowing frame underneath, 3D magnetic cursor tilt, and Web Audio metallic split haptics.',
-  category: 'Buttons and Actions',
+  category: 'Buttons & Actions',
   tags: [
     'button',
     'cta',

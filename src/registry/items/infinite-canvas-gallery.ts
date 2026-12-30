@@ -6,7 +6,7 @@ export const infiniteCanvasGalleryItem: ComponentRegistryItem = {
   name: 'Infinite Canvas Gallery',
   description:
     '360° infinite draggable media canvas inspired by Cosmos, Are.na, and Apple design showcases. Features momentum fling physics with friction decay, toroidal seamless coordinate wrapping, live mini-radar HUD, and Web Audio acoustic micro-haptics.',
-  category: '3D & Interactive Showcase',
+  category: 'Galleries & Carousels',
   tags: [
     'Infinite',
     'Canvas',

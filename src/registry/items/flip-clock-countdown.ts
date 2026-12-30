@@ -6,7 +6,7 @@ export const flipClockCountdownItem: ComponentRegistryItem = {
   name: 'Flip Clock Countdown',
   description:
     '3D mechanical split-flap event countdown timer and precision clock. Features authentic folding leaf physics, realistic center axle hinge pins, perspective drop shadows, and synthesized Web Audio acoustic clacks.',
-  category: '3D & Interactive Showcase',
+  category: 'Status & Indicators',
   tags: [
     'flip-clock',
     'split-flap',

@@ -6,7 +6,7 @@ export const magneticSpotlightRevealItem: ComponentRegistryItem = {
   name: 'Magnetic Spotlight & Portal Reveal',
   description:
     'Cursor-following fluid aperture mask that reveals vivid underlying product mockups or colored graphics through a dark schematic layer. Features glowing border ring, spring velocity tracking, and smooth fluid transitions.',
-  category: '3D & Interactive Showcase',
+  category: 'Cards & Surfaces',
   tags: [
     'spotlight',
     'portal',

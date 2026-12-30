@@ -6,7 +6,7 @@ export const webglIridescentBlobItem: ComponentRegistryItem = {
   name: 'Interactive WebGL Iridescent Blob',
   description:
     'Real-time Three.js GLSL vertex-displaced Fresnel shader sphere with organic liquid morphing, drag-to-orbit inertia, pointer rim light, and Web Audio harmonic pulse.',
-  category: '3D & Interactive Showcase',
+  category: '3D & WebGL',
   tags: [
     'webgl',
     'threejs',

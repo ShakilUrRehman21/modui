@@ -6,7 +6,7 @@ export const cardStackItem: ComponentRegistryItem = {
     name: 'Card Stack',
     description:
       'Layered 3D card deck featuring calculated perspective offsets, smooth hover fan spread, tactile card fling cycle animations, and synthesized Web Audio acoustic haptics.',
-    category: '3D & Interactive Showcase',
+    category: 'Galleries & Carousels',
     tags: [
       'Card Stack',
       '3D Layering',

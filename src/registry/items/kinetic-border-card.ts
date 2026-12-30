@@ -6,7 +6,7 @@ export const kineticBorderCardItem: ComponentRegistryItem = {
   name: 'Interactive Kinetic Border Card',
   description:
     'Linear-inspired feature card with a pointer-tracking luminous border trace, subtle inner radial illumination, 3D micro-tilt, and Web Audio crystalline click chimes.',
-  category: '3D & Interactive Showcase',
+  category: 'Cards & Surfaces',
   tags: [
     'card',
     'border',

@@ -6,7 +6,7 @@ export const storyTimelineItem: ComponentRegistryItem = {
   name: 'Instagram Story Timeline',
   description:
     'Authentic Instagram-style story reel featuring 9:16 smartphone viewport card, top segmented progress bars, 3D desktop carousel stage, tap left/right navigation, long-press to pause, interactive voting polls, emoji reaction sliders, music visualizer stickers, and flying heart physics.',
-  category: '3D & Interactive Showcase',
+  category: 'Layout & Timelines',
   tags: [
     'Story',
     'Instagram',

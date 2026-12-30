@@ -6,7 +6,7 @@ export const halftoneRevealItem: ComponentRegistryItem = {
   name: 'Interactive Halftone Reveal',
   description:
     'Real-time WebGL halftone print shader that renders any photo with rotated mono, duotone, or color ink screens and reveals the crisp full-detail image beneath your cursor and click bursts.',
-  category: 'Typography & Motion',
+  category: 'Galleries & Carousels',
   tags: [
     'halftone',
     'reveal',

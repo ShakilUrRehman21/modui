@@ -96,8 +96,38 @@ export const InteractiveRippleTileGrid = forwardRef<
   },
   ref
 ) {
-  const resolvedRows = rows ?? (compact ? 5 : 8);
-  const resolvedCols = cols ?? (compact ? 10 : 16);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [autoSize, setAutoSize] = useState<{ rows: number; cols: number }>(() =>
+    compact ? { rows: 8, cols: 10 } : { rows: 10, cols: 20 }
+  );
+
+  useEffect(() => {
+    if (rows !== undefined && cols !== undefined) return undefined;
+    const el = containerRef.current;
+    if (!el || typeof window === 'undefined') return undefined;
+
+    const targetCell = compact ? 34 : 44;
+    const update = () => {
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      if (w <= 0 || h <= 0) return;
+      const nextCols = Math.max(4, Math.round(w / targetCell));
+      const nextRows = Math.max(3, Math.round(h / targetCell));
+      setAutoSize((prev) =>
+        prev.rows === nextRows && prev.cols === nextCols
+          ? prev
+          : { rows: nextRows, cols: nextCols }
+      );
+    };
+
+    update();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
+    ro?.observe(el);
+    return () => ro?.disconnect();
+  }, [compact, rows, cols]);
+
+  const resolvedRows = rows ?? autoSize.rows;
+  const resolvedCols = cols ?? autoSize.cols;
 
   const [litCells, setLitCells] = useState<Set<string>>(() => new Set());
   const [waveCells, setWaveCells] = useState<Set<string>>(() => new Set());
@@ -207,13 +237,23 @@ export const InteractiveRippleTileGrid = forwardRef<
   };
 
   const cells: React.ReactNode[] = [];
+  const centerR = (resolvedRows - 1) / 2;
+  const centerC = (resolvedCols - 1) / 2;
   for (let r = 0; r < resolvedRows; r++) {
     for (let c = 0; c < resolvedCols; c++) {
       const key = `${r}-${c}`;
-      // The inert catalog card shows one frame of the diamond wave.
-      const distance = Math.abs(r - Math.floor(resolvedRows / 2)) + Math.abs(c - Math.floor(resolvedCols / 2));
-      const isLit = litCells.has(key) || (preview && distance === 0);
-      const isWave = waveCells.has(key) || (preview && distance === 2);
+      const distance = Math.abs(r - centerR) + Math.abs(c - centerC);
+      const isLit = litCells.has(key);
+      const isWave = waveCells.has(key);
+      const previewClass = preview
+        ? distance <= 1.1
+          ? 'rtg-cell--preview-core'
+          : distance <= 2.6
+            ? 'rtg-cell--preview-mid'
+            : distance <= 4.1
+              ? 'rtg-cell--preview-outer'
+              : ''
+        : '';
       cells.push(
         <div
           key={key}
@@ -221,6 +261,7 @@ export const InteractiveRippleTileGrid = forwardRef<
             'rtg-cell',
             isLit ? 'rtg-cell--lit' : '',
             isWave ? 'rtg-cell--wave' : '',
+            previewClass,
           ]
             .filter(Boolean)
             .join(' ')}
@@ -233,6 +274,7 @@ export const InteractiveRippleTileGrid = forwardRef<
 
   return (
     <div
+      ref={containerRef}
       role="region"
       aria-label="Interactive Ripple Tile Grid"
       tabIndex={0}

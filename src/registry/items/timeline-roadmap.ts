@@ -6,7 +6,7 @@ export const timelineRoadmapItem: ComponentRegistryItem = {
     name: 'Timeline Roadmap',
     description:
       'Continuous progress spine connecting interactive milestone cards with status indicators, responsive vertical or horizontal layouts, keyboard navigation, and synthesized acoustic latch haptics.',
-    category: '3D & Interactive Showcase',
+    category: 'Layout & Timelines',
     tags: [
       'Timeline',
       'Roadmap',
