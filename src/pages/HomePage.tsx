@@ -1,5 +1,19 @@
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Box, CircleDot, LayoutTemplate, MousePointerClick, Type } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Box,
+  CircleDot,
+  CreditCard,
+  Images,
+  LayoutTemplate,
+  Loader,
+  MousePointerClick,
+  Rows3,
+  SlidersHorizontal,
+  Sparkles,
+  Type,
+} from 'lucide-react';
 import { COMPONENT_REGISTRY, COMPONENT_CATEGORIES } from '../registry/components';
 import { PreviewCard } from './PreviewCard';
 import SandboxSection from '../components/home/SandboxSection';
@@ -7,13 +21,30 @@ import { MotionStudy } from '../components/home/MotionStudy';
 import './HomePage.css';
 
 interface Props { onNavigate:(path:string)=>void; theme?:'light'|'dark' }
-const featured = ['reel-tape-deck','aperture-iris-lens','flip-clock-countdown',
-  'perspective-text-ribbon','tactile-color-palette-picker','interactive-popout-folder']
-  .flatMap(slug => COMPONENT_REGISTRY.filter(item => item.slug === slug));
+const featured = [
+  'webgl-optical-caustics-hero',
+  'webgl-crystal-facet',
+  'infinite-canvas-gallery',
+  'interactive-source-citations',
+  'terminal-code-diff',
+  'perspective-text-ribbon',
+].flatMap(slug => COMPONENT_REGISTRY.filter(item => item.slug === slug));
 const latest = [...COMPONENT_REGISTRY]
   .sort((a,b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''))
   .slice(0,6);
-const icons = [MousePointerClick, CircleDot, Type, Box, LayoutTemplate];
+const icons = [
+  LayoutTemplate,
+  Box,
+  Images,
+  CreditCard,
+  Sparkles,
+  Type,
+  MousePointerClick,
+  SlidersHorizontal,
+  CircleDot,
+  Rows3,
+  Loader,
+];
 
 export function HomePage({onNavigate,theme}:Props) {
   const [recent, setRecent] = useState(false);
