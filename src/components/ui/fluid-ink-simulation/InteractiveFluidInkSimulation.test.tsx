@@ -36,6 +36,7 @@ beforeEach(() => {
   } as unknown as typeof AudioContext;
 
   HTMLCanvasElement.prototype.getContext = vi.fn(() => ({
+    clearRect: vi.fn(),
     setTransform: vi.fn(),
     fillRect: vi.fn(),
     createRadialGradient: vi.fn(() => ({

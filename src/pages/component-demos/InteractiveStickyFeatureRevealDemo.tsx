@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   InteractiveStickyFeatureReveal,
@@ -7,7 +8,7 @@ import {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveStickyFeatureRevealDemo({ theme, thumbnail = false }: DemoProps) {
+export default function InteractiveStickyFeatureRevealDemo({ theme, thumbnail = false, replayKey = 0 }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -20,6 +21,7 @@ export default function InteractiveStickyFeatureRevealDemo({ theme, thumbnail = 
   const [activeTitle, setActiveTitle] = useState<string>('Anycast Dispatch');
 
   const revealRef = useRef<InteractiveStickyFeatureRevealHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => revealRef.current?.next());
 
   useEffect(() => {
     setVariant(isDark ? 'cobalt-rail' : 'porcelain-ink');

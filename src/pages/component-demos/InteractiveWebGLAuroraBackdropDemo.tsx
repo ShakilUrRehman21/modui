@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   InteractiveWebGLAuroraBackdrop,
@@ -7,7 +8,7 @@ import {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveWebGLAuroraBackdropDemo({ theme, thumbnail = false }: DemoProps) {
+export default function InteractiveWebGLAuroraBackdropDemo({ theme, thumbnail = false, frameClock, replayKey = 0 }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -21,6 +22,7 @@ export default function InteractiveWebGLAuroraBackdropDemo({ theme, thumbnail = 
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
   const auroraRef = useRef<InteractiveWebGLAuroraBackdropHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => auroraRef.current?.triggerSurge(), true);
 
   useEffect(() => {
     setVariant(isDark ? 'cobalt-aurora' : 'porcelain-aurora');
@@ -31,6 +33,7 @@ export default function InteractiveWebGLAuroraBackdropDemo({ theme, thumbnail = 
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <InteractiveWebGLAuroraBackdrop
+            frameClock={frameClock}
             compact={thumbnail}
             ref={auroraRef}
             variant={variant}

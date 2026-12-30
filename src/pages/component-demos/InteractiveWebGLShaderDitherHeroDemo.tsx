@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   InteractiveWebGLShaderDitherHero,
@@ -7,7 +8,7 @@ import {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveWebGLShaderDitherHeroDemo({ theme, thumbnail = false }: DemoProps) {
+export default function InteractiveWebGLShaderDitherHeroDemo({ theme, thumbnail = false, frameClock, replayKey = 0 }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -21,6 +22,7 @@ export default function InteractiveWebGLShaderDitherHeroDemo({ theme, thumbnail 
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
   const heroRef = useRef<InteractiveWebGLShaderDitherHeroHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => heroRef.current?.triggerRipple(), true);
 
   useEffect(() => {
     setVariant(isDark ? 'cobalt-ink' : 'porcelain-ink');
@@ -31,6 +33,7 @@ export default function InteractiveWebGLShaderDitherHeroDemo({ theme, thumbnail 
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <InteractiveWebGLShaderDitherHero
+            frameClock={frameClock}
             compact={thumbnail}
             ref={heroRef}
             variant={variant}

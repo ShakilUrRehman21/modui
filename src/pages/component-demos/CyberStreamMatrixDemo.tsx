@@ -4,7 +4,7 @@ import type { MatrixVariant, MatrixCharset } from '../../components/ui/matrix';
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function CyberStreamMatrixDemo({ theme, thumbnail = false }: DemoProps) {
+export default function CyberStreamMatrixDemo({ theme, thumbnail = false, frameClock }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   const [matrixVariant, setMatrixVariant] = useState<MatrixVariant>(() => isDark ? 'dark-obsidian' : 'studio-light');
@@ -23,6 +23,7 @@ export default function CyberStreamMatrixDemo({ theme, thumbnail = false }: Demo
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <CyberStreamMatrix
+            frameClock={frameClock}
             variant={matrixVariant}
             charset={matrixCharset}
             speed={matrixSpeed}

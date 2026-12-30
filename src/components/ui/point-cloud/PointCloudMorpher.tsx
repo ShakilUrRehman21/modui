@@ -6,6 +6,7 @@ export type PointCloudVariant = 'cyber-violet' | 'matrix-emerald' | 'solar-amber
 export type PointCloudTheme = 'auto' | 'light' | 'dark';
 
 export interface PointCloudMorpherProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange'> {
+  frameClock?: Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>;
   /** Target 3D geometric shape */
   topology?: PointCloudTopology;
   /** Chromatic color theme */
@@ -135,6 +136,7 @@ const TOPOLOGIES: { id: PointCloudTopology; label: string; icon: string }[] = [
 ];
 
 export const PointCloudMorpher: React.FC<PointCloudMorpherProps> = ({
+  frameClock = globalThis,
   topology: controlledTopology,
   variant = 'cyber-violet',
   theme: themeMode = 'auto',
@@ -528,13 +530,13 @@ export const PointCloudMorpher: React.FC<PointCloudMorpherProps> = ({
       }
       ctx.globalAlpha = 1.0;
 
-      animFrameRef.current = requestAnimationFrame(render);
+      animFrameRef.current = frameClock.requestAnimationFrame(render);
     };
 
     render();
 
     return () => {
-      if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
+      if (animFrameRef.current) frameClock.cancelAnimationFrame(animFrameRef.current);
       window.removeEventListener('resize', handleResize);
     };
   }, [variant, activeTheme, showConstellations, constellationDistance, autoRotate, rotationSpeed, interactiveVortex, compact]);

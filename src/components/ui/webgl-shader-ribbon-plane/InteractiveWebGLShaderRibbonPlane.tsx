@@ -18,6 +18,7 @@ export type ShaderRibbonVariant =
 export type ShaderRibbonPattern = 'silk' | 'ripple' | 'ridged';
 
 export interface InteractiveWebGLShaderRibbonPlaneProps {
+  frameClock?: Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>;
   /** Color theme for contour lines and backdrop */
   variant?: ShaderRibbonVariant;
   /** Wave field topology */
@@ -169,6 +170,7 @@ export const InteractiveWebGLShaderRibbonPlane = forwardRef<
   InteractiveWebGLShaderRibbonPlaneProps
 >(function InteractiveWebGLShaderRibbonPlane(
   {
+    frameClock = globalThis,
     variant = 'cobalt-silk',
     pattern = 'silk',
     amplitude = 1,
@@ -300,10 +302,10 @@ export const InteractiveWebGLShaderRibbonPlane = forwardRef<
     let isStageVisible = true;
     const shouldRun = () => isDocVisible && isStageVisible;
     const startLoop = () => {
-      if (!rafId && shouldRun()) rafId = requestAnimationFrame(renderFrame);
+      if (!rafId && shouldRun()) rafId = frameClock.requestAnimationFrame(renderFrame);
     };
     const stopLoop = () => {
-      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      if (rafId) { frameClock.cancelAnimationFrame(rafId); rafId = 0; }
     };
     const onVisChange = () => {
       isDocVisible = !document.hidden;
@@ -371,10 +373,10 @@ export const InteractiveWebGLShaderRibbonPlane = forwardRef<
       material.uniforms.uCrestColor.value.setRGB(...activePal.crest);
 
       renderer?.render(scene, camera);
-      rafId = shouldRun() ? requestAnimationFrame(renderFrame) : 0;
+      rafId = shouldRun() ? frameClock.requestAnimationFrame(renderFrame) : 0;
     };
 
-    rafId = requestAnimationFrame(renderFrame);
+    rafId = frameClock.requestAnimationFrame(renderFrame);
 
     return () => {
       stopLoop();

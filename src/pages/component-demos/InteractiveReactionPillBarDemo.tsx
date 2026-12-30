@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import { useDemoVariant } from './useDemoVariant';
 import React, { useState, useRef } from 'react';
 import {
@@ -10,7 +11,7 @@ import {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveReactionPillBarDemo({ theme, thumbnail = false }: DemoProps) {
+export default function InteractiveReactionPillBarDemo({ theme, thumbnail = false, replayKey = 0 }: DemoProps) {
   const isDark =
     theme
       ? theme === 'dark'
@@ -26,6 +27,10 @@ export default function InteractiveReactionPillBarDemo({ theme, thumbnail = fals
   const [lastEvent, setLastEvent] = useState<string | null>(null);
 
   const dockRef = useRef<InteractiveReactionPillBarHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => {
+    const first = dockRef.current?.getReactions()[0];
+    if (first) dockRef.current?.toggleReaction(first.id);
+  });
 
   const handleToggle = (item: ReactionItem) => {
     setLastEvent(

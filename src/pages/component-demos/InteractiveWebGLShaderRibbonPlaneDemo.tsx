@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   InteractiveWebGLShaderRibbonPlane,
@@ -8,7 +9,7 @@ import {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveWebGLShaderRibbonPlaneDemo({ theme, thumbnail = false }: DemoProps) {
+export default function InteractiveWebGLShaderRibbonPlaneDemo({ theme, thumbnail = false, frameClock, replayKey = 0 }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -22,6 +23,7 @@ export default function InteractiveWebGLShaderRibbonPlaneDemo({ theme, thumbnail
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
   const ribbonRef = useRef<InteractiveWebGLShaderRibbonPlaneHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => ribbonRef.current?.triggerRipple(), true);
 
   useEffect(() => {
     setVariant(isDark ? 'cobalt-silk' : 'porcelain-silk');
@@ -32,6 +34,7 @@ export default function InteractiveWebGLShaderRibbonPlaneDemo({ theme, thumbnail
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <InteractiveWebGLShaderRibbonPlane
+            frameClock={frameClock}
             compact={thumbnail}
             ref={ribbonRef}
             variant={variant}

@@ -16,6 +16,7 @@ export type SilkShaderVariant =
   | 'porcelain-silk';
 
 export interface InteractiveWebGLSilkShaderProps {
+  frameClock?: Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>;
   /** Color theme for silk folds and hero typography */
   variant?: SilkShaderVariant;
   /** Animation speed multiplier */
@@ -173,6 +174,7 @@ export const InteractiveWebGLSilkShader = forwardRef<
   InteractiveWebGLSilkShaderProps
 >(function InteractiveWebGLSilkShader(
   {
+    frameClock = globalThis,
     variant = 'cobalt-silk',
     speed = 1,
     scale = 1,
@@ -273,10 +275,10 @@ export const InteractiveWebGLSilkShader = forwardRef<
     let isStageVisible = true;
     const shouldRun = () => isDocVisible && isStageVisible;
     const startLoop = () => {
-      if (!rafId && shouldRun()) rafId = requestAnimationFrame(renderFrame);
+      if (!rafId && shouldRun()) rafId = frameClock.requestAnimationFrame(renderFrame);
     };
     const stopLoop = () => {
-      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      if (rafId) { frameClock.cancelAnimationFrame(rafId); rafId = 0; }
     };
     const onVisChange = () => {
       isDocVisible = !document.hidden;
@@ -333,10 +335,10 @@ export const InteractiveWebGLSilkShader = forwardRef<
       material.uniforms.uAccentColor.value.setRGB(...activePal.accent);
 
       renderer?.render(scene, camera);
-      rafId = shouldRun() ? requestAnimationFrame(renderFrame) : 0;
+      rafId = shouldRun() ? frameClock.requestAnimationFrame(renderFrame) : 0;
     };
 
-    rafId = requestAnimationFrame(renderFrame);
+    rafId = frameClock.requestAnimationFrame(renderFrame);
 
     return () => {
       stopLoop();

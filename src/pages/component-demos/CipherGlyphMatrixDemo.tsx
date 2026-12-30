@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import { useDemoVariant } from './useDemoVariant';
 import React, { useState, useRef } from 'react';
 import { CipherGlyphMatrix } from '../../components/ui/cipher-glyph';
@@ -16,7 +17,7 @@ const PHRASES = [
   'DECENTRALIZED_NEXUS',
 ];
 
-export default function CipherGlyphMatrixDemo({ theme, thumbnail = false }: DemoProps) {
+export default function CipherGlyphMatrixDemo({ theme, thumbnail = false, replayKey = 0 }: DemoProps) {
   const isDark =
     theme
       ? theme === 'dark'
@@ -32,6 +33,8 @@ export default function CipherGlyphMatrixDemo({ theme, thumbnail = false }: Demo
 
   const triggerRef = useRef<(() => void) | null>(null);
 
+  useThumbnailReplay(thumbnail, replayKey, () => triggerRef.current?.());
+
   const handleManualScramble = () => {
     triggerRef.current?.();
   };
@@ -42,6 +45,7 @@ export default function CipherGlyphMatrixDemo({ theme, thumbnail = false }: Demo
         <div className="modui-bleed-surface modui-bleed-surface--composite">
           <CipherGlyphMatrix
             compact={thumbnail}
+            autoStart={!thumbnail}
             text={PHRASES}
             charset={charset}
             choreography={choreography}

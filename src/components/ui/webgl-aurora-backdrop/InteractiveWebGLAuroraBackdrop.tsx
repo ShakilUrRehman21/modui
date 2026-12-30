@@ -16,6 +16,7 @@ export type AuroraBackdropVariant =
   | 'porcelain-aurora';
 
 export interface InteractiveWebGLAuroraBackdropProps {
+  frameClock?: Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>;
   /** Color theme for aurora bands and hero typography */
   variant?: AuroraBackdropVariant;
   /** Aurora animation speed multiplier */
@@ -190,6 +191,7 @@ export const InteractiveWebGLAuroraBackdrop = forwardRef<
   InteractiveWebGLAuroraBackdropProps
 >(function InteractiveWebGLAuroraBackdrop(
   {
+    frameClock = globalThis,
     variant = 'cobalt-aurora',
     speed = 1,
     intensity = 1,
@@ -290,10 +292,10 @@ export const InteractiveWebGLAuroraBackdrop = forwardRef<
     let isStageVisible = true;
     const shouldRun = () => isDocVisible && isStageVisible;
     const startLoop = () => {
-      if (!rafId && shouldRun()) rafId = requestAnimationFrame(renderFrame);
+      if (!rafId && shouldRun()) rafId = frameClock.requestAnimationFrame(renderFrame);
     };
     const stopLoop = () => {
-      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      if (rafId) { frameClock.cancelAnimationFrame(rafId); rafId = 0; }
     };
     const onVisChange = () => {
       isDocVisible = !document.hidden;
@@ -350,10 +352,10 @@ export const InteractiveWebGLAuroraBackdrop = forwardRef<
       material.uniforms.uColor3.value.setRGB(...activePal.c3);
 
       renderer?.render(scene, camera);
-      rafId = shouldRun() ? requestAnimationFrame(renderFrame) : 0;
+      rafId = shouldRun() ? frameClock.requestAnimationFrame(renderFrame) : 0;
     };
 
-    rafId = requestAnimationFrame(renderFrame);
+    rafId = frameClock.requestAnimationFrame(renderFrame);
 
     return () => {
       stopLoop();

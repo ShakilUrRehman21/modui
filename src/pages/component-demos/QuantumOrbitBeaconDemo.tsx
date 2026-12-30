@@ -4,7 +4,7 @@ import type { QuantumOrbitState, QuantumOrbitSize } from '../../components/ui/qu
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function QuantumOrbitBeaconDemo({ theme, thumbnail = false }: DemoProps) {
+export default function QuantumOrbitBeaconDemo({ theme, thumbnail = false, frameClock }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   const [beaconState, setBeaconState] = useState<QuantumOrbitState>('optimal');
@@ -19,6 +19,7 @@ export default function QuantumOrbitBeaconDemo({ theme, thumbnail = false }: Dem
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface modui-bleed-surface--composite">
           <QuantumOrbitBeacon
+            frameClock={frameClock}
             compact={thumbnail}
             theme={theme}
             state={beaconState}

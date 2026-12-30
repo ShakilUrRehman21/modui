@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   InteractiveFloatingTestimonialStack,
@@ -7,7 +8,7 @@ import {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveFloatingTestimonialStackDemo({ theme, thumbnail = false }: DemoProps) {
+export default function InteractiveFloatingTestimonialStackDemo({ theme, thumbnail = false, replayKey = 0 }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -21,6 +22,7 @@ export default function InteractiveFloatingTestimonialStackDemo({ theme, thumbna
   const [activeAuthor, setActiveAuthor] = useState<string>('Sarah Chen');
 
   const stackRef = useRef<InteractiveFloatingTestimonialStackHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => stackRef.current?.next());
 
   useEffect(() => {
     setVariant(isDark ? 'cobalt-deck' : 'porcelain-ink');

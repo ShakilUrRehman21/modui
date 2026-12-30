@@ -1,11 +1,17 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import React, { useState, useEffect } from 'react';
 import { FluidElasticAccordion } from '../../components/ui/accordion';
 import type { FluidAccordionOrientation, FluidAccordionVariant, FluidAccordionTrigger, FluidAccordionSpring } from '../../components/ui/accordion';
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function FluidElasticAccordionDemo({ theme, thumbnail = false }: DemoProps) {
+export default function FluidElasticAccordionDemo({ theme, thumbnail = false, replayKey = 0 }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
+
+  const [previewPanel, setPreviewPanel] = useState('spatial');
+  useThumbnailReplay(thumbnail, replayKey, () => {
+    setPreviewPanel(panel => panel === 'spatial' ? 'rotary' : 'spatial');
+  });
 
   const [accordionOrientation, setAccordionOrientation] = useState<FluidAccordionOrientation>('horizontal');
     const [accordionVariant, setAccordionVariant] = useState<FluidAccordionVariant>(() => isDark ? 'dark' : 'light');
@@ -24,6 +30,7 @@ export default function FluidElasticAccordionDemo({ theme, thumbnail = false }: 
       <div className="modui-canvas-stage">
         <div style={{ width: '100%', maxWidth: '960px', margin: '0 auto', }}>
                         <FluidElasticAccordion
+                          activeId={thumbnail ? previewPanel : undefined}
                           items={[
                             {
                               id: 'spatial',

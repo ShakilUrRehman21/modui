@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   InteractiveWebGLOpticalCausticsHero,
@@ -7,7 +8,7 @@ import {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveWebGLOpticalCausticsHeroDemo({ theme, thumbnail = false }: DemoProps) {
+export default function InteractiveWebGLOpticalCausticsHeroDemo({ theme, thumbnail = false, frameClock, replayKey = 0 }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -21,6 +22,7 @@ export default function InteractiveWebGLOpticalCausticsHeroDemo({ theme, thumbna
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
   const heroRef = useRef<InteractiveWebGLOpticalCausticsHeroHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => heroRef.current?.triggerCausticSurge(), true);
 
   useEffect(() => {
     setVariant(isDark ? 'ocean-caustics' : 'porcelain-caustics');
@@ -31,6 +33,7 @@ export default function InteractiveWebGLOpticalCausticsHeroDemo({ theme, thumbna
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <InteractiveWebGLOpticalCausticsHero
+            frameClock={frameClock}
             compact={thumbnail}
             ref={heroRef}
             variant={variant}

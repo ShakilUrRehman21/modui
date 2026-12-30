@@ -1,3 +1,4 @@
+import { useThumbnailPlayback } from './useThumbnailReplay';
 import { useDemoVariant } from './useDemoVariant';
 import React, { useState } from 'react';
 import { FlipClockCountdown } from '../../components/ui/flip-clock';
@@ -9,7 +10,8 @@ import type {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function FlipClockCountdownDemo({ theme, thumbnail = false }: DemoProps) {
+export default function FlipClockCountdownDemo({ theme, thumbnail = false, replayKey = 0 }: DemoProps) {
+  const playing = useThumbnailPlayback(thumbnail, replayKey);
   const isDark =
     theme
       ? theme === 'dark'
@@ -38,6 +40,7 @@ export default function FlipClockCountdownDemo({ theme, thumbnail = false }: Dem
           }}
         >
           <FlipClockCountdown
+            paused={thumbnail && !playing}
             variant={variant}
             size={size}
             mode={mode}

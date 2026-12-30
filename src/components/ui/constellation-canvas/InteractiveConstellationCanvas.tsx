@@ -14,6 +14,7 @@ export type ConstellationCanvasVariant =
   | 'porcelain-ink';
 
 export interface InteractiveConstellationCanvasProps {
+  frameClock?: Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>;
   /** Color theme for nodes and connecting filaments */
   variant?: ConstellationCanvasVariant;
   /** Number of autonomous drifting nodes */
@@ -109,6 +110,7 @@ export const InteractiveConstellationCanvas = forwardRef<
   InteractiveConstellationCanvasProps
 >(function InteractiveConstellationCanvas(
   {
+    frameClock = globalThis,
     variant = 'cobalt-mesh',
     nodeCount,
     linkDistance,
@@ -282,14 +284,14 @@ export const InteractiveConstellationCanvas = forwardRef<
       }
 
       if (!reducedMotion) {
-        rafId = requestAnimationFrame(renderFrame);
+        rafId = frameClock.requestAnimationFrame(renderFrame);
       }
     };
 
     renderFrame();
 
     return () => {
-      cancelAnimationFrame(rafId);
+      frameClock.cancelAnimationFrame(rafId);
       ro?.disconnect();
     };
   }, [variant, resolvedCount, resolvedLinkDist, compact, seedNodes]);

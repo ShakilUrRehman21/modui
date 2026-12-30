@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   InteractiveWebGLFaultyTerminal,
@@ -7,7 +8,7 @@ import {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveWebGLFaultyTerminalDemo({ theme, thumbnail = false }: DemoProps) {
+export default function InteractiveWebGLFaultyTerminalDemo({ theme, thumbnail = false, frameClock, replayKey = 0 }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -21,6 +22,7 @@ export default function InteractiveWebGLFaultyTerminalDemo({ theme, thumbnail = 
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
   const termRef = useRef<InteractiveWebGLFaultyTerminalHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => termRef.current?.triggerGlitch(), true);
 
   useEffect(() => {
     setVariant(isDark ? 'phosphor-emerald' : 'porcelain-crt');
@@ -31,6 +33,7 @@ export default function InteractiveWebGLFaultyTerminalDemo({ theme, thumbnail = 
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <InteractiveWebGLFaultyTerminal
+            frameClock={frameClock}
             compact={thumbnail}
             ref={termRef}
             variant={variant}

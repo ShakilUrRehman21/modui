@@ -16,6 +16,7 @@ export type ShaderDitherVariant =
   | 'porcelain-ink';
 
 export interface InteractiveWebGLShaderDitherHeroProps {
+  frameClock?: Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>;
   /** Color theme for Bayer dithered fluid and hero typography */
   variant?: ShaderDitherVariant;
   /** Animation speed multiplier */
@@ -218,6 +219,7 @@ export const InteractiveWebGLShaderDitherHero = forwardRef<
   InteractiveWebGLShaderDitherHeroProps
 >(function InteractiveWebGLShaderDitherHero(
   {
+    frameClock = globalThis,
     variant = 'cobalt-ink',
     speed = 1,
     pixelScale = 3,
@@ -319,11 +321,11 @@ export const InteractiveWebGLShaderDitherHero = forwardRef<
     let isStageVisible = true;
     const shouldRun = () => isDocVisible && isStageVisible;
     const startLoop = () => {
-      if (!rafId && shouldRun()) rafId = requestAnimationFrame(renderFrame);
+      if (!rafId && shouldRun()) rafId = frameClock.requestAnimationFrame(renderFrame);
     };
     const stopLoop = () => {
       if (rafId) {
-        cancelAnimationFrame(rafId);
+        frameClock.cancelAnimationFrame(rafId);
         rafId = 0;
       }
     };
@@ -390,10 +392,10 @@ export const InteractiveWebGLShaderDitherHero = forwardRef<
       material.uniforms.uAccentColor.value.setRGB(...activePal.accent);
 
       renderer?.render(scene, camera);
-      rafId = shouldRun() ? requestAnimationFrame(renderFrame) : 0;
+      rafId = shouldRun() ? frameClock.requestAnimationFrame(renderFrame) : 0;
     };
 
-    rafId = requestAnimationFrame(renderFrame);
+    rafId = frameClock.requestAnimationFrame(renderFrame);
 
     return () => {
       stopLoop();

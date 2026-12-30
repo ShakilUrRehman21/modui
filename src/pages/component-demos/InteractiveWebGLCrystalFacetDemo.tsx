@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   InteractiveWebGLCrystalFacet,
@@ -8,7 +9,7 @@ import {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveWebGLCrystalFacetDemo({ theme, thumbnail = false }: DemoProps) {
+export default function InteractiveWebGLCrystalFacetDemo({ theme, thumbnail = false, frameClock, replayKey = 0 }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -22,6 +23,7 @@ export default function InteractiveWebGLCrystalFacetDemo({ theme, thumbnail = fa
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
   const crystalRef = useRef<InteractiveWebGLCrystalFacetHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => crystalRef.current?.nextCut(), true);
 
   useEffect(() => {
     setVariant(isDark ? 'cobalt-sapphire' : 'porcelain-quartz');
@@ -32,6 +34,7 @@ export default function InteractiveWebGLCrystalFacetDemo({ theme, thumbnail = fa
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <InteractiveWebGLCrystalFacet
+            frameClock={frameClock}
             compact={thumbnail}
             ref={crystalRef}
             variant={variant}

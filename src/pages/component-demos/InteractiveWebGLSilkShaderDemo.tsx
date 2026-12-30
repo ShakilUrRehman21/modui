@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   InteractiveWebGLSilkShader,
@@ -7,7 +8,7 @@ import {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveWebGLSilkShaderDemo({ theme, thumbnail = false }: DemoProps) {
+export default function InteractiveWebGLSilkShaderDemo({ theme, thumbnail = false, frameClock, replayKey = 0 }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -21,6 +22,7 @@ export default function InteractiveWebGLSilkShaderDemo({ theme, thumbnail = fals
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
   const silkRef = useRef<InteractiveWebGLSilkShaderHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => silkRef.current?.triggerRipple(), true);
 
   useEffect(() => {
     setVariant(isDark ? 'cobalt-silk' : 'porcelain-silk');
@@ -31,6 +33,7 @@ export default function InteractiveWebGLSilkShaderDemo({ theme, thumbnail = fals
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <InteractiveWebGLSilkShader
+            frameClock={frameClock}
             compact={thumbnail}
             ref={silkRef}
             variant={variant}

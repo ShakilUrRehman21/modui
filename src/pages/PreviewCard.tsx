@@ -3,6 +3,8 @@ import { ArrowUpRight } from 'lucide-react';
 import type { ComponentRegistryItem } from '../registry/components';
 import { trackPreviewOpen } from '../lib/analytics';
 import { COMPONENT_DEMOS, DEMO_LOADERS } from './component-demos';
+import { reducedMotion } from './component-demos/useThumbnailReplay';
+import { createPreviewClock } from './previewClock';
 import './ComponentDetailPage.css';
 import './PreviewCard.css';
 
@@ -39,9 +41,30 @@ const layoutWidths: Record<string, number> = {
   'true-focus-text': 540,
 };
 
-function Thumbnail({ slug, theme }: { slug: string; theme: Props['theme'] }) {
+function Thumbnail({ slug, theme, hoverKey }: { slug: string; theme: Props['theme']; hoverKey: number }) {
   const Demo = COMPONENT_DEMOS[slug];
   const layout = useRef<HTMLDivElement>(null);
+  const [frameClock] = useState(createPreviewClock);
+
+  useEffect(() => {
+    const preference = window.matchMedia?.(reducedMotion);
+    const play = () => {
+      frameClock.play(!!preference?.matches);
+      const content = layout.current;
+      if (content && hoverKey > 0 && !preference?.matches) {
+        // Finished CSS animations without fill no longer appear in getAnimations().
+        content.classList.add('catalog-restarting');
+        void content.offsetWidth;
+        content.classList.remove('catalog-restarting');
+      }
+    };
+    play();
+    preference?.addEventListener?.('change', play);
+    return () => {
+      preference?.removeEventListener?.('change', play);
+      frameClock.pause();
+    };
+  }, [frameClock, hoverKey]);
 
   useLayoutEffect(() => {
     const content = layout.current;
@@ -62,7 +85,7 @@ function Thumbnail({ slug, theme }: { slug: string; theme: Props['theme'] }) {
 
   return (
     <div className="catalog-layout" ref={layout} style={{ width: layoutWidths[slug] ?? 680 }}>
-      <Demo thumbnail theme={theme} />
+      <Demo thumbnail theme={theme} replayKey={hoverKey} frameClock={frameClock} />
     </div>
   );
 }
@@ -75,7 +98,11 @@ class CardBoundary extends React.Component<React.PropsWithChildren, { failed: bo
 
 export function PreviewCard({ comp, theme, onNavigate, priority = false }: Props) {
   const stage = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(priority || typeof IntersectionObserver === 'undefined');
+  const [visible, setVisible] = useState(typeof IntersectionObserver === 'undefined');
+  const [hoverKey, setHoverKey] = useState(0);
+  const replay = () => {
+    if (!window.matchMedia?.(reducedMotion).matches) setHoverKey(key => key + 1);
+  };
 
   useEffect(() => {
     const node = stage.current;
@@ -86,20 +113,21 @@ export function PreviewCard({ comp, theme, onNavigate, priority = false }: Props
       void load?.().catch(() => {});
       warm.disconnect();
     }, { rootMargin: '600px' });
-    if (!priority) warm.observe(node);
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting),
-      { rootMargin: '140px' });
+    if (priority) void DEMO_LOADERS[comp.slug as keyof typeof DEMO_LOADERS]?.().catch(() => {});
+    else warm.observe(node);
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
     observer.observe(node);
     return () => { observer.disconnect(); warm.disconnect(); };
   }, [comp.slug, priority]);
 
   return (
-    <article className="sample">
+    <article className="sample" onPointerEnter={replay}
+      onFocus={event => { if (event.target.matches(':focus-visible')) replay(); }}>
       <div ref={stage} className="catalog-stage" inert>
         {visible && (
           <CardBoundary key={comp.slug}>
             <Suspense fallback={<div className="sample-loading" />}>
-              <Thumbnail slug={comp.slug} theme={theme} />
+              <Thumbnail slug={comp.slug} theme={theme} hoverKey={hoverKey} />
             </Suspense>
           </CardBoundary>
         )}

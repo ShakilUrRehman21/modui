@@ -19,7 +19,7 @@ export const rippleTileGridItem: ComponentRegistryItem = {
   ],
   status: 'published',
   publishedAt: '2026-12-06',
-  updatedAt: '2026-12-06',
+  updatedAt: '2026-12-30',
   version: '1.0.0',
   sourceLocation:
     'src/components/ui/ripple-tile-grid/InteractiveRippleTileGrid.tsx',
@@ -54,13 +54,13 @@ export function HeroTileBackdrop() {
       name: 'rows',
       type: 'number',
       defaultValue: '8',
-      description: 'Number of tile rows (defaults to 5 in compact mode).',
+      description: 'Fixed row count. When omitted, adapts to height after measuring, starting at 8 rows or 5 in compact mode.',
     },
     {
       name: 'cols',
       type: 'number',
       defaultValue: '16',
-      description: 'Number of tile columns (defaults to 10 in compact mode).',
+      description: 'Fixed column count. When omitted, adapts to width after measuring, starting at 16 columns or 10 in compact mode.',
     },
     {
       name: 'waveSpeed',

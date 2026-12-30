@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   InteractiveWebGLKaleidoPrismHero,
@@ -7,7 +8,7 @@ import {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveWebGLKaleidoPrismHeroDemo({ theme, thumbnail = false }: DemoProps) {
+export default function InteractiveWebGLKaleidoPrismHeroDemo({ theme, thumbnail = false, frameClock, replayKey = 0 }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -21,6 +22,7 @@ export default function InteractiveWebGLKaleidoPrismHeroDemo({ theme, thumbnail 
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
   const heroRef = useRef<InteractiveWebGLKaleidoPrismHeroHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => heroRef.current?.triggerSymmetryPulse(), true);
 
   useEffect(() => {
     setVariant(isDark ? 'prism-cobalt' : 'porcelain-prism');
@@ -31,6 +33,7 @@ export default function InteractiveWebGLKaleidoPrismHeroDemo({ theme, thumbnail 
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <InteractiveWebGLKaleidoPrismHero
+            frameClock={frameClock}
             compact={thumbnail}
             ref={heroRef}
             variant={variant}

@@ -15,6 +15,7 @@ export type UnfoldShowcaseVariant =
   | 'porcelain-ink';
 
 export interface Interactive3DUnfoldShowcaseProps {
+  frameClock?: Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>;
   /** Color theme for the unfolding console frame */
   variant?: UnfoldShowcaseVariant;
   /** Maximum isometric pitch angle in degrees when folded */
@@ -82,6 +83,7 @@ export const Interactive3DUnfoldShowcase = forwardRef<
   Interactive3DUnfoldShowcaseProps
 >(function Interactive3DUnfoldShowcase(
   {
+    frameClock = globalThis,
     variant = 'cobalt-console',
     maxPitch = 24,
     title = 'MODUI · TELEMETRY CONSOLE',
@@ -144,11 +146,11 @@ export const Interactive3DUnfoldShowcase = forwardRef<
         setProgress(currentRef.current);
         onProgressChange?.(currentRef.current);
       }
-      rafId = requestAnimationFrame(tick);
+      rafId = frameClock.requestAnimationFrame(tick);
     };
 
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    rafId = frameClock.requestAnimationFrame(tick);
+    return () => frameClock.cancelAnimationFrame(rafId);
   }, [reducedMotion, onProgressChange]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {

@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import { useDemoVariant } from './useDemoVariant';
 import React, { useState, useRef } from 'react';
 import {
@@ -9,7 +10,7 @@ import {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function PrismaticBorderBeamButtonDemo({ theme, thumbnail = false }: DemoProps) {
+export default function PrismaticBorderBeamButtonDemo({ theme, thumbnail = false, replayKey = 0 }: DemoProps) {
   const isDark =
     theme
       ? theme === 'dark'
@@ -26,6 +27,7 @@ export default function PrismaticBorderBeamButtonDemo({ theme, thumbnail = false
   const [clickCount, setClickCount] = useState<number>(0);
 
   const btnRef = useRef<PrismaticBorderBeamButtonHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => btnRef.current?.triggerPulse());
 
   const handleSimulatedDeploy = () => {
     setClickCount((c) => c + 1);

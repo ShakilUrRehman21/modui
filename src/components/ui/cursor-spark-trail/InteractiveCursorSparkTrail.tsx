@@ -15,6 +15,7 @@ export type CursorSparkTrailVariant =
 
 export interface InteractiveCursorSparkTrailProps
   extends React.HTMLAttributes<HTMLDivElement> {
+  frameClock?: Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>;
   children?: React.ReactNode;
   variant?: CursorSparkTrailVariant;
   sparkCount?: number;
@@ -84,6 +85,7 @@ export const InteractiveCursorSparkTrail = forwardRef<
   InteractiveCursorSparkTrailProps
 >(function InteractiveCursorSparkTrail(
   {
+    frameClock = globalThis,
     children,
     variant = 'monochrome',
     sparkCount = 10,
@@ -299,13 +301,13 @@ export const InteractiveCursorSparkTrail = forwardRef<
         }
       }
 
-      rafRef.current = requestAnimationFrame(render);
+      rafRef.current = frameClock.requestAnimationFrame(render);
     };
 
-    if (!staticPreview) rafRef.current = requestAnimationFrame(render);
+    if (!staticPreview) rafRef.current = frameClock.requestAnimationFrame(render);
 
     return () => {
-      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+      if (rafRef.current !== null) frameClock.cancelAnimationFrame(rafRef.current);
       ro?.disconnect();
     };
   }, [variant, enableTrail, trailWidth, preview, soundEnabled, spawnBurstAt]);

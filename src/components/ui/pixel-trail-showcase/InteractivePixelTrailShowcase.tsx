@@ -16,6 +16,7 @@ export type PixelTrailVariant =
 export type PixelTrailShape = 'square' | 'rounded' | 'circle';
 
 export interface InteractivePixelTrailShowcaseProps {
+  frameClock?: Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>;
   /** Color theme for illuminated pixel trail cells */
   variant?: PixelTrailVariant;
   /** Geometry of each pixel cell */
@@ -109,6 +110,7 @@ export const InteractivePixelTrailShowcase = forwardRef<
   InteractivePixelTrailShowcaseProps
 >(function InteractivePixelTrailShowcase(
   {
+    frameClock = globalThis,
     variant = 'cobalt-pixel',
     shape = 'rounded',
     pixelSize,
@@ -269,14 +271,14 @@ export const InteractivePixelTrailShowcase = forwardRef<
       });
 
       if (!reducedMotion) {
-        rafId = requestAnimationFrame(renderFrame);
+        rafId = frameClock.requestAnimationFrame(renderFrame);
       }
     };
 
     renderFrame();
 
     return () => {
-      cancelAnimationFrame(rafId);
+      frameClock.cancelAnimationFrame(rafId);
       ro?.disconnect();
     };
   }, [variant, shape, resolvedSize, fadeDuration, compact, igniteCell]);

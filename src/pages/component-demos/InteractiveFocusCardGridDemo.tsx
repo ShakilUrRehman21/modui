@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   InteractiveFocusCardGrid,
@@ -8,7 +9,7 @@ import {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveFocusCardGridDemo({ theme, thumbnail = false }: DemoProps) {
+export default function InteractiveFocusCardGridDemo({ theme, thumbnail = false, replayKey = 0 }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -22,6 +23,7 @@ export default function InteractiveFocusCardGridDemo({ theme, thumbnail = false 
   const [selectedTitle, setSelectedTitle] = useState<string>('None');
 
   const gridRef = useRef<InteractiveFocusCardGridHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => gridRef.current?.selectCard(replayKey % 2 ? 'compute' : 'retrieval'));
 
   useEffect(() => {
     setVariant(isDark ? 'cobalt-focus' : 'porcelain-ink');

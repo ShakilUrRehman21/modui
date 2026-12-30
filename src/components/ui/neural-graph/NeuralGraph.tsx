@@ -34,6 +34,7 @@ export interface SynapticPulse {
 }
 
 export interface NeuralGraphProps extends React.HTMLAttributes<HTMLDivElement> {
+  frameClock?: Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>;
   /** Visual surface theme and accent palette (default: 'studio-light') */
   variant?: NeuralGraphVariant;
   /** Custom nodes array */
@@ -323,6 +324,7 @@ function playReleaseDetent() {
 }
 
 export const NeuralGraph: React.FC<NeuralGraphProps> = ({
+  frameClock = globalThis,
   variant = 'studio-light',
   nodes: customNodes,
   edges: customEdges,
@@ -845,13 +847,13 @@ export const NeuralGraph: React.FC<NeuralGraphProps> = ({
 
       ctx.restore();
 
-      animId = requestAnimationFrame(loop);
+      animId = frameClock.requestAnimationFrame(loop);
     };
 
-    animId = requestAnimationFrame(loop);
+    animId = frameClock.requestAnimationFrame(loop);
 
     return () => {
-      cancelAnimationFrame(animId);
+      frameClock.cancelAnimationFrame(animId);
       window.removeEventListener('resize', handleResize);
     };
   }, [variant, compact, activeClusterFilter, selectedId, palette]);

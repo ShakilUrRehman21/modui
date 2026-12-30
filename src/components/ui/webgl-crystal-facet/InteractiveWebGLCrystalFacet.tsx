@@ -22,6 +22,7 @@ export type CrystalCutType =
   | 'obelisk';
 
 export interface InteractiveWebGLCrystalFacetProps {
+  frameClock?: Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>;
   /** Color palette preset */
   variant?: CrystalFacetVariant;
   /** Controlled crystal cut preset */
@@ -306,6 +307,7 @@ export const InteractiveWebGLCrystalFacet = forwardRef<
   InteractiveWebGLCrystalFacetProps
 >(function InteractiveWebGLCrystalFacet(
   {
+    frameClock = globalThis,
     variant = 'cobalt-sapphire',
     cut,
     showLabel = true,
@@ -436,10 +438,10 @@ export const InteractiveWebGLCrystalFacet = forwardRef<
     let isStageVisible = true;
     const shouldRun = () => isDocVisible && isStageVisible;
     const startLoop = () => {
-      if (!rafId && shouldRun()) rafId = requestAnimationFrame(renderFrame);
+      if (!rafId && shouldRun()) rafId = frameClock.requestAnimationFrame(renderFrame);
     };
     const stopLoop = () => {
-      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      if (rafId) { frameClock.cancelAnimationFrame(rafId); rafId = 0; }
     };
     const onVisChange = () => {
       isDocVisible = !document.hidden;
@@ -513,10 +515,10 @@ export const InteractiveWebGLCrystalFacet = forwardRef<
       material.uniforms.uFresnelColor.value.setRGB(...activePal.fresnel);
 
       renderer?.render(scene, camera);
-      rafId = shouldRun() ? requestAnimationFrame(renderFrame) : 0;
+      rafId = shouldRun() ? frameClock.requestAnimationFrame(renderFrame) : 0;
     };
 
-    rafId = requestAnimationFrame(renderFrame);
+    rafId = frameClock.requestAnimationFrame(renderFrame);
 
     return () => {
       stopLoop();

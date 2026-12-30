@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   InteractiveSplitMonogramPreloader,
@@ -9,7 +10,7 @@ export type DemoProps = import('./index').ComponentDemoProps;
 
 export default function InteractiveSplitMonogramPreloaderDemo({
   theme,
-  thumbnail = false,
+  thumbnail = false, replayKey = 0,
 }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
@@ -26,6 +27,8 @@ export default function InteractiveSplitMonogramPreloaderDemo({
 
   const preloaderRef = useRef<InteractiveSplitMonogramPreloaderHandle>(null);
 
+  useThumbnailReplay(thumbnail, replayKey, () => preloaderRef.current?.replay(), true);
+
   useEffect(() => {
     setVariant(isDark ? 'obsidian' : 'porcelain');
   }, [isDark]);
@@ -37,54 +40,24 @@ export default function InteractiveSplitMonogramPreloaderDemo({
           <InteractiveSplitMonogramPreloader
             ref={preloaderRef}
             compact={thumbnail}
-            preview={thumbnail}
+            preview={false}
             variant={variant}
             wordmark={wordmark}
             duration={duration}
             showCounter={showCounter}
             soundEnabled={!thumbnail && soundEnabled}
           >
-            <div
+            <h3
               style={{
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                gap: '12px',
-                maxWidth: '480px',
+                margin: 0,
+                fontSize: 'clamp(1.5rem, 3.5vw, 2.2rem)',
+                fontWeight: 700,
+                letterSpacing: '-0.035em',
+                lineHeight: 1.05,
               }}
             >
-              <span
-                style={{
-                  fontFamily:
-                    'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
-                  fontSize: '11px',
-                  letterSpacing: '0.16em',
-                  textTransform: 'uppercase',
-                  opacity: 0.6,
-                }}
-              >
-                Entry Complete
-              </span>
-              <h3
-                style={{
-                  margin: 0,
-                  fontSize: 'clamp(1.75rem, 4vw, 2.6rem)',
-                  fontWeight: 700,
-                  letterSpacing: '-0.035em',
-                  lineHeight: 1.05,
-                }}
-              >
-                First impressions should feel effortless.
-              </h3>
-              <button
-                type="button"
-                className="modui-control-btn modui-control-btn--active"
-                onClick={() => preloaderRef.current?.replay()}
-                style={{ marginTop: '6px' }}
-              >
-                Replay Preloader ↻
-              </button>
-            </div>
+              Welcome
+            </h3>
           </InteractiveSplitMonogramPreloader>
         </div>
       </div>

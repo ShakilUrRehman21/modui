@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   InteractivePixelTrailShowcase,
@@ -8,7 +9,7 @@ import {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractivePixelTrailShowcaseDemo({ theme, thumbnail = false }: DemoProps) {
+export default function InteractivePixelTrailShowcaseDemo({ theme, thumbnail = false, frameClock, replayKey = 0 }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -22,6 +23,7 @@ export default function InteractivePixelTrailShowcaseDemo({ theme, thumbnail = f
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
   const trailRef = useRef<InteractivePixelTrailShowcaseHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => trailRef.current?.triggerBurst());
 
   useEffect(() => {
     setVariant(isDark ? 'cobalt-pixel' : 'porcelain-ink');
@@ -32,6 +34,7 @@ export default function InteractivePixelTrailShowcaseDemo({ theme, thumbnail = f
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <InteractivePixelTrailShowcase
+            frameClock={frameClock}
             compact={thumbnail}
             ref={trailRef}
             variant={variant}

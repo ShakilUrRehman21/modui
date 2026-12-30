@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import { useDemoVariant } from './useDemoVariant';
 import React, { useState, useRef } from 'react';
 import {
@@ -10,7 +11,7 @@ import {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveSourceCitationsDemo({ theme, thumbnail = false }: DemoProps) {
+export default function InteractiveSourceCitationsDemo({ theme, thumbnail = false, replayKey = 0 }: DemoProps) {
   const isDark =
     theme
       ? theme === 'dark'
@@ -26,6 +27,7 @@ export default function InteractiveSourceCitationsDemo({ theme, thumbnail = fals
   const [selectedLog, setSelectedLog] = useState<string | null>(null);
 
   const citeRef = useRef<InteractiveSourceCitationsHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => citeRef.current?.nextSource());
 
   const handleSelect = (source: CitationSource, index: number) => {
     setActiveIndex(index);

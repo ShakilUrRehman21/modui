@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import React, { useEffect, useState, useRef } from 'react';
 import {
   InteractiveLiquidTextMorph,
@@ -7,7 +8,7 @@ import {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveLiquidTextMorphDemo({ theme, thumbnail = false }: DemoProps) {
+export default function InteractiveLiquidTextMorphDemo({ theme, thumbnail = false, replayKey = 0 }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -20,6 +21,11 @@ export default function InteractiveLiquidTextMorphDemo({ theme, thumbnail = fals
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
   const morphRef = useRef<InteractiveLiquidTextMorphHandle>(null);
+
+  useThumbnailReplay(thumbnail, replayKey, () => {
+    morphRef.current?.reset();
+    morphRef.current?.triggerMorph();
+  });
 
   useEffect(() => {
     setVariant(isDark ? 'obsidian-white' : 'porcelain-ink');

@@ -20,6 +20,7 @@ export type HalftoneShape =
   | 'cross';
 
 export interface InteractiveHalftoneRevealProps {
+  frameClock?: Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>;
   src?: string;
   mode?: HalftoneMode;
   shape?: HalftoneShape;
@@ -358,6 +359,7 @@ export const InteractiveHalftoneReveal = forwardRef<
   InteractiveHalftoneRevealProps
 >(function InteractiveHalftoneReveal(
   {
+    frameClock = globalThis,
     src = DEFAULT_IMAGE,
     mode = 'mono',
     shape = 'dot',
@@ -565,12 +567,12 @@ export const InteractiveHalftoneReveal = forwardRef<
     const startLoop = () => {
       if (!rafId && shouldRun()) {
         lastTime = performance.now();
-        rafId = requestAnimationFrame(renderFrame);
+        rafId = frameClock.requestAnimationFrame(renderFrame);
       }
     };
     const stopLoop = () => {
       if (rafId) {
-        cancelAnimationFrame(rafId);
+        frameClock.cancelAnimationFrame(rafId);
         rafId = 0;
       }
     };
@@ -671,10 +673,10 @@ export const InteractiveHalftoneReveal = forwardRef<
       );
 
       renderer?.render(scene, camera);
-      rafId = shouldRun() ? requestAnimationFrame(renderFrame) : 0;
+      rafId = shouldRun() ? frameClock.requestAnimationFrame(renderFrame) : 0;
     };
 
-    rafId = requestAnimationFrame(renderFrame);
+    rafId = frameClock.requestAnimationFrame(renderFrame);
 
     return () => {
       disposed = true;

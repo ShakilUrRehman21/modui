@@ -20,6 +20,7 @@ export interface LiquidDragItem {
 }
 
 export interface InteractiveLiquidDragProps {
+  frameClock?: Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>;
   items?: LiquidDragItem[];
   initialIndex?: number;
   draggable?: boolean;
@@ -324,6 +325,7 @@ export const InteractiveLiquidDrag = forwardRef<
   InteractiveLiquidDragProps
 >(function InteractiveLiquidDrag(
   {
+    frameClock = globalThis,
     items = DEFAULT_LIQUID_ITEMS,
     initialIndex = 0,
     draggable = true,
@@ -507,12 +509,12 @@ export const InteractiveLiquidDrag = forwardRef<
     const startLoop = () => {
       if (!rafId && shouldRun()) {
         lastTime = performance.now();
-        rafId = requestAnimationFrame(renderFrame);
+        rafId = frameClock.requestAnimationFrame(renderFrame);
       }
     };
     const stopLoop = () => {
       if (rafId) {
-        cancelAnimationFrame(rafId);
+        frameClock.cancelAnimationFrame(rafId);
         rafId = 0;
       }
     };
@@ -589,10 +591,10 @@ export const InteractiveLiquidDrag = forwardRef<
       material.uniforms.uTime.value = elapsed;
 
       renderer?.render(scene, camera);
-      rafId = shouldRun() ? requestAnimationFrame(renderFrame) : 0;
+      rafId = shouldRun() ? frameClock.requestAnimationFrame(renderFrame) : 0;
     };
 
-    rafId = requestAnimationFrame(renderFrame);
+    rafId = frameClock.requestAnimationFrame(renderFrame);
 
     return () => {
       stopLoop();

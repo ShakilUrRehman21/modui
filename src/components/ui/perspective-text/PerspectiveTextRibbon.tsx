@@ -13,6 +13,7 @@ export interface RibbonItem {
 }
 
 export interface PerspectiveTextRibbonProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange'> {
+  frameClock?: Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>;
   /** Array of text items or rich ribbon tokens */
   items?: (string | RibbonItem)[];
   /** 3D spatial perspective tilt preset ('dynamic' or 'horizontal') */
@@ -60,6 +61,7 @@ const ORIENTATION_TRANSFORMS: Record<string, string> = {
 };
 
 export const PerspectiveTextRibbon: React.FC<PerspectiveTextRibbonProps> = ({
+  frameClock = globalThis,
   items = DEFAULT_RIBBON_ITEMS,
   orientation = 'dynamic',
   variant = 'cyber-indigo',
@@ -220,13 +222,13 @@ export const PerspectiveTextRibbon: React.FC<PerspectiveTextRibbonProps> = ({
       const transformMatrix = ORIENTATION_TRANSFORMS[internalOrientation] || ORIENTATION_TRANSFORMS['dynamic'];
       band.style.transform = `${transformMatrix} translateX(${offsetRef.current}px)`;
 
-      animFrameRef.current = requestAnimationFrame(animate);
+      animFrameRef.current = frameClock.requestAnimationFrame(animate);
     };
 
-    animFrameRef.current = requestAnimationFrame(animate);
+    animFrameRef.current = frameClock.requestAnimationFrame(animate);
 
     return () => {
-      if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
+      if (animFrameRef.current) frameClock.cancelAnimationFrame(animFrameRef.current);
     };
   }, [internalDirection, speed, isPaused, internalOrientation, playTick]);
 

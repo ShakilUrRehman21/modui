@@ -4,6 +4,7 @@ import './InteractiveSilkRibbons.css';
 export type SilkRibbonsTheme = 'obsidian' | 'porcelain';
 
 export interface InteractiveSilkRibbonsProps {
+  frameClock?: Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>;
   /** Strand colors ordered from front to back. */
   colors?: string[];
   /** Surface theme palette. */
@@ -82,6 +83,7 @@ interface Strand {
 }
 
 export const InteractiveSilkRibbons: React.FC<InteractiveSilkRibbonsProps> = ({
+  frameClock = globalThis,
   colors,
   variant = 'obsidian',
   thickness = 28,
@@ -315,7 +317,7 @@ export const InteractiveSilkRibbons: React.FC<InteractiveSilkRibbonsProps> = ({
 
     let rafId = 0;
     const render = () => {
-      rafId = requestAnimationFrame(render);
+      rafId = frameClock.requestAnimationFrame(render);
       if (!isVisible || !isDocVisible) return;
 
       const c = configRef.current;
@@ -398,10 +400,10 @@ export const InteractiveSilkRibbons: React.FC<InteractiveSilkRibbonsProps> = ({
       }
     };
 
-    rafId = requestAnimationFrame(render);
+    rafId = frameClock.requestAnimationFrame(render);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      frameClock.cancelAnimationFrame(rafId);
       container.removeEventListener('pointermove', onPointerMove);
       container.removeEventListener('pointerdown', onPointerDown);
       container.removeEventListener('pointerleave', onPointerLeave);

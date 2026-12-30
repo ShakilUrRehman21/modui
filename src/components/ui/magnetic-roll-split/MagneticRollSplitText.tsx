@@ -200,13 +200,14 @@ export function MagneticRollSplitText({
         completedCount++;
         if (completedCount === totalChars) {
           // If phrases array has multiple, advance on next complete
-          window.setTimeout(() => {
+          const finish = window.setTimeout(() => {
             isAnimatingRef.current = false;
             if (phrases.length > 1 && nextRolledState) {
               setPhraseIndex((prev) => (prev + 1) % phrases.length);
             }
             onRollComplete?.(currentPhrase);
           }, speed * 0.5);
+          timersRef.current.push(finish);
         }
       }, delay);
 
@@ -227,7 +228,10 @@ export function MagneticRollSplitText({
   // Imperative ref exposing trigger
   useEffect(() => {
     if (onRollRef) {
-      onRollRef(triggerRoll);
+      onRollRef(() => {
+        isAnimatingRef.current = false;
+        triggerRoll();
+      });
     }
   }, [onRollRef, triggerRoll]);
 

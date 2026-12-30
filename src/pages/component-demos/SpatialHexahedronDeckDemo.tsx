@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import { useDemoVariant } from './useDemoVariant';
 import React, { useState, useRef } from 'react';
 import {
@@ -11,7 +12,7 @@ import {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function SpatialHexahedronDeckDemo({ theme, thumbnail = false }: DemoProps) {
+export default function SpatialHexahedronDeckDemo({ theme, thumbnail = false, replayKey = 0, frameClock }: DemoProps) {
   const isDark =
     theme
       ? theme === 'dark'
@@ -27,6 +28,7 @@ export default function SpatialHexahedronDeckDemo({ theme, thumbnail = false }: 
   const [activeFaceInfo, setActiveFaceInfo] = useState<CubeFaceData | null>(null);
 
   const cubeRef = useRef<SpatialHexahedronDeckHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => cubeRef.current?.toggleExplode());
 
   const handleSnap = (faceId: CubeFaceId) => {
     setActiveFaceId(faceId);
@@ -58,6 +60,7 @@ export default function SpatialHexahedronDeckDemo({ theme, thumbnail = false }: 
           }}
         >
           <SpatialHexahedronDeck
+            frameClock={frameClock}
             ref={cubeRef}
             variant={variant}
             size={size}

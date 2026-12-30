@@ -30,6 +30,7 @@ export type SpatialHexahedronVariant =
 export type SpatialHexahedronSize = 'sm' | 'md' | 'lg';
 
 export interface SpatialHexahedronDeckProps {
+  frameClock?: Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>;
   /** Face data for 6 faces */
   faces?: CubeFaceData[];
   /** Chassis and theme variant */
@@ -232,6 +233,7 @@ export const SpatialHexahedronDeck = forwardRef<
   SpatialHexahedronDeckProps
 >(function SpatialHexahedronDeck(
   {
+    frameClock = globalThis,
     faces = DEFAULT_FACES,
     variant = 'cyber-obsidian',
     size = 'md',
@@ -416,13 +418,13 @@ export const SpatialHexahedronDeck = forwardRef<
         }
       }
 
-      animFrameRef.current = requestAnimationFrame(loop);
+      animFrameRef.current = frameClock.requestAnimationFrame(loop);
     };
 
-    animFrameRef.current = requestAnimationFrame(loop);
+    animFrameRef.current = frameClock.requestAnimationFrame(loop);
     return () => {
       if (animFrameRef.current) {
-        cancelAnimationFrame(animFrameRef.current);
+        frameClock.cancelAnimationFrame(animFrameRef.current);
       }
     };
   }, [isDragging, isAnimatingSnap, autoRotate, autoRotateSpeed]);

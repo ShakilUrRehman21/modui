@@ -9,6 +9,7 @@ export type AcidHoverMode = 'press' | 'lift' | 'none';
 export type AcidPulseMode = 'center' | 'random';
 
 export interface InteractiveAcidSquaresProps {
+  frameClock?: Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>;
   /** Base tile surface color. */
   color?: string;
   /** Primary moving light hue. */
@@ -413,6 +414,7 @@ const TILE_FRAGMENT_SHADER = /* glsl */ `
 `;
 
 export const InteractiveAcidSquares: React.FC<InteractiveAcidSquaresProps> = ({
+  frameClock = globalThis,
   color = '#0b0b0c',
   accentColor = '#ff4fb8',
   secondaryColor = '#3b6bff',
@@ -747,7 +749,7 @@ export const InteractiveAcidSquares: React.FC<InteractiveAcidSquaresProps> = ({
     let lastTime = performance.now();
 
     const tick = (now: number) => {
-      rafId = requestAnimationFrame(tick);
+      rafId = frameClock.requestAnimationFrame(tick);
       if (!isVisible || !isDocVisible || !renderer) return;
 
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
@@ -933,10 +935,10 @@ export const InteractiveAcidSquares: React.FC<InteractiveAcidSquaresProps> = ({
       renderer.render(scene, camera);
     };
 
-    rafId = requestAnimationFrame(tick);
+    rafId = frameClock.requestAnimationFrame(tick);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      frameClock.cancelAnimationFrame(rafId);
       ro?.disconnect();
       io?.disconnect();
       window.removeEventListener('pointermove', onPointerMove);

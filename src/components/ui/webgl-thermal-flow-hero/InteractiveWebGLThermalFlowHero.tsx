@@ -16,6 +16,7 @@ export type ThermalFlowVariant =
   | 'porcelain-thermal';
 
 export interface InteractiveWebGLThermalFlowHeroProps {
+  frameClock?: Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>;
   /** Color theme for thermal curl-flow and hero typography */
   variant?: ThermalFlowVariant;
   /** Fluid animation speed multiplier */
@@ -170,6 +171,7 @@ export const InteractiveWebGLThermalFlowHero = forwardRef<
   InteractiveWebGLThermalFlowHeroProps
 >(function InteractiveWebGLThermalFlowHero(
   {
+    frameClock = globalThis,
     variant = 'infrared-studio',
     speed = 1,
     heatIntensity = 1,
@@ -267,11 +269,11 @@ export const InteractiveWebGLThermalFlowHero = forwardRef<
     let isStageVisible = true;
     const shouldRun = () => isDocVisible && isStageVisible;
     const startLoop = () => {
-      if (!rafId && shouldRun()) rafId = requestAnimationFrame(renderFrame);
+      if (!rafId && shouldRun()) rafId = frameClock.requestAnimationFrame(renderFrame);
     };
     const stopLoop = () => {
       if (rafId) {
-        cancelAnimationFrame(rafId);
+        frameClock.cancelAnimationFrame(rafId);
         rafId = 0;
       }
     };
@@ -338,10 +340,10 @@ export const InteractiveWebGLThermalFlowHero = forwardRef<
       material.uniforms.uPointer.value.set(pc.x, pc.y);
 
       renderer?.render(scene, camera);
-      rafId = shouldRun() ? requestAnimationFrame(renderFrame) : 0;
+      rafId = shouldRun() ? frameClock.requestAnimationFrame(renderFrame) : 0;
     };
 
-    rafId = requestAnimationFrame(renderFrame);
+    rafId = frameClock.requestAnimationFrame(renderFrame);
 
     return () => {
       stopLoop();

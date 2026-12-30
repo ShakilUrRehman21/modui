@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   InteractiveRippleTileGrid,
@@ -7,7 +8,7 @@ import {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveRippleTileGridDemo({ theme, thumbnail = false }: DemoProps) {
+export default function InteractiveRippleTileGridDemo({ theme, thumbnail = false, replayKey = 0 }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -20,6 +21,7 @@ export default function InteractiveRippleTileGridDemo({ theme, thumbnail = false
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
   const gridRef = useRef<InteractiveRippleTileGridHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => gridRef.current?.triggerWave());
 
   useEffect(() => {
     setVariant(isDark ? 'cobalt-grid' : 'porcelain-ink');

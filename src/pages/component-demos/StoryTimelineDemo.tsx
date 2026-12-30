@@ -1,10 +1,12 @@
+import { useThumbnailPlayback } from './useThumbnailReplay';
 import React, { useState, useEffect } from 'react';
 import { StoryTimeline } from '../../components/ui/story-timeline';
 import type { StoryTimelineVariant } from '../../components/ui/story-timeline';
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function StoryTimelineDemo({ theme, thumbnail = false }: DemoProps) {
+export default function StoryTimelineDemo({ theme, thumbnail = false, replayKey = 0 }: DemoProps) {
+  const playing = useThumbnailPlayback(thumbnail, replayKey);
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   // (Instagram Stories)
@@ -24,7 +26,7 @@ export default function StoryTimelineDemo({ theme, thumbnail = false }: DemoProp
           <StoryTimeline
             variant={storyVariant}
             soundEnabled={!thumbnail && storySound}
-            autoPlay={storyAutoPlay}
+            autoPlay={thumbnail ? playing : storyAutoPlay}
             onStoryChange={(st) => setStoryActiveTitle(st.title)}
           />
           <div className="modui-stage-caption">

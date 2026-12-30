@@ -17,7 +17,7 @@ const PRESETS = [
 
 export default function InteractiveAcidSquaresDemo({
   theme,
-  thumbnail = false,
+  thumbnail = false, frameClock,
 }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
@@ -47,6 +47,7 @@ export default function InteractiveAcidSquaresDemo({
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <InteractiveAcidSquares
+            frameClock={frameClock}
             compact={thumbnail}
             color={preset.color}
             accentColor={preset.accent}

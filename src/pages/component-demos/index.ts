@@ -4,6 +4,9 @@ export interface ComponentDemoProps {
   theme?: 'light' | 'dark';
   /** Inert catalog rendering uses the same stage without controls or audio. */
   thumbnail?: boolean;
+  /** A new interaction with the enclosing inert preview. Never used as a React key. */
+  replayKey?: number;
+  frameClock?: Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>;
 }
 
 export const DEMO_LOADERS = {

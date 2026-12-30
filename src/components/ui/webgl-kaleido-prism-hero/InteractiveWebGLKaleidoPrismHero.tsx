@@ -16,6 +16,7 @@ export type KaleidoPrismVariant =
   | 'porcelain-prism';
 
 export interface InteractiveWebGLKaleidoPrismHeroProps {
+  frameClock?: Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>;
   /** Color theme for optical kaleidoscope facets and hero typography */
   variant?: KaleidoPrismVariant;
   /** Animation speed multiplier */
@@ -178,6 +179,7 @@ export const InteractiveWebGLKaleidoPrismHero = forwardRef<
   InteractiveWebGLKaleidoPrismHeroProps
 >(function InteractiveWebGLKaleidoPrismHero(
   {
+    frameClock = globalThis,
     variant = 'prism-cobalt',
     speed = 1,
     folds = 6,
@@ -280,11 +282,11 @@ export const InteractiveWebGLKaleidoPrismHero = forwardRef<
     let isStageVisible = true;
     const shouldRun = () => isDocVisible && isStageVisible;
     const startLoop = () => {
-      if (!rafId && shouldRun()) rafId = requestAnimationFrame(renderFrame);
+      if (!rafId && shouldRun()) rafId = frameClock.requestAnimationFrame(renderFrame);
     };
     const stopLoop = () => {
       if (rafId) {
-        cancelAnimationFrame(rafId);
+        frameClock.cancelAnimationFrame(rafId);
         rafId = 0;
       }
     };
@@ -352,10 +354,10 @@ export const InteractiveWebGLKaleidoPrismHero = forwardRef<
       material.uniforms.uColor3.value.setRGB(...activePal.c3);
 
       renderer?.render(scene, camera);
-      rafId = shouldRun() ? requestAnimationFrame(renderFrame) : 0;
+      rafId = shouldRun() ? frameClock.requestAnimationFrame(renderFrame) : 0;
     };
 
-    rafId = requestAnimationFrame(renderFrame);
+    rafId = frameClock.requestAnimationFrame(renderFrame);
 
     return () => {
       stopLoop();

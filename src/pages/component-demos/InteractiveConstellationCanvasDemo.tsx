@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   InteractiveConstellationCanvas,
@@ -7,7 +8,7 @@ import {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveConstellationCanvasDemo({ theme, thumbnail = false }: DemoProps) {
+export default function InteractiveConstellationCanvasDemo({ theme, thumbnail = false, frameClock, replayKey = 0 }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -21,6 +22,7 @@ export default function InteractiveConstellationCanvasDemo({ theme, thumbnail = 
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
   const canvasRef = useRef<InteractiveConstellationCanvasHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => canvasRef.current?.spawnBurst());
 
   useEffect(() => {
     setVariant(isDark ? 'cobalt-mesh' : 'porcelain-ink');
@@ -31,6 +33,7 @@ export default function InteractiveConstellationCanvasDemo({ theme, thumbnail = 
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <InteractiveConstellationCanvas
+            frameClock={frameClock}
             compact={thumbnail}
             ref={canvasRef}
             variant={variant}

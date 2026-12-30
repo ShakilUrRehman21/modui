@@ -77,6 +77,17 @@ function readRegistry() {
 const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+// Update pageUpdatedAt in seoData.json for significant edits outside the registry.
+// ISO calendar dates sort chronologically, including in builds without Git history.
+function lastModified(path, items = []) {
+  const dates = [SEO_DATA.pageUpdatedAt?.[path], ...items.map(item => item.updatedAt)];
+  return dates.filter(date =>
+    /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+    Number.isFinite(Date.parse(date)) &&
+    new Date(date).toISOString().slice(0, 10) === date
+  ).sort().at(-1);
+}
+
 function buildRoutes(components) {
   const total = components.length;
   const categoryLinks = CATEGORY_META
@@ -87,6 +98,7 @@ function buildRoutes(components) {
   const routes = [
     {
       path: '/',
+      lastmod: lastModified('/', components),
       priority: '1.0',
       changefreq: 'weekly',
       body:
@@ -97,6 +109,7 @@ function buildRoutes(components) {
     },
     {
       path: '/components',
+      lastmod: lastModified('/components', components),
       priority: '0.9',
       changefreq: 'weekly',
       body:
@@ -109,6 +122,7 @@ function buildRoutes(components) {
     },
     {
       path: '/docs',
+      lastmod: lastModified('/docs'),
       priority: '0.8',
       changefreq: 'monthly',
       body: '<h1>Documentation</h1><p>Architecture, design tokens, theming and accessibility guidelines for ModUI.</p>',
@@ -120,6 +134,7 @@ function buildRoutes(components) {
     if (items.length === 0) continue;
     routes.push({
       path: `/categories/${cat.slug}`,
+      lastmod: lastModified(`/categories/${cat.slug}`, items),
       priority: '0.85',
       changefreq: 'weekly',
       body:
@@ -139,7 +154,7 @@ function buildRoutes(components) {
       path: `/components/${c.slug}`,
       priority: '0.8',
       changefreq: 'monthly',
-      lastmod: c.updatedAt,
+      lastmod: lastModified(`/components/${c.slug}`, [c]),
       body:
         `<nav><a href="/">Home</a> / <a href="/components">Components</a>` +
         (catMeta ? ` / <a href="/categories/${catMeta.slug}">${esc(c.category)}</a>` : '') +
@@ -219,12 +234,12 @@ function renderRoute(shell, route) {
 /* ---------------------------------------------------------------------------
    Sitemap
 --------------------------------------------------------------------------- */
-function renderSitemap(routes, today) {
+function renderSitemap(routes) {
   const urls = routes
     .map(
       (r) =>
         `  <url>\n    <loc>${BASE_URL}${r.path === '/' ? '/' : r.path}</loc>\n` +
-        `    <lastmod>${r.lastmod || today}</lastmod>\n` +
+        (r.lastmod ? `    <lastmod>${r.lastmod}</lastmod>\n` : '') +
         `    <changefreq>${r.changefreq}</changefreq>\n` +
         `    <priority>${r.priority}</priority>\n  </url>`,
     )
@@ -246,7 +261,6 @@ const shell = readFileSync(join(DIST, 'index.html'), 'utf8')
   .replace(/<script type="application\/ld\+json" data-seo-build[^>]*>[\s\S]*?<\/script>\s*/g, '')
   .replace(/<div id="root">[\s\S]*?<\/div>\s*<\/body>/, '<div id="root"></div>\n  </body>');
 const routes = buildRoutes(components);
-const today = new Date().toISOString().slice(0, 10);
 
 for (const route of routes) {
   const out = route.path === '/' ? join(DIST, 'index.html') : join(DIST, `${route.path.slice(1)}.html`);
@@ -254,7 +268,7 @@ for (const route of routes) {
   writeFileSync(out, renderRoute(shell, route), 'utf8');
 }
 
-const sitemap = renderSitemap(routes, today);
+const sitemap = renderSitemap(routes);
 writeFileSync(join(DIST, 'sitemap.xml'), sitemap, 'utf8');
 writeFileSync(join(ROOT, 'public/sitemap.xml'), sitemap, 'utf8');
 

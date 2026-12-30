@@ -29,6 +29,7 @@ export interface FlipClockLabels {
 export interface FlipClockCountdownProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange'> {
   /** Target date/time for countdown mode (Date object, ISO timestamp string, or milliseconds) */
+  paused?: boolean;
   targetDate?: Date | string | number;
   /** Operating mode: countdown to targetDate, real-time clock, or upward stopwatch (default: 'countdown') */
   mode?: FlipClockMode;
@@ -194,6 +195,7 @@ const FlipCard: React.FC<FlipCardProps> = ({ value, soundEnabled }) => {
  * 3D Mechanical Split-Flap Event Countdown & Precision Clock
  */
 export function FlipClockCountdown({
+  paused = false,
   targetDate,
   mode = 'countdown',
   variant = 'dark-monolith',
@@ -286,6 +288,7 @@ export function FlipClockCountdown({
   const completedRef = useRef(false);
 
   useEffect(() => {
+    if (paused) return;
     const interval = setInterval(() => {
       if (mode === 'stopwatch') {
         stopwatchSecondsRef.current += 1;
@@ -302,7 +305,7 @@ export function FlipClockCountdown({
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [calculateState, mode, onTick, onComplete]);
+  }, [paused, calculateState, mode, onTick, onComplete]);
 
   // Formatted 2-digit strings
   const pad = (n: number) => n.toString().padStart(2, '0');

@@ -19,6 +19,7 @@ export type IridescentBlobVariant =
 export type IridescentBlobSurface = 'iridescent' | 'wireframe' | 'hybrid';
 
 export interface InteractiveWebGLIridescentBlobProps {
+  frameClock?: Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>;
   /** Iridescent palette preset */
   variant?: IridescentBlobVariant;
   /** Surface rendering mode */
@@ -208,6 +209,7 @@ export const InteractiveWebGLIridescentBlob = forwardRef<
   InteractiveWebGLIridescentBlobProps
 >(function InteractiveWebGLIridescentBlob(
   {
+    frameClock = globalThis,
     variant = 'cobalt-prism',
     surface = 'iridescent',
     displacement = 0.15,
@@ -341,10 +343,10 @@ export const InteractiveWebGLIridescentBlob = forwardRef<
     let isStageVisible = true;
     const shouldRun = () => isDocVisible && isStageVisible;
     const startLoop = () => {
-      if (!rafId && shouldRun()) rafId = requestAnimationFrame(renderFrame);
+      if (!rafId && shouldRun()) rafId = frameClock.requestAnimationFrame(renderFrame);
     };
     const stopLoop = () => {
-      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      if (rafId) { frameClock.cancelAnimationFrame(rafId); rafId = 0; }
     };
     const onVisChange = () => {
       isDocVisible = !document.hidden;
@@ -428,10 +430,10 @@ export const InteractiveWebGLIridescentBlob = forwardRef<
       });
 
       renderer?.render(scene, camera);
-      rafId = shouldRun() ? requestAnimationFrame(renderFrame) : 0;
+      rafId = shouldRun() ? frameClock.requestAnimationFrame(renderFrame) : 0;
     };
 
-    rafId = requestAnimationFrame(renderFrame);
+    rafId = frameClock.requestAnimationFrame(renderFrame);
 
     return () => {
       stopLoop();

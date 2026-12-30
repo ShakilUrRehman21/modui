@@ -4,7 +4,7 @@ import type { NeuralGraphVariant } from '../../components/ui/neural-graph';
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function NeuralGraphDemo({ theme, thumbnail = false }: DemoProps) {
+export default function NeuralGraphDemo({ theme, thumbnail = false, frameClock }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   const [neuralVariant, setNeuralVariant] = useState<NeuralGraphVariant>(() => isDark ? 'dark-slate' : 'studio-light');
@@ -21,10 +21,11 @@ export default function NeuralGraphDemo({ theme, thumbnail = false }: DemoProps)
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <NeuralGraph
+            frameClock={frameClock}
             compact={thumbnail}
             variant={neuralVariant}
             soundEnabled={!thumbnail && neuralSound}
-            autoPulse={neuralAutoPulse}
+            autoPulse={!thumbnail && neuralAutoPulse}
             onSelectNode={(node) => setNeuralSelectedNodeTitle(node ? node.label : 'None')}
           />
         </div>

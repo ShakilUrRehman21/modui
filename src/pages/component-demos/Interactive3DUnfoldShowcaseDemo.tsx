@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Interactive3DUnfoldShowcase,
@@ -7,7 +8,7 @@ import {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function Interactive3DUnfoldShowcaseDemo({ theme, thumbnail = false }: DemoProps) {
+export default function Interactive3DUnfoldShowcaseDemo({ theme, thumbnail = false, frameClock, replayKey = 0 }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -21,6 +22,7 @@ export default function Interactive3DUnfoldShowcaseDemo({ theme, thumbnail = fal
   const [pitchDeg, setPitchDeg] = useState<number>(24);
 
   const showcaseRef = useRef<Interactive3DUnfoldShowcaseHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => showcaseRef.current?.toggle());
 
   useEffect(() => {
     setVariant(isDark ? 'cobalt-console' : 'porcelain-ink');
@@ -31,6 +33,7 @@ export default function Interactive3DUnfoldShowcaseDemo({ theme, thumbnail = fal
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <Interactive3DUnfoldShowcase
+            frameClock={frameClock}
             compact={thumbnail}
             ref={showcaseRef}
             variant={variant}

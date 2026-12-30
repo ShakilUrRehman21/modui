@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import { useDemoVariant } from './useDemoVariant';
 import React, { useState, useRef } from 'react';
 import {
@@ -8,7 +9,7 @@ import {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveCursorSparkTrailDemo({ theme, thumbnail = false }: DemoProps) {
+export default function InteractiveCursorSparkTrailDemo({ theme, thumbnail = false, frameClock, replayKey = 0 }: DemoProps) {
   const [idle, setIdle] = useState(true);
   const [variant, setVariant] = useDemoVariant<CursorSparkTrailVariant>(theme === 'dark' ? 'prism-cyan' : 'monochrome');
   const [sparkCount, setSparkCount] = useState<number>(10);
@@ -18,12 +19,14 @@ export default function InteractiveCursorSparkTrailDemo({ theme, thumbnail = fal
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
   const surfaceRef = useRef<InteractiveCursorSparkTrailHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => surfaceRef.current?.triggerBurst());
 
   return (
     <>
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface" onPointerEnter={() => setIdle(false)} onFocus={() => setIdle(false)}>
           <InteractiveCursorSparkTrail
+            frameClock={frameClock}
             compact={thumbnail}
             preview={thumbnail || idle}
             ref={surfaceRef}

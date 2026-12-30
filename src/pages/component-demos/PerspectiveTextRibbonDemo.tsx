@@ -4,7 +4,7 @@ import type { RibbonOrientation, RibbonVariant } from '../../components/ui/persp
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function PerspectiveTextRibbonDemo({ theme, thumbnail = false }: DemoProps) {
+export default function PerspectiveTextRibbonDemo({ theme, thumbnail = false, frameClock }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   const [ribbonOrientation, setRibbonOrientation] = useState<RibbonOrientation>('dynamic');
@@ -19,6 +19,7 @@ export default function PerspectiveTextRibbonDemo({ theme, thumbnail = false }: 
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface modui-bleed-surface--composite">
           <PerspectiveTextRibbon
+            frameClock={frameClock}
             compact={thumbnail}
             theme={theme}
             orientation={ribbonOrientation}

@@ -4,7 +4,7 @@ import type { ReelTapeDeckVariant, TapeSpeed } from '../../components/ui/tape-de
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function ReelTapeDeckDemo({ theme, thumbnail = false }: DemoProps) {
+export default function ReelTapeDeckDemo({ theme, thumbnail = false, frameClock }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   const [deckVariant, setDeckVariant] = useState<ReelTapeDeckVariant>(() => isDark ? 'dark-slate' : 'studio-light');
@@ -21,6 +21,7 @@ export default function ReelTapeDeckDemo({ theme, thumbnail = false }: DemoProps
       <div className="modui-canvas-stage">
         <div style={{ width: '100%', maxWidth: '720px', margin: '0 auto', display: 'flex', flexDirection: 'column' }}>
                         <ReelTapeDeck
+                          frameClock={frameClock}
                           variant={deckVariant}
                           speed={deckSpeed}
                           soundEnabled={!thumbnail && deckSound}

@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import { useDemoVariant } from './useDemoVariant';
 import React, { useState, useRef } from 'react';
 import { MagneticRollSplitText } from '../../components/ui/magnetic-roll-split';
@@ -15,7 +16,7 @@ const DEMO_PHRASES = [
   'MODULAR CRAFT',
 ];
 
-export default function MagneticRollSplitTextDemo({ theme, thumbnail = false }: DemoProps) {
+export default function MagneticRollSplitTextDemo({ theme, thumbnail = false, replayKey = 0 }: DemoProps) {
   const isDark =
     theme
       ? theme === 'dark'
@@ -30,6 +31,8 @@ export default function MagneticRollSplitTextDemo({ theme, thumbnail = false }: 
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
   const rollRef = useRef<(() => void) | null>(null);
+
+  useThumbnailReplay(thumbnail, replayKey, () => rollRef.current?.());
 
   const handleManualRoll = () => {
     rollRef.current?.();

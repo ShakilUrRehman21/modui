@@ -24,6 +24,7 @@ export interface FlexCarouselItem {
 }
 
 export interface InteractiveFlexCarouselProps {
+  frameClock?: Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>;
   items?: FlexCarouselItem[];
   variant?: FlexTheme;
   preset?: FlexPreset;
@@ -430,6 +431,7 @@ export const InteractiveFlexCarousel = forwardRef<
   InteractiveFlexCarouselProps
 >(function InteractiveFlexCarousel(
   {
+    frameClock = globalThis,
     items = DEFAULT_FLEX_ITEMS,
     variant = 'obsidian',
     preset = 'liquid',
@@ -836,7 +838,7 @@ export const InteractiveFlexCarousel = forwardRef<
     document.addEventListener('visibilitychange', onVis);
 
     const renderFrame = (now: number) => {
-      rafId = requestAnimationFrame(renderFrame);
+      rafId = frameClock.requestAnimationFrame(renderFrame);
       if (!isDocVisible || !isStageVisible || !renderer) return;
 
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
@@ -1096,7 +1098,7 @@ export const InteractiveFlexCarousel = forwardRef<
       }
     };
 
-    rafId = requestAnimationFrame(renderFrame);
+    rafId = frameClock.requestAnimationFrame(renderFrame);
 
     // Input handlers
     const localPoint = (e: PointerEvent) => {
@@ -1262,7 +1264,7 @@ export const InteractiveFlexCarousel = forwardRef<
 
     return () => {
       disposed = true;
-      cancelAnimationFrame(rafId);
+      frameClock.cancelAnimationFrame(rafId);
       ro?.disconnect();
       io?.disconnect();
       document.removeEventListener('visibilitychange', onVis);

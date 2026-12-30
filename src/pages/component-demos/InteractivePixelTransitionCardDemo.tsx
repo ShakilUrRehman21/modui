@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import { useDemoVariant } from './useDemoVariant';
 import React, { useState, useRef } from 'react';
 import {
@@ -11,7 +12,7 @@ import {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractivePixelTransitionCardDemo({ theme, thumbnail = false }: DemoProps) {
+export default function InteractivePixelTransitionCardDemo({ theme, thumbnail = false, replayKey = 0 }: DemoProps) {
   const isDark =
     theme
       ? theme === 'dark'
@@ -27,6 +28,7 @@ export default function InteractivePixelTransitionCardDemo({ theme, thumbnail = 
   const [isRevealed, setIsRevealed] = useState<boolean>(false);
 
   const cardRef = useRef<InteractivePixelTransitionCardHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => cardRef.current?.toggle());
 
   return (
     <>

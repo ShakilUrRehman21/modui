@@ -5,6 +5,7 @@ export type MatrixVariant = 'studio-light' | 'dark-obsidian' | 'blueprint' | 'em
 export type MatrixCharset = 'matrix' | 'binary' | 'hex' | 'ascii';
 
 export interface CyberStreamMatrixProps extends React.HTMLAttributes<HTMLDivElement> {
+  frameClock?: Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>;
   /** Visual surface color scheme */
   variant?: MatrixVariant;
   /** Character set family (default: 'hex') */
@@ -153,6 +154,7 @@ interface Particle {
 }
 
 export const CyberStreamMatrix: React.FC<CyberStreamMatrixProps> = ({
+  frameClock = globalThis,
   variant = 'studio-light',
   charset = 'hex',
   customChars,
@@ -368,13 +370,13 @@ export const CyberStreamMatrix: React.FC<CyberStreamMatrixProps> = ({
       }
       ctx.globalAlpha = 1;
 
-      animId = requestAnimationFrame(render);
+      animId = frameClock.requestAnimationFrame(render);
     };
 
-    animId = requestAnimationFrame(render);
+    animId = frameClock.requestAnimationFrame(render);
 
     return () => {
-      cancelAnimationFrame(animId);
+      frameClock.cancelAnimationFrame(animId);
       if (resizeObserver) {
         resizeObserver.disconnect();
       }

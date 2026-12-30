@@ -14,6 +14,7 @@ export type MagneticVectorGridVariant =
   | 'porcelain-ink';
 
 export interface InteractiveMagneticVectorGridProps {
+  frameClock?: Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>;
   /** Color theme for the vector field */
   variant?: MagneticVectorGridVariant;
   /** Grid spacing between vectors in pixels */
@@ -118,6 +119,7 @@ export const InteractiveMagneticVectorGrid = forwardRef<
   InteractiveMagneticVectorGridProps
 >(function InteractiveMagneticVectorGrid(
   {
+    frameClock = globalThis,
     variant = 'cobalt-field',
     cellSize,
     magneticRadius = 220,
@@ -306,14 +308,14 @@ export const InteractiveMagneticVectorGrid = forwardRef<
       }
 
       if (!reducedMotion) {
-        rafId = requestAnimationFrame(renderFrame);
+        rafId = frameClock.requestAnimationFrame(renderFrame);
       }
     };
 
     renderFrame();
 
     return () => {
-      cancelAnimationFrame(rafId);
+      frameClock.cancelAnimationFrame(rafId);
       resizeObserver?.disconnect();
     };
   }, [variant, resolvedCellSize, magneticRadius, idleWave, compact]);

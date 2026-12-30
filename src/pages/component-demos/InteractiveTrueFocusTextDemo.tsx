@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   InteractiveTrueFocusText,
@@ -7,7 +8,7 @@ import {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveTrueFocusTextDemo({ theme, thumbnail = false }: DemoProps) {
+export default function InteractiveTrueFocusTextDemo({ theme, thumbnail = false, replayKey = 0 }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -22,6 +23,7 @@ export default function InteractiveTrueFocusTextDemo({ theme, thumbnail = false 
   const [activeWord, setActiveWord] = useState<string>('Ship');
 
   const focusRef = useRef<InteractiveTrueFocusTextHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => focusRef.current?.next());
 
   useEffect(() => {
     setVariant(isDark ? 'cobalt-reticle' : 'porcelain-ink');
@@ -45,7 +47,7 @@ export default function InteractiveTrueFocusTextDemo({ theme, thumbnail = false 
             ref={focusRef}
             variant={variant}
             blurAmount={blurAmount}
-            manualMode={manualMode}
+            manualMode={thumbnail || manualMode}
             soundEnabled={!thumbnail && soundEnabled}
             onFocusChange={(word) => setActiveWord(word)}
           />

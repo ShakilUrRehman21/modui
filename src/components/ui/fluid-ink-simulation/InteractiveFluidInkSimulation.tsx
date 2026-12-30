@@ -16,6 +16,7 @@ export type FluidInkVariant =
 export type FluidInkDensity = 'airy-light' | 'balanced' | 'dense';
 
 export interface InteractiveFluidInkSimulationProps {
+  frameClock?: Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>;
   /** Color palette for ink plumes */
   variant?: FluidInkVariant;
   /** Plume spawn density and opacity profile */
@@ -152,6 +153,7 @@ export const InteractiveFluidInkSimulation = forwardRef<
   InteractiveFluidInkSimulationProps
 >(function InteractiveFluidInkSimulation(
   {
+    frameClock = globalThis,
     variant = 'cobalt-mist',
     density = 'airy-light',
     soundEnabled = true,
@@ -329,7 +331,7 @@ export const InteractiveFluidInkSimulation = forwardRef<
 
       ctx.globalCompositeOperation = 'source-over';
       if (!reducedMotion) {
-        rafId = requestAnimationFrame(renderFrame);
+        rafId = frameClock.requestAnimationFrame(renderFrame);
       }
     };
 
@@ -344,7 +346,7 @@ export const InteractiveFluidInkSimulation = forwardRef<
 
     return () => {
       drawStill.current = null;
-      cancelAnimationFrame(rafId);
+      frameClock.cancelAnimationFrame(rafId);
       ro?.disconnect();
     };
   }, [variant, density, compact, showSample]);

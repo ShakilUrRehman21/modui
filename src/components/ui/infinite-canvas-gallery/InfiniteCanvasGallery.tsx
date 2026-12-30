@@ -18,6 +18,7 @@ export interface CanvasGalleryItem {
 }
 
 export interface InfiniteCanvasGalleryProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onSelect'> {
+  frameClock?: Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>;
   /** Visual theme matching platform design system (default: 'studio-light') */
   variant?: CanvasGalleryVariant;
   /** Array of gallery items to populate the infinite space */
@@ -182,6 +183,7 @@ export const DEFAULT_CANVAS_ITEMS: CanvasGalleryItem[] = [
 ];
 
 export const InfiniteCanvasGallery: React.FC<InfiniteCanvasGalleryProps> = ({
+  frameClock = globalThis,
   variant = 'studio-light',
   items = DEFAULT_CANVAS_ITEMS,
   friction = 0.94,
@@ -322,11 +324,11 @@ export const InfiniteCanvasGallery: React.FC<InfiniteCanvasGalleryProps> = ({
         });
       }
 
-      animFrame = requestAnimationFrame(tick);
+      animFrame = frameClock.requestAnimationFrame(tick);
     };
 
-    animFrame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(animFrame);
+    animFrame = frameClock.requestAnimationFrame(tick);
+    return () => frameClock.cancelAnimationFrame(animFrame);
   }, [friction, velocity, onPositionChange]);
 
   // Pointer Down

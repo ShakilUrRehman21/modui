@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import { useDemoVariant } from './useDemoVariant';
 import React, { useState, useRef } from 'react';
 import {
@@ -11,7 +12,7 @@ import {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveSentimentRatingPillDemo({ theme, thumbnail = false }: DemoProps) {
+export default function InteractiveSentimentRatingPillDemo({ theme, thumbnail = false, replayKey = 0 }: DemoProps) {
   const isDark =
     theme
       ? theme === 'dark'
@@ -29,6 +30,7 @@ export default function InteractiveSentimentRatingPillDemo({ theme, thumbnail = 
   const [lastSubmission, setLastSubmission] = useState<FeedbackSubmission | null>(null);
 
   const pillRef = useRef<InteractiveSentimentRatingPillHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => pillRef.current?.setRating(replayKey % 2 ? 6 : 9));
 
   const handleSelectPreset = (rating: number) => {
     setCurrentRating(rating);

@@ -6,6 +6,7 @@ export type QuantumOrbitSize = 'sm' | 'md' | 'lg';
 export type QuantumOrbitTheme = 'auto' | 'light' | 'dark';
 
 export interface QuantumOrbitBeaconProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange'> {
+  frameClock?: Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>;
   /** Current telemetry status */
   state?: QuantumOrbitState;
   /** Visual dimension preset: 'sm' (32px), 'md' (72px), 'lg' (220px) */
@@ -156,6 +157,7 @@ const DIMENSION_PRESETS: Record<QuantumOrbitSize, { size: number; baseRadius: nu
 };
 
 export const QuantumOrbitBeacon: React.FC<QuantumOrbitBeaconProps> = ({
+  frameClock = globalThis,
   state: controlledState,
   size = 'lg',
   width: customWidth,
@@ -407,7 +409,7 @@ export const QuantumOrbitBeacon: React.FC<QuantumOrbitBeaconProps> = ({
         ctx.restore();
       });
 
-      animationFrameRef.current = requestAnimationFrame(render);
+      animationFrameRef.current = frameClock.requestAnimationFrame(render);
     };
 
     render();
@@ -415,7 +417,7 @@ export const QuantumOrbitBeacon: React.FC<QuantumOrbitBeaconProps> = ({
     return () => {
       isRunning = false;
       if (animationFrameRef.current) {
-        cancelAnimationFrame(animationFrameRef.current);
+        frameClock.cancelAnimationFrame(animationFrameRef.current);
       }
     };
   }, [canvasDim, currentState, activeTheme, speed, preset]);

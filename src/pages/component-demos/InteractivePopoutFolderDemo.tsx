@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import { useDemoVariant } from './useDemoVariant';
 import React, { useState, useRef } from 'react';
 import {
@@ -10,7 +11,7 @@ import {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractivePopoutFolderDemo({ theme, thumbnail = false }: DemoProps) {
+export default function InteractivePopoutFolderDemo({ theme, thumbnail = false, replayKey = 0 }: DemoProps) {
   const isDark =
     theme
       ? theme === 'dark'
@@ -23,6 +24,7 @@ export default function InteractivePopoutFolderDemo({ theme, thumbnail = false }
   const [lastOpened, setLastOpened] = useState<string | null>(null);
 
   const folderRef = useRef<InteractivePopoutFolderHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => folderRef.current?.toggleFolder());
 
   const handleImageOpen = (img: FolderImageItem, index: number) => {
     setLastOpened(`Opened #${index + 1}: ${img.title}`);

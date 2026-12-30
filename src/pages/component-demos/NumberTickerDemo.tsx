@@ -1,12 +1,14 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import React, { useState } from 'react';
 import { NumberTicker } from '../../components/ui/counter';
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function NumberTickerDemo({ theme, thumbnail = false }: DemoProps) {
+export default function NumberTickerDemo({ theme, thumbnail = false, replayKey = 0 }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   const [tickerVal, setTickerVal] = useState(1420);
+  useThumbnailReplay(thumbnail, replayKey, () => setTickerVal(value => value === 1420 ? 2860 : 1420), true);
     const [tickerPrefix, setTickerPrefix] = useState('$');
     const [tickerSuffix, setTickerSuffix] = useState('/mo');
     const [tickerDecimals, setTickerDecimals] = useState(0);

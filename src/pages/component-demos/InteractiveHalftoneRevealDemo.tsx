@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   InteractiveHalftoneReveal,
@@ -10,7 +11,7 @@ export type DemoProps = import('./index').ComponentDemoProps;
 
 export default function InteractiveHalftoneRevealDemo({
   theme,
-  thumbnail = false,
+  thumbnail = false, frameClock, replayKey = 0,
 }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
@@ -36,6 +37,7 @@ export default function InteractiveHalftoneRevealDemo({
   );
 
   const revealRef = useRef<InteractiveHalftoneRevealHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => revealRef.current?.replay(), true);
 
   useEffect(() => {
     setPaperColor(isDark ? '#121016' : '#ffffff');
@@ -47,6 +49,7 @@ export default function InteractiveHalftoneRevealDemo({
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <InteractiveHalftoneReveal
+            frameClock={frameClock}
             compact={thumbnail}
             ref={revealRef}
             mode={mode}

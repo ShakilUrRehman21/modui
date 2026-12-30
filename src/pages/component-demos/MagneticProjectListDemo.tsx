@@ -23,7 +23,7 @@ export default function MagneticProjectListDemo({ theme, thumbnail = false }: De
                         <MagneticProjectList
                           variant={projectListVariant}
                           soundEnabled={!thumbnail && projectListSound}
-                          enableVelocityTilt={projectListTilt}
+                          enableVelocityTilt={!thumbnail && projectListTilt}
                           onProjectHover={(p) => p && setProjectListActiveTitle(p.title)}
                           onProjectClick={(p) => setProjectListActiveTitle(`${p.title} (Selected)`)}
                         />

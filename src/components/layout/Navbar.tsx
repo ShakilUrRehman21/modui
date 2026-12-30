@@ -252,14 +252,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
             )}
 
-            <button
-              className="modui-cta-pill"
-              data-magnetic="0.2"
-              onClick={() => handleNavClick('/components')}
-            >
-              <span>Browse components</span>
-            </button>
-
             {/* Mobile Menu Button with Animated Bars */}
             <button
               className="modui-mobile-menu-trigger"

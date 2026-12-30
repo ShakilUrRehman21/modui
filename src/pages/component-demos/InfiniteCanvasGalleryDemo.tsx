@@ -4,7 +4,7 @@ import type { CanvasGalleryVariant } from '../../components/ui/infinite-canvas-g
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InfiniteCanvasGalleryDemo({ theme, thumbnail = false }: DemoProps) {
+export default function InfiniteCanvasGalleryDemo({ theme, thumbnail = false, frameClock }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   const [canvasVariant, setCanvasVariant] = useState<CanvasGalleryVariant>(() => isDark ? 'dark-slate' : 'studio-light');
@@ -23,6 +23,7 @@ export default function InfiniteCanvasGalleryDemo({ theme, thumbnail = false }: 
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <InfiniteCanvasGallery
+            frameClock={frameClock}
             compact={thumbnail}
             variant={canvasVariant}
             showMinimap={canvasMinimap}

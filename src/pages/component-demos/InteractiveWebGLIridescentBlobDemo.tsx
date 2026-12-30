@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   InteractiveWebGLIridescentBlob,
@@ -8,7 +9,7 @@ import {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveWebGLIridescentBlobDemo({ theme, thumbnail = false }: DemoProps) {
+export default function InteractiveWebGLIridescentBlobDemo({ theme, thumbnail = false, frameClock, replayKey = 0 }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -22,6 +23,7 @@ export default function InteractiveWebGLIridescentBlobDemo({ theme, thumbnail = 
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
   const blobRef = useRef<InteractiveWebGLIridescentBlobHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => blobRef.current?.triggerPulse(), true);
 
   useEffect(() => {
     setVariant(isDark ? 'cobalt-prism' : 'porcelain-prism');
@@ -32,6 +34,7 @@ export default function InteractiveWebGLIridescentBlobDemo({ theme, thumbnail = 
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <InteractiveWebGLIridescentBlob
+            frameClock={frameClock}
             compact={thumbnail}
             ref={blobRef}
             variant={variant}

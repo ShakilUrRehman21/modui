@@ -16,6 +16,7 @@ export type FaultyTerminalVariant =
   | 'porcelain-crt';
 
 export interface InteractiveWebGLFaultyTerminalProps {
+  frameClock?: Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>;
   /** Color theme for CRT phosphor matrix and hero typography */
   variant?: FaultyTerminalVariant;
   /** Animation speed multiplier (lower = calmer drift) */
@@ -187,6 +188,7 @@ export const InteractiveWebGLFaultyTerminal = forwardRef<
   InteractiveWebGLFaultyTerminalProps
 >(function InteractiveWebGLFaultyTerminal(
   {
+    frameClock = globalThis,
     variant = 'phosphor-emerald',
     speed = 0.45,
     scanlineIntensity = 0.85,
@@ -288,11 +290,11 @@ export const InteractiveWebGLFaultyTerminal = forwardRef<
     let isStageVisible = true;
     const shouldRun = () => isDocVisible && isStageVisible;
     const startLoop = () => {
-      if (!rafId && shouldRun()) rafId = requestAnimationFrame(renderFrame);
+      if (!rafId && shouldRun()) rafId = frameClock.requestAnimationFrame(renderFrame);
     };
     const stopLoop = () => {
       if (rafId) {
-        cancelAnimationFrame(rafId);
+        frameClock.cancelAnimationFrame(rafId);
         rafId = 0;
       }
     };
@@ -363,10 +365,10 @@ export const InteractiveWebGLFaultyTerminal = forwardRef<
       material.uniforms.uGlitchColor.value.setRGB(...activePal.glitch);
 
       renderer?.render(scene, camera);
-      rafId = shouldRun() ? requestAnimationFrame(renderFrame) : 0;
+      rafId = shouldRun() ? frameClock.requestAnimationFrame(renderFrame) : 0;
     };
 
-    rafId = requestAnimationFrame(renderFrame);
+    rafId = frameClock.requestAnimationFrame(renderFrame);
 
     return () => {
       stopLoop();

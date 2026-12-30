@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import { useDemoVariant } from './useDemoVariant';
 import React, { useState, useRef } from 'react';
 import {
@@ -8,13 +9,14 @@ import {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveKineticBorderCardDemo({ theme, thumbnail = false }: DemoProps) {
+export default function InteractiveKineticBorderCardDemo({ theme, thumbnail = false, replayKey = 0 }: DemoProps) {
   const [variant, setVariant] = useDemoVariant<KineticBorderVariant>(theme === 'dark' ? 'indigo-prism' : 'obsidian-silver');
   const [glowRadius, setGlowRadius] = useState<number>(180);
   const [tiltEnabled, setTiltEnabled] = useState<boolean>(true);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
   const cardRef = useRef<InteractiveKineticBorderCardHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => cardRef.current?.pulseBorder());
 
   return (
     <>

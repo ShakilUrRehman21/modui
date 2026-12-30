@@ -10,15 +10,19 @@
   min-width: 0;
 }
 .section-sidebar h2 {
-  margin: 10px 10px 18px;
+  margin: 6px 10px 10px;
   font: 12px var(--font-mono);
   color: var(--text-secondary);
   text-transform: uppercase;
   letter-spacing: .1em;
 }
 .section-sidebar > div {
-  max-height: calc(100dvh - 164px);
-  overflow: auto;
+  max-height: calc(100dvh - 130px);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.section-sidebar > div::-webkit-scrollbar {
+  display: none;
 }
 .section-sidebar button,
 .section-sidebar a {
@@ -27,11 +31,11 @@
   justify-content: space-between;
   gap: 10px;
   width: 100%;
-  padding: 12px;
+  padding: 8px 12px;
   border-radius: 9px;
   text-align: left;
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: 13.5px;
   text-decoration: none;
 }
 .section-sidebar button span,

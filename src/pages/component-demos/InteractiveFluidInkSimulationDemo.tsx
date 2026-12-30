@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   InteractiveFluidInkSimulation,
@@ -8,7 +9,7 @@ import {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveFluidInkSimulationDemo({ theme, thumbnail = false }: DemoProps) {
+export default function InteractiveFluidInkSimulationDemo({ theme, thumbnail = false, frameClock, replayKey = 0 }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -21,6 +22,7 @@ export default function InteractiveFluidInkSimulationDemo({ theme, thumbnail = f
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
   const inkRef = useRef<InteractiveFluidInkSimulationHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => inkRef.current?.triggerBurst());
 
   useEffect(() => {
     setVariant(isDark ? 'cobalt-mist' : 'porcelain-ink');
@@ -31,6 +33,7 @@ export default function InteractiveFluidInkSimulationDemo({ theme, thumbnail = f
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <InteractiveFluidInkSimulation
+            frameClock={frameClock}
             compact={thumbnail}
             showSample
             ref={inkRef}

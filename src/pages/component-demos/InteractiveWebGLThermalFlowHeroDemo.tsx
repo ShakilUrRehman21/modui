@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   InteractiveWebGLThermalFlowHero,
@@ -7,7 +8,7 @@ import {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveWebGLThermalFlowHeroDemo({ theme, thumbnail = false }: DemoProps) {
+export default function InteractiveWebGLThermalFlowHeroDemo({ theme, thumbnail = false, frameClock, replayKey = 0 }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -21,6 +22,7 @@ export default function InteractiveWebGLThermalFlowHeroDemo({ theme, thumbnail =
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
   const heroRef = useRef<InteractiveWebGLThermalFlowHeroHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => heroRef.current?.triggerThermalWave(), true);
 
   useEffect(() => {
     setVariant(isDark ? 'infrared-studio' : 'porcelain-thermal');
@@ -31,6 +33,7 @@ export default function InteractiveWebGLThermalFlowHeroDemo({ theme, thumbnail =
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <InteractiveWebGLThermalFlowHero
+            frameClock={frameClock}
             compact={thumbnail}
             ref={heroRef}
             variant={variant}

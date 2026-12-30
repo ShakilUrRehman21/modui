@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import React, { useRef, useState } from 'react';
 import {
   InteractiveLiquidDrag,
@@ -7,7 +8,7 @@ import {
 export type DemoProps = import('./index').ComponentDemoProps;
 
 export default function InteractiveLiquidDragDemo({
-  thumbnail = false,
+  thumbnail = false, frameClock, replayKey = 0,
 }: DemoProps) {
   const [distortion, setDistortion] = useState<number>(1.2);
   const [dispersion, setDispersion] = useState<number>(0.32);
@@ -17,6 +18,7 @@ export default function InteractiveLiquidDragDemo({
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
   const dragRef = useRef<InteractiveLiquidDragHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => dragRef.current?.next());
 
   return (
     <>
@@ -30,6 +32,7 @@ export default function InteractiveLiquidDragDemo({
           }}
         >
           <InteractiveLiquidDrag
+            frameClock={frameClock}
             compact={thumbnail}
             ref={dragRef}
             distortion={distortion}

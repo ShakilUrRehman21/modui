@@ -16,6 +16,7 @@ export type OpticalCausticsVariant =
   | 'porcelain-caustics';
 
 export interface InteractiveWebGLOpticalCausticsHeroProps {
+  frameClock?: Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>;
   /** Color theme for Voronoi optical caustics and hero typography */
   variant?: OpticalCausticsVariant;
   /** Animation speed multiplier */
@@ -188,6 +189,7 @@ export const InteractiveWebGLOpticalCausticsHero = forwardRef<
   InteractiveWebGLOpticalCausticsHeroProps
 >(function InteractiveWebGLOpticalCausticsHero(
   {
+    frameClock = globalThis,
     variant = 'ocean-caustics',
     speed = 1,
     causticScale = 3.2,
@@ -289,11 +291,11 @@ export const InteractiveWebGLOpticalCausticsHero = forwardRef<
     let isStageVisible = true;
     const shouldRun = () => isDocVisible && isStageVisible;
     const startLoop = () => {
-      if (!rafId && shouldRun()) rafId = requestAnimationFrame(renderFrame);
+      if (!rafId && shouldRun()) rafId = frameClock.requestAnimationFrame(renderFrame);
     };
     const stopLoop = () => {
       if (rafId) {
-        cancelAnimationFrame(rafId);
+        frameClock.cancelAnimationFrame(rafId);
         rafId = 0;
       }
     };
@@ -364,10 +366,10 @@ export const InteractiveWebGLOpticalCausticsHero = forwardRef<
       material.uniforms.uColor2.value.setRGB(...activePal.c2);
 
       renderer?.render(scene, camera);
-      rafId = shouldRun() ? requestAnimationFrame(renderFrame) : 0;
+      rafId = shouldRun() ? frameClock.requestAnimationFrame(renderFrame) : 0;
     };
 
-    rafId = requestAnimationFrame(renderFrame);
+    rafId = frameClock.requestAnimationFrame(renderFrame);
 
     return () => {
       stopLoop();

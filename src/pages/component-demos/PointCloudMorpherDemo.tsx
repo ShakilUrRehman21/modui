@@ -5,7 +5,7 @@ import type { PointCloudTopology, PointCloudVariant } from '../../components/ui/
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function PointCloudMorpherDemo({ theme, thumbnail = false }: DemoProps) {
+export default function PointCloudMorpherDemo({ theme, thumbnail = false, frameClock }: DemoProps) {
   const isDark = theme ? theme === 'dark' : (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
 
   const [pointCloudTopology, setPointCloudTopology] = useState<PointCloudTopology>('sphere');
@@ -21,6 +21,7 @@ export default function PointCloudMorpherDemo({ theme, thumbnail = false }: Demo
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface modui-bleed-surface--composite">
           <PointCloudMorpher
+            frameClock={frameClock}
             compact={thumbnail}
             theme={theme}
             topology={pointCloudTopology}

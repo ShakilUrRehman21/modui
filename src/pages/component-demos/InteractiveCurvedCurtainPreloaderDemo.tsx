@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   InteractiveCurvedCurtainPreloader,
@@ -7,7 +8,7 @@ import {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveCurvedCurtainPreloaderDemo({ theme, thumbnail = false }: DemoProps) {
+export default function InteractiveCurvedCurtainPreloaderDemo({ theme, thumbnail = false, replayKey = 0 }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -19,6 +20,8 @@ export default function InteractiveCurvedCurtainPreloaderDemo({ theme, thumbnail
   const [wordIntervalMs, setWordIntervalMs] = useState<number>(190);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
   const preloaderRef = useRef<InteractiveCurvedCurtainPreloaderHandle>(null);
+
+  useThumbnailReplay(thumbnail, replayKey, () => preloaderRef.current?.replay(), true);
 
   useEffect(() => {
     setVariant(isDark ? 'obsidian-curtain' : 'porcelain-curtain');

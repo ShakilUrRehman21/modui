@@ -1,5 +1,10 @@
 {
   "baseUrl": "https://modui.online",
+  "pageUpdatedAt": {
+    "/": "2026-12-30",
+    "/components": "2026-12-30",
+    "/docs": "2026-12-23"
+  },
   "categories": [
     {
       "name": "Hero Sections",

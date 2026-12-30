@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import React, { useState, useRef } from 'react';
 import {
   ReactorBorderPeelButton,
@@ -8,7 +9,7 @@ import {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function ReactorBorderPeelButtonDemo({ theme, thumbnail = false }: DemoProps) {
+export default function ReactorBorderPeelButtonDemo({ theme, thumbnail = false, replayKey = 0 }: DemoProps) {
   const isDark =
     theme
       ? theme === 'dark'
@@ -23,6 +24,7 @@ export default function ReactorBorderPeelButtonDemo({ theme, thumbnail = false }
   const [clickCount, setClickCount] = useState<number>(0);
 
   const btnRef = useRef<ReactorBorderPeelButtonHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => btnRef.current?.triggerPeel());
 
   return (
     <>

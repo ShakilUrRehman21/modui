@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import React, { useRef, useState } from 'react';
 import {
   InteractiveFlexCarousel,
@@ -24,7 +25,7 @@ const PRESET_DEFAULTS: Record<
 };
 
 export default function InteractiveFlexCarouselDemo({
-  thumbnail = false,
+  thumbnail = false, frameClock, replayKey = 0,
 }: DemoProps) {
   const [preset, setPreset] = useState<FlexPreset>('liquid');
   const [intro, setIntro] = useState<FlexIntro>('rise');
@@ -36,6 +37,7 @@ export default function InteractiveFlexCarouselDemo({
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
   const carouselRef = useRef<InteractiveFlexCarouselHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => carouselRef.current?.next());
 
   const handlePresetChange = (next: FlexPreset) => {
     setPreset(next);
@@ -56,6 +58,7 @@ export default function InteractiveFlexCarouselDemo({
           }}
         >
           <InteractiveFlexCarousel
+            frameClock={frameClock}
             ref={carouselRef}
             compact={thumbnail}
             variant="obsidian"

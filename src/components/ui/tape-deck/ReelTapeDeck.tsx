@@ -14,6 +14,7 @@ export interface TapeTrack {
 }
 
 export interface ReelTapeDeckProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange'> {
+  frameClock?: Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>;
   /** Visual finish matching platform design system (default: 'studio-light') */
   variant?: ReelTapeDeckVariant;
   /** Playlist of tape recordings */
@@ -171,6 +172,7 @@ function playScrubTone(delta: number) {
 }
 
 export const ReelTapeDeck: React.FC<ReelTapeDeckProps> = ({
+  frameClock = globalThis,
   variant = 'studio-light',
   tracks = DEFAULT_TRACK_LIST,
   activeTrackIndex: controlledTrackIndex,
@@ -487,11 +489,11 @@ export const ReelTapeDeck: React.FC<ReelTapeDeckProps> = ({
       setIsPeakLeft(curVuLeft >= 0);
       setIsPeakRight(curVuRight >= 0);
 
-      animId = requestAnimationFrame(frameLoop);
+      animId = frameClock.requestAnimationFrame(frameLoop);
     };
 
-    animId = requestAnimationFrame(frameLoop);
-    return () => cancelAnimationFrame(animId);
+    animId = frameClock.requestAnimationFrame(frameLoop);
+    return () => frameClock.cancelAnimationFrame(animId);
   }, [transportState, tapeSpeed, currentTrack, leftPackRadius, rightPackRadius, monitorVolume, setTransport]);
 
   // Manual Reel Scrubbing Interaction

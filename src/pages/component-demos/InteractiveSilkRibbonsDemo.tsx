@@ -26,7 +26,7 @@ const PALETTES: Record<string, { label: string; dark: string[]; light: string[] 
 
 export default function InteractiveSilkRibbonsDemo({
   theme,
-  thumbnail = false,
+  thumbnail = false, frameClock,
 }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
@@ -59,6 +59,7 @@ export default function InteractiveSilkRibbonsDemo({
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <InteractiveSilkRibbons
+            frameClock={frameClock}
             compact={thumbnail}
             colors={activeColors}
             variant={variant}

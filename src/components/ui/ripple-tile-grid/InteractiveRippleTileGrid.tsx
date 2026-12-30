@@ -98,7 +98,7 @@ export const InteractiveRippleTileGrid = forwardRef<
 ) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [autoSize, setAutoSize] = useState<{ rows: number; cols: number }>(() =>
-    compact ? { rows: 8, cols: 10 } : { rows: 10, cols: 20 }
+    compact ? { rows: 5, cols: 10 } : { rows: 8, cols: 16 }
   );
 
   useEffect(() => {

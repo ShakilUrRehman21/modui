@@ -1,3 +1,4 @@
+import { useThumbnailReplay } from './useThumbnailReplay';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   InteractiveMagneticVectorGrid,
@@ -7,7 +8,7 @@ import {
 
 export type DemoProps = import('./index').ComponentDemoProps;
 
-export default function InteractiveMagneticVectorGridDemo({ theme, thumbnail = false }: DemoProps) {
+export default function InteractiveMagneticVectorGridDemo({ theme, thumbnail = false, frameClock, replayKey = 0 }: DemoProps) {
   const isDark = theme
     ? theme === 'dark'
     : typeof document !== 'undefined' &&
@@ -22,6 +23,7 @@ export default function InteractiveMagneticVectorGridDemo({ theme, thumbnail = f
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
   const gridRef = useRef<InteractiveMagneticVectorGridHandle>(null);
+  useThumbnailReplay(thumbnail, replayKey, () => gridRef.current?.triggerPulse());
 
   useEffect(() => {
     setVariant(isDark ? 'cobalt-field' : 'porcelain-ink');
@@ -32,6 +34,7 @@ export default function InteractiveMagneticVectorGridDemo({ theme, thumbnail = f
       <div className="modui-canvas-stage modui-canvas-stage--bleed">
         <div className="modui-bleed-surface">
           <InteractiveMagneticVectorGrid
+            frameClock={frameClock}
             compact={thumbnail}
             ref={gridRef}
             variant={variant}
