@@ -349,6 +349,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://modui.online/components/split-monogram-preloader</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://modui.online/components/sticky-feature-reveal</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>

@@ -80,6 +80,7 @@ export const DEMO_LOADERS = {
   'flex-carousel': () => import('./InteractiveFlexCarouselDemo'),
   'silk-ribbons': () => import('./InteractiveSilkRibbonsDemo'),
   'acid-squares': () => import('./InteractiveAcidSquaresDemo'),
+  'split-monogram-preloader': () => import('./InteractiveSplitMonogramPreloaderDemo'),
 };
 
 type Demo = React.ComponentType<ComponentDemoProps>;
