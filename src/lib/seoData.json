@@ -1,0 +1,393 @@
+{
+  "baseUrl": "https://modui.online",
+  "categories": [
+    {
+      "name": "Hero Sections",
+      "slug": "hero-sections",
+      "h1": "React Hero Sections & Shader Backgrounds",
+      "title": "React Hero Sections & WebGL Shader Backgrounds | ModUI",
+      "description": "Copy-paste React hero sections with Three.js WebGL shader backgrounds, interactive grids, aurora gradients, and caustic light effects. TypeScript, zero CSS dependencies.",
+      "keywords": ["react hero section", "webgl background react", "threejs shader hero", "animated background react"]
+    },
+    {
+      "name": "3D & WebGL",
+      "slug": "3d-webgl",
+      "h1": "3D & WebGL React Components",
+      "title": "3D & WebGL React Components (Three.js & GLSL) | ModUI",
+      "description": "Interactive 3D and WebGL React components built with Three.js and custom GLSL shaders: point cloud morphers, crystal meshes, neural graphs, and liquid blobs.",
+      "keywords": ["react 3d components", "threejs react", "webgl ui components", "glsl shader react"]
+    },
+    {
+      "name": "Galleries & Carousels",
+      "slug": "galleries-carousels",
+      "h1": "React Carousels & Image Galleries",
+      "title": "React Carousel & Interactive Image Gallery Components | ModUI",
+      "description": "Production-ready React carousels, image galleries, before-after sliders, 3D card stacks, page-turn books, and halftone reveals with pointer physics and keyboard support.",
+      "keywords": ["react carousel", "react image gallery", "3d carousel react", "before after slider react"]
+    },
+    {
+      "name": "Cards & Surfaces",
+      "slug": "cards-surfaces",
+      "h1": "Interactive React Cards & Surfaces",
+      "title": "Interactive React Card Components & Animated Surfaces | ModUI",
+      "description": "Tactile React cards, spotlight reveals, kinetic border cards, focus grids, pixel transitions, and animated number tickers with zero runtime CSS dependencies.",
+      "keywords": ["react card component", "animated card react", "spotlight card react", "border beam card"]
+    },
+    {
+      "name": "Cursor & Canvas FX",
+      "slug": "cursor-canvas-fx",
+      "h1": "React Cursor Trails & Canvas Effects",
+      "title": "React Cursor Trail & Interactive Canvas Effects | ModUI",
+      "description": "Smooth 60fps React cursor trails, calligraphic silk ribbons, fluid ink simulations, and pixel trails built with Canvas 2D and WebGL. Lightweight and copy-paste ready.",
+      "keywords": ["react cursor trail", "canvas effect react", "mouse follow animation", "fluid simulation react"]
+    },
+    {
+      "name": "Typography",
+      "slug": "typography",
+      "h1": "React Text Animation Components",
+      "title": "React Text Animation & Kinetic Typography Components | ModUI",
+      "description": "Copy-paste React text animations: cipher glyph decode, kinetic display type, liquid morphing text, magnetic split-text rolls, 3D ribbons, and focus reveal effects.",
+      "keywords": ["react text animation", "kinetic typography react", "split text react", "animated heading"]
+    },
+    {
+      "name": "Buttons & Actions",
+      "slug": "buttons-actions",
+      "h1": "Animated React Buttons & Action Pills",
+      "title": "Animated React Button Components & Micro-Interactions | ModUI",
+      "description": "Accessible React button components with shimmer, glow, ripple, magnetic pull, prismatic border beams, reaction bars, and tactile rating pills.",
+      "keywords": ["react animated button", "magnetic button react", "border beam button", "reaction bar react"]
+    },
+    {
+      "name": "Interactive Controls",
+      "slug": "interactive-controls",
+      "h1": "Tactile React Controls & Widgets",
+      "title": "Interactive React Controls, Dials, Docks & Pickers | ModUI",
+      "description": "Hardware-inspired React controls: macOS floating dock, rotary jog wheel, canvas signature pad, color palette picker, radial orbit menu, and aperture iris lens.",
+      "keywords": ["react floating dock", "react rotary dial", "react signature pad", "react color picker"]
+    },
+    {
+      "name": "Status & Indicators",
+      "slug": "status-indicators",
+      "h1": "React Status Indicators & Badges",
+      "title": "React Badges, Avatar Stacks, Clocks & Citations | ModUI",
+      "description": "Expressive React status indicators: animated pulse badges, live avatar stacks, flip-clock countdown timers, AI source citations, and orbital beacons.",
+      "keywords": ["react badge component", "avatar stack react", "flip clock react", "source citations ui"]
+    },
+    {
+      "name": "Layout & Timelines",
+      "slug": "layout-timelines",
+      "h1": "React Accordions, Timelines & Code UI",
+      "title": "React Accordions, Timelines, Step Wizards & Code Diffs | ModUI",
+      "description": "Production React layout primitives: elastic accordions, scroll-linked timelines, step wizards, sticky feature reveals, project lists, and terminal code diff viewers.",
+      "keywords": ["react accordion", "react timeline component", "react step wizard", "code diff viewer react"]
+    },
+    {
+      "name": "Preloaders",
+      "slug": "preloaders",
+      "h1": "React Page Preloaders & Entry Transitions",
+      "title": "React Page Preloader & Loading Transition Components | ModUI",
+      "description": "High-craft React page preloaders and entry reveal animations: split monogram wordmarks and SVG curved curtain transitions with reduced-motion support.",
+      "keywords": ["react preloader", "page loading animation react", "curtain reveal preloader", "splash screen react"]
+    }
+  ],
+  "components": {
+    "acid-squares": {
+      "title": "React 3D Beveled Tile Background – WebGL | ModUI",
+      "description": "Build a React background from beveled WebGL tiles. Move the pointer across the grid and press to see the tiles ripple under changing light."
+    },
+    "animated-button": {
+      "title": "React Animated Button – Shimmer, Glow & Magnetic | ModUI",
+      "description": "Preview shimmer, glow, ripple and magnetic React buttons. Compare hover effects and copy the TypeScript and CSS for your call to action."
+    },
+    "aperture-iris-lens": {
+      "title": "React Camera Aperture Iris Control – Interactive SVG | ModUI",
+      "description": "Turn a camera lens dial to open and close SVG iris blades in React. Try different f-stops and reveal your own content through the aperture."
+    },
+    "badge": {
+      "title": "React Pulse Status Badge Component | ModUI",
+      "description": "Add a pulsing React status badge to a dashboard or profile. Preview the indicator and copy the badge styles into your project."
+    },
+    "before-after-slider": {
+      "title": "React Before-After Image Comparison Slider | ModUI",
+      "description": "Drag a divider to compare two images in React. Preview horizontal and vertical layouts with custom labels or supply your own content."
+    },
+    "card-stack": {
+      "title": "React Animated Card Stack Component | ModUI",
+      "description": "Display a layered deck of React cards that fans out on hover. Cycle through cards with the controls or keyboard and add custom actions."
+    },
+    "caustic-ripple-surface": { "title": "React Water Caustic Ripple Surface – WebGL | ModUI" },
+    "chromatic-prism-card": {
+      "title": "React Chromatic Prism Hover Card | ModUI",
+      "description": "Create a React hover card with pointer-driven tilt, moving reflections and separated color edges. Use your own media and action button."
+    },
+    "cipher-glyph-matrix": {
+      "title": "React Scramble & Cipher Text Animation | ModUI",
+      "description": "Animate a React headline from scrambled symbols to readable text. Choose a glyph set, change the reveal order and replay the effect."
+    },
+    "constellation-canvas": {
+      "title": "React Constellation Particle Background – Canvas | ModUI",
+      "description": "Create a constellation background in React with moving particles and connecting lines. Explore the interactive canvas and copy the source."
+    },
+    "cursor-spark-trail": {
+      "title": "React Cursor Spark Trail Effect – Canvas | ModUI",
+      "description": "Leave a fading trail of sparks behind the pointer with this React canvas effect. Preview the motion and reuse it on a landing page."
+    },
+    "curved-curtain-preloader": {
+      "title": "React Animated Page Preloader – Curtain Reveal | ModUI",
+      "description": "Reveal a React page with an animated curved curtain. Replay the loading transition and adjust it for your own page entrance."
+    },
+    "cyber-stream-matrix": {
+      "title": "React Matrix Rain Background – Interactive Canvas | ModUI",
+      "description": "Add falling code to a React background. Choose binary, hexadecimal or custom characters and adjust the speed and length of the trails."
+    },
+    "cylindrical-carousel": {
+      "title": "React 3D Cylindrical Image Carousel | ModUI",
+      "description": "Arrange images around a rotating 3D cylinder in React. Explore the carousel in a live demo and copy the TypeScript and CSS."
+    },
+    "filmstrip-gallery": {
+      "title": "React Horizontal Filmstrip Image Gallery | ModUI",
+      "description": "Browse photos in a horizontal React filmstrip. Drag the strip, open a frame in a lightbox and navigate between images with the keyboard."
+    },
+    "flex-carousel": {
+      "title": "React Liquid Lens Carousel – WebGL Dispersion | ModUI",
+      "description": "Preview a React image carousel with a liquid lens, color separation and spring motion. Click to focus an image and explore the WebGL effect."
+    },
+    "flip-clock-countdown": {
+      "title": "React 3D Flip Clock Countdown Timer | ModUI",
+      "description": "Display time with animated flip digits in React. Try a countdown or stopwatch and use callbacks for ticks and countdown completion."
+    },
+    "floating-dock": {
+      "title": "React macOS Floating Dock Navigation | ModUI",
+      "description": "Build a floating React navigation dock with icons that magnify as the pointer approaches. Preview the effect and copy the source."
+    },
+    "floating-testimonial-stack": {
+      "title": "React Stacked Testimonial Card Carousel | ModUI",
+      "description": "Show customer quotes in a React testimonial carousel. Navigate the stacked portraits with arrows or let the deck advance automatically."
+    },
+    "fluid-elastic-accordion": {
+      "title": "React Elastic Accordion Component – Spring Physics | ModUI",
+      "description": "Expand React accordion panels with a spring animation. Compare vertical and horizontal layouts, hover or click triggers and custom content."
+    },
+    "fluid-ink-simulation": {
+      "title": "React Fluid Ink Cursor Simulation – Canvas 2D | ModUI",
+      "description": "Paint translucent ink trails with your cursor on a React canvas. Change the density and click to release a burst of color."
+    },
+    "focus-card-grid": {
+      "title": "React Focus Hover Card Grid | ModUI",
+      "description": "Bring one card into focus while the surrounding cards recede. Try the React hover interaction and adapt the grid for a portfolio."
+    },
+    "halftone-reveal": {
+      "title": "React Halftone Image Reveal Effect – WebGL | ModUI",
+      "description": "Reveal an image through a halftone dot pattern with a React WebGL effect. Preview the transition and copy the TypeScript source."
+    },
+    "infinite-canvas-gallery": {
+      "title": "React Infinite Drag Canvas Image Gallery | ModUI",
+      "description": "Pan through a looping React image gallery with drag momentum. Select an image to inspect it and browse adjacent pieces in the viewer."
+    },
+    "interactive-live-avatar-stack": {
+      "title": "React Live Avatar Stack with Presence | ModUI",
+      "description": "Show teammates and presence in an overlapping React avatar stack. Expand the group, update a status or add and remove members."
+    },
+    "interactive-pixel-transition-card": {
+      "title": "React Pixel Dissolve Hover Card | ModUI",
+      "description": "Switch between two React card faces with a pixel dissolve. Try diagonal, ripple and random patterns on hover or click."
+    },
+    "interactive-popout-folder": {
+      "title": "React Interactive Popout Image Folder | ModUI",
+      "description": "Open a React folder to fan out photo previews. Select an image for a larger view and browse the collection with keyboard controls."
+    },
+    "interactive-reaction-pill-bar": {
+      "title": "React Emoji Reaction Pill Bar Component | ModUI",
+      "description": "Add emoji reactions to a React interface. Toggle a reaction, show counts and let users choose another emoji from the picker."
+    },
+    "interactive-sentiment-rating-pill": {
+      "title": "React Sentiment & Feedback Rating Pill | ModUI",
+      "description": "Collect ratings with an animated React feedback control. Let users select a sentiment, choose tags and submit follow-up feedback."
+    },
+    "interactive-signature-pad": {
+      "title": "React Signature Pad with Canvas & TypeScript | ModUI",
+      "description": "Capture a handwritten signature on a React canvas. Try drawing, undoing and redoing strokes, then clear the pad or export the signature."
+    },
+    "interactive-source-citations": {
+      "title": "React AI Source Citations Component | ModUI",
+      "description": "Show numbered citations for an AI answer in React. Select a source and step through references with keyboard shortcuts."
+    },
+    "kinetic-border-card": {
+      "title": "React Animated Gradient Border Card | ModUI",
+      "description": "Frame a React card with a moving gradient border. Preview the animated edge and adapt the card to highlight your own content."
+    },
+    "kinetic-text": {
+      "title": "React Kinetic Text Animation Component | ModUI",
+      "description": "Animate text in React with a wave that travels across the letters. Try a custom headline and replay the motion in the live preview."
+    },
+    "liquid-drag": {
+      "title": "React Liquid Glass Drag Slider – WebGL | ModUI",
+      "description": "Drag between images in a React liquid glass slider. See the WebGL lens bend with the pointer and snap to the next slide."
+    },
+    "liquid-text-morph": {
+      "title": "React Liquid Morphing Text Animation | ModUI",
+      "description": "Blend one phrase into the next with a liquid text transition in React. Preview the morph and use it for a rotating headline."
+    },
+    "magnetic-project-list": {
+      "title": "React Project List with Floating Cursor Preview | ModUI",
+      "description": "Build a React portfolio list with a floating image preview that follows the cursor. Select projects and customize the preview tilt."
+    },
+    "magnetic-roll-split-text": {
+      "title": "React Split-Text Roll Hover Animation | ModUI",
+      "description": "Roll individual letters into place on hover or click. Preview the staggered React text animation and adjust the timing for your headings."
+    },
+    "magnetic-spotlight-reveal": {
+      "title": "React Spotlight & Portal Hover Card Reveal | ModUI",
+      "description": "Move a circular spotlight across a React card to reveal a hidden layer. Explore it with a pointer or use the arrow keys."
+    },
+    "magnetic-vector-grid": {
+      "title": "React Magnetic Vector Field Background – Canvas | ModUI",
+      "description": "Add a reactive vector field to a React page. Move the pointer through a canvas grid and watch nearby vectors change direction."
+    },
+    "neural-cloth-mesh": { "title": "React 3D Cloth Mesh Simulation – WebGL | ModUI" },
+    "neural-graph": {
+      "title": "React Interactive Neural Network Graph | ModUI",
+      "description": "Explore a React network graph with draggable nodes, cluster filters and animated connections. Select a node to inspect its links."
+    },
+    "number-ticker": {
+      "title": "React Animated Number Counter Ticker | ModUI",
+      "description": "Animate changing numbers in a React interface. Preview the counter and adapt the ticker for dashboard metrics, totals or statistics."
+    },
+    "page-turn-book": {
+      "title": "React 3D Page Flip Book Component | ModUI",
+      "description": "Present content as a React flipbook. Turn pages with a swipe or keyboard controls and preview the automatic page-turn animation."
+    },
+    "perspective-text-ribbon": {
+      "title": "React 3D Perspective Text Ribbon Marquee | ModUI",
+      "description": "Build a React marquee with text on a moving perspective ribbon. Drag to change momentum, reverse direction or pause the animation."
+    },
+    "pixel-trail-showcase": {
+      "title": "React Pixel Cursor Trail Effect – Canvas | ModUI",
+      "description": "Draw a fading trail of colored pixels across a React canvas. Try different pixel shapes and trigger a burst from the demo controls."
+    },
+    "point-cloud-morpher": {
+      "title": "React 3D Point Cloud Morph Animation – Canvas | ModUI",
+      "description": "Morph a 3D point cloud between shapes on a React canvas. Explore rotation, particle connections and pointer interactions."
+    },
+    "polaroid": {
+      "title": "React Draggable Polaroid Photo Gallery | ModUI",
+      "description": "Arrange photos on a React board with draggable instant prints. Flip a photo, reshuffle the layout or replay the developing effect."
+    },
+    "prismatic-border-beam-button": {
+      "title": "React Border Beam Animated Button | ModUI",
+      "description": "Add a moving prism of light to a React button border. Preview the pointer response and click to trigger a pulse."
+    },
+    "quantum-orbit-beacon": {
+      "title": "React Orbital Live Status Beacon | ModUI",
+      "description": "Display system status with an animated React orbit indicator. Change states, adjust speed and size, or toggle telemetry labels."
+    },
+    "radial-orbit-hub": {
+      "title": "React Radial Menu & Orbit Wheel Control | ModUI",
+      "description": "Open a radial React action menu around a central button. Drag to rotate the icons and compare full circle, fan and quarter layouts."
+    },
+    "reactor-border-peel-button": {
+      "title": "React Border Peel Hover Button | ModUI",
+      "description": "Preview a React button with a border that peels away on hover. Explore the interaction and copy the TypeScript and CSS."
+    },
+    "reel-tape-deck": {
+      "title": "React Analog Reel-to-Reel Tape Deck UI | ModUI",
+      "description": "Control a React reel-to-reel tape deck with spinning reels and animated VU meters. Scrub the tape, switch tracks and adjust playback speed."
+    },
+    "ripple-tile-grid": {
+      "title": "React Interactive Ripple Tile Grid Background | ModUI",
+      "description": "Send ripples through a grid of tiles with this interactive React background. Try the effect and adapt the grid to your page."
+    },
+    "rotary-jog-wheel": {
+      "title": "React Rotary Dial & Jog Wheel Control | ModUI",
+      "description": "Turn a React jog wheel with the pointer or keyboard. Configure snapping, momentum and value formats for a dial or media control."
+    },
+    "silk-ribbons": {
+      "title": "React Silk Ribbon Cursor Trail – Canvas 2D | ModUI",
+      "description": "Draw flowing ribbons with the cursor using React and Canvas 2D. Watch the strands widen with speed and follow with spring motion."
+    },
+    "spatial-gallery": {
+      "title": "React Spatial 3D Image Gallery | ModUI",
+      "description": "Navigate a 3D React gallery by dragging, scrolling or using arrow keys. Open a selected image for a closer look."
+    },
+    "spatial-hexahedron-deck": {
+      "title": "React 3D Cube Card Carousel | ModUI",
+      "description": "Rotate a 3D cube of cards in React. Snap to a face, separate the panels in an exploded view and reset the rotation."
+    },
+    "split-monogram-preloader": {
+      "title": "React Split Wordmark Page Preloader | ModUI",
+      "description": "Introduce a React page with a split monogram loading animation. Preview the wordmark reveal and copy the component source."
+    },
+    "sticky-feature-reveal": {
+      "title": "React Sticky Scroll Feature Showcase | ModUI",
+      "description": "Guide visitors through product features with a sticky React section that changes as they scroll. Preview the layout and copy the code."
+    },
+    "story-timeline": {
+      "title": "React Instagram-Style Story Timeline | ModUI",
+      "description": "Create a React story viewer with timed slides, polls and reactions. Press and hold to pause or tap to move between stories."
+    },
+    "tactile-color-palette-picker": {
+      "title": "React Color Palette & Contrast Picker | ModUI",
+      "description": "Explore a React color picker that generates palette swatches and calculates contrast ratios. Copy a color or the full palette."
+    },
+    "tactile-step-wizard": {
+      "title": "React Multi-Step Form Wizard Component | ModUI",
+      "description": "Guide users through a multi-step React form with progress indicators, step validation and optional linear navigation."
+    },
+    "terminal-code-diff": {
+      "title": "React Terminal Code Diff Viewer Component | ModUI",
+      "description": "Present code changes in a terminal-style React viewer. Switch files, compare added and removed lines and copy the updated code."
+    },
+    "timeline-roadmap": {
+      "title": "React Vertical Timeline & Roadmap Component | ModUI",
+      "description": "Show project milestones on a vertical or horizontal React timeline. Select a milestone to update progress and explore its status."
+    },
+    "true-focus-text": {
+      "title": "React Focus Blur Text Reveal Animation | ModUI",
+      "description": "Draw attention to individual words with an animated focus frame and blur. Preview the React text effect with a custom phrase."
+    },
+    "unfold-showcase-3d": {
+      "title": "React 3D Unfolding Card Reveal | ModUI",
+      "description": "Reveal content with a folding 3D card animation in React. Explore the panel transition and copy the component for a product showcase."
+    },
+    "webgl-aurora-backdrop": {
+      "title": "React Aurora Borealis Background – WebGL Hero | ModUI",
+      "description": "Add drifting bands of aurora light to a React hero with WebGL. Preview color variations and trigger a surge in the animation."
+    },
+    "webgl-crystal-facet": {
+      "title": "React 3D Crystal Facet Shader – Three.js | ModUI",
+      "description": "Display a faceted 3D crystal in React with Three.js. Drag to rotate the model and cycle through different crystal cuts."
+    },
+    "webgl-faulty-terminal": {
+      "title": "React CRT Terminal Shader Background – WebGL | ModUI",
+      "description": "Create a CRT terminal background for a React page. Trigger a glitch in the WebGL shader and preview the distorted display."
+    },
+    "webgl-iridescent-blob": {
+      "title": "React Iridescent 3D Blob Shader – Three.js | ModUI",
+      "description": "Animate an iridescent 3D blob in React with Three.js. Compare wireframe and shaded surfaces and trigger a pulse."
+    },
+    "webgl-kaleido-prism-hero": {
+      "title": "React Kaleidoscope Background Animation – WebGL | ModUI",
+      "description": "Build a React hero with a kaleidoscope shader. Adjust the number of mirrored folds and move the pointer to shift the WebGL pattern."
+    },
+    "webgl-optical-caustics-hero": {
+      "title": "React Water Caustics Hero Background – WebGL | ModUI",
+      "description": "Add shimmering underwater light patterns to a React hero. Move the pointer through the WebGL caustics and trigger a surge."
+    },
+    "webgl-shader-dither-hero": {
+      "title": "React Dither Shader Hero Background – WebGL | ModUI",
+      "description": "Create a dithered WebGL background for a React hero. Preview the animated texture and trigger a ripple across the pattern."
+    },
+    "webgl-shader-ribbon-plane": {
+      "title": "React 3D Silk Wave Wireframe Background – WebGL | ModUI",
+      "description": "Animate a 3D ribbon surface in React. Compare silk, ripple and ridged patterns and send a wave through the WebGL plane."
+    },
+    "webgl-silk-shader": {
+      "title": "React Liquid Silk Shader Background – WebGL | ModUI",
+      "description": "Use a flowing silk shader as a React background. Explore the shifting fabric folds and trigger interactive ripples with WebGL."
+    },
+    "webgl-thermal-flow-hero": {
+      "title": "React Thermal Gradient Shader Background – WebGL | ModUI",
+      "description": "Add flowing heat-map colors to a React hero. Try the interactive WebGL gradient and trigger a thermal wave."
+    }
+  }
+}

@@ -20,7 +20,8 @@
   max-height: calc(100dvh - 164px);
   overflow: auto;
 }
-.section-sidebar button {
+.section-sidebar button,
+.section-sidebar a {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -31,11 +32,16 @@
   text-align: left;
   color: var(--text-secondary);
   font-size: 14px;
+  text-decoration: none;
 }
-.section-sidebar button span { font: 12px var(--font-mono); }
-.section-sidebar button:hover { background: var(--bg-surface-subtle); }
-.section-sidebar button:focus-visible { outline-offset: -2px; }
-.section-sidebar button:is([aria-current="location"], [aria-pressed="true"]) {
+.section-sidebar button span,
+.section-sidebar a span { font: 12px var(--font-mono); }
+.section-sidebar button:hover,
+.section-sidebar a:hover { background: var(--bg-surface-subtle); }
+.section-sidebar button:focus-visible,
+.section-sidebar a:focus-visible { outline-offset: -2px; }
+.section-sidebar button:is([aria-current="location"], [aria-pressed="true"]),
+.section-sidebar a:is([aria-current="page"], [aria-current="location"], [aria-pressed="true"]) {
   background: color-mix(in srgb, var(--accent-primary) 13%, transparent);
   color: var(--accent-primary);
 }
@@ -43,7 +49,8 @@
   .section-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .section-sidebar h2 { display: none; }
   .section-sidebar > div { display: flex; max-height: none; }
-  .section-sidebar button { flex: none; width: auto; white-space: nowrap; }
+  .section-sidebar button,
+  .section-sidebar a { flex: none; width: auto; white-space: nowrap; }
   .library .section-sidebar { position: static; }
   .modui-docs-page .section-sidebar {
     top: calc(var(--nav-height) + 18px);

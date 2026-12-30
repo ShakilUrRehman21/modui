@@ -5,7 +5,12 @@ import './App.css';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import { Analytics } from '@vercel/analytics/react';
-import { updatePageSeo, generateComponentJsonLd } from './lib/seo';
+import {
+  updatePageSeo,
+  getCategorySeoBySlug,
+  getCategorySeoByName,
+  getRouteSeo,
+} from './lib/seo';
 import { COMPONENT_REGISTRY } from './registry/components';
 import { initReveal, initPointerEffects } from './lib/interactions';
 
@@ -172,70 +177,14 @@ export function App() {
 
   // Top-level SEO synchronization
   useEffect(() => {
-    const cleanPath = currentPath.split('?')[0];
-
-    if (cleanPath === '/' || cleanPath === '') {
-      updatePageSeo({
-        title: 'ModUI — Crafted React UI Components, Audio DSP & Micro-Interactions',
-        description: `ModUI is a thoughtfully crafted collection of ${COMPONENT_REGISTRY.length} modular React components, Web Audio haptics, and expressive interactions with zero runtime CSS dependencies.`,
-        canonicalPath: '/',
-        keywords: [
-          'react components',
-          'ui library',
-          'framer motion',
-          'audio dsp',
-          'micro interactions',
-          'accessible react components',
-          'tape deck react',
-          '3d carousel',
-        ],
-      });
-    } else if (cleanPath === '/components') {
-      updatePageSeo({
-        title: `Components Catalog — ${COMPONENT_REGISTRY.length} Interactive React Primitives | ModUI`,
-        description: `Explore all ${COMPONENT_REGISTRY.length} production-ready React components with zero CSS dependencies. Featuring 3D carousels, spring physics, Web Audio haptics, and kinetic interactions.`,
-        canonicalPath: '/components',
-        keywords: [
-          'react component catalog',
-          'ui primitives',
-          'interactive react components',
-          'open source ui',
-        ],
-      });
-    } else if (cleanPath.startsWith('/components/')) {
-      // Every component URL used to inherit the homepage title, description and
-      // canonical, which told Google the page was a duplicate of '/'.
-      const slug = cleanPath.replace('/components/', '').replace(/\/$/, '');
-      const item = COMPONENT_REGISTRY.find((entry) => entry.slug === slug);
-
-      if (item) {
-        const shortDescription =
-          item.description.length > 158
-            ? `${item.description.slice(0, 155).trimEnd()}\u2026`
-            : item.description;
-
-        updatePageSeo({
-          title: `${item.name} — React Component | ModUI`,
-          description: shortDescription,
-          canonicalPath: `/components/${item.slug}`,
-          ogType: 'article',
-          keywords: [...(item.tags || []), 'react component', 'typescript', 'copy paste ui'],
-          jsonLd: generateComponentJsonLd(item),
-        });
-      }
-    } else if (cleanPath.startsWith('/docs')) {
-      updatePageSeo({
-        title: 'Documentation & Architecture Guide — ModUI',
-        description: 'Architecture principles, copy-paste workflow, design tokens, theming system, and accessibility guidelines for ModUI components.',
-        canonicalPath: '/docs',
-        keywords: [
-          'modui documentation',
-          'react component architecture',
-          'design tokens',
-          'accessibility standards',
-        ],
-      });
+    const url = new URL(currentPath, window.location.origin);
+    let path = url.pathname.replace(/\/$/, '') || '/';
+    if (path === '/components') {
+      const cat = getCategorySeoByName(url.searchParams.get('category') || '');
+      if (cat) path = '/categories/' + cat.slug;
     }
+    if (path.startsWith('/docs/')) path = '/docs';
+    updatePageSeo(getRouteSeo(path, COMPONENT_REGISTRY));
   }, [currentPath]);
 
   // Clean HTML5 Navigation
@@ -267,6 +216,14 @@ export function App() {
     if (cleanPath.startsWith('/components/')) {
       const slug = cleanPath.replace('/components/', '');
       return <ComponentDetailPage slug={slug} onNavigate={navigate} theme={theme} />;
+    }
+
+    if (cleanPath.startsWith('/categories/')) {
+      const catSlug = cleanPath.replace('/categories/', '').replace(/\/$/, '');
+      const catMeta = getCategorySeoBySlug(catSlug);
+      if (catMeta) {
+        return <ExplorerPage key={catMeta.name} initialCategory={catMeta.name} onNavigate={navigate} theme={theme} />;
+      }
     }
 
     if (cleanPath === '/components') {

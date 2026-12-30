@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { LayoutGrid, List, Search, ArrowUpRight } from 'lucide-react';
 import { COMPONENT_REGISTRY, COMPONENT_CATEGORIES } from '../registry/components';
+import { getCategoryHref, getCategorySeoByName } from '../lib/seo';
 import { PreviewCard } from './PreviewCard';
 import './SectionSidebar.css';
 import './ExplorerPage.css';
@@ -17,6 +18,7 @@ export function ExplorerPage({initialCategory,onNavigate,theme}:Props) {
   const [list, setList] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const category = COMPONENT_CATEGORIES.find(c=>c===initialCategory) || 'All';
+  const categoryMeta = category === 'All' ? undefined : getCategorySeoByName(category);
   const matches = COMPONENT_REGISTRY.filter(c=>(category==='All'||c.category===category) &&
     [c.name,c.description,c.category,...c.tags].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
   useEffect(()=>{
@@ -34,13 +36,15 @@ export function ExplorerPage({initialCategory,onNavigate,theme}:Props) {
       <h2>Categories</h2>
       <div>{['All',...COMPONENT_CATEGORIES].map(c=>{
         const count = COMPONENT_REGISTRY.filter(item=>c==='All'||item.category===c).length;
-        return count>0 && <button key={c} aria-pressed={category===c}
-          onClick={()=>onNavigate(c==='All'?'/components':'/components?category='+encodeURIComponent(c))}>
-          {c==='All'?'All components':c}<span>{count}</span></button>;
+        const href = c==='All' ? '/components' : getCategoryHref(c);
+        return count>0 && <a key={c} href={href} aria-current={category===c?'page':undefined}
+          onClick={e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.button===0){e.preventDefault();onNavigate(href);}}}>
+          {c==='All'?'All components':c}<span>{count}</span></a>;
       })}</div>
     </aside>
     <section>
-      <h1>{category==='All'?'Components':category}</h1>
+      <h1>{categoryMeta ? categoryMeta.h1 : 'Components'}</h1>
+      {categoryMeta && <p style={{margin:'-8px 0 18px',color:'var(--text-secondary)',maxWidth:'64ch',fontSize:'14px'}}>{categoryMeta.description}</p>}
       <div className="tools">
         <label><Search size={17}/><input ref={input} type="search" aria-label="Search components" placeholder="Search by name or tag" value={query}
           onChange={e=>{search(e.target.value);show(12)}}/><kbd>/</kbd></label>

@@ -14,11 +14,15 @@
  */
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
+import { routeSeo } from '../src/lib/routeSeo.mjs';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
-const BASE_URL = 'https://modui.online';
+const SEO_DATA = JSON.parse(readFileSync(join(ROOT, 'src/lib/seoData.json'), 'utf8'));
+const BASE_URL = SEO_DATA.baseUrl;
+const CATEGORY_META = SEO_DATA.categories;
+const CATEGORY_BY_NAME = new Map(CATEGORY_META.map((c) => [c.name, c]));
 
 /* ---------------------------------------------------------------------------
    Read the component registry.
@@ -73,73 +77,31 @@ function readRegistry() {
 const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-function componentJsonLd(c) {
-  const url = `${BASE_URL}/components/${c.slug}`;
-  return [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'SoftwareSourceCode',
-      name: c.name,
-      programmingLanguage: ['TypeScript', 'React', 'CSS'],
-      codeRepository: 'https://github.com/ShakilUrRehman21/modui',
-      description: c.description,
-      runtimePlatform: 'Browser',
-      url,
-      keywords: c.tags.join(', '),
-      license: 'https://opensource.org/licenses/MIT',
-      author: { '@type': 'Organization', name: 'ModUI Lab', url: BASE_URL },
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_URL },
-        { '@type': 'ListItem', position: 2, name: 'Components', item: `${BASE_URL}/components` },
-        { '@type': 'ListItem', position: 3, name: c.name, item: url },
-      ],
-    },
-  ];
-}
-
 function buildRoutes(components) {
   const total = components.length;
+  const categoryLinks = CATEGORY_META
+    .filter(cat => components.some(c => c.category === cat.name))
+    .map(cat => `<a href="/categories/${cat.slug}">${esc(cat.name)}</a>`)
+    .join(' · ');
 
   const routes = [
     {
       path: '/',
       priority: '1.0',
       changefreq: 'weekly',
-      title: 'ModUI — Crafted React UI Components, Audio DSP & Micro-Interactions',
-      description: `ModUI is a collection of ${total} modular React components — Web Audio DSP, 3D interactions and spring physics — with zero runtime CSS dependencies. Copy the source, own the code.`,
       body:
         `<h1>ModUI</h1><p>${total} crafted React components you copy into your own codebase. No package to install, no runtime CSS dependency.</p>` +
         `<nav><a href="/components">Browse all ${total} components</a> · <a href="/docs">Documentation</a></nav>` +
+        `<nav aria-label="Categories">${categoryLinks}</nav>` +
         `<ul>${components.map((c) => `<li><a href="/components/${c.slug}">${esc(c.name)}</a></li>`).join('')}</ul>`,
     },
     {
       path: '/components',
       priority: '0.9',
       changefreq: 'weekly',
-      title: `Component Catalog — ${total} Interactive React Primitives | ModUI`,
-      description: `Browse all ${total} production-ready React components: 3D carousels, spring-physics accordions, kinetic buttons and Web Audio controls. TypeScript, accessible, copy-paste.`,
-      jsonLd: {
-        '@context': 'https://schema.org',
-        '@type': 'CollectionPage',
-        name: 'ModUI Component Catalog',
-        url: `${BASE_URL}/components`,
-        mainEntity: {
-          '@type': 'ItemList',
-          numberOfItems: total,
-          itemListElement: components.map((c, idx) => ({
-            '@type': 'ListItem',
-            position: idx + 1,
-            name: c.name,
-            url: `${BASE_URL}/components/${c.slug}`,
-          })),
-        },
-      },
       body:
-        `<h1>Component catalog</h1><p>All ${total} ModUI components.</p><ul>` +
+        `<h1>Component catalog</h1><p>All ${total} ModUI components.</p>` +
+        `<nav aria-label="Categories">${categoryLinks}</nav><ul>` +
         components
           .map((c) => `<li><a href="/components/${c.slug}">${esc(c.name)}</a> — ${esc(c.description)}</li>`)
           .join('') +
@@ -149,35 +111,50 @@ function buildRoutes(components) {
       path: '/docs',
       priority: '0.8',
       changefreq: 'monthly',
-      title: 'Documentation & Architecture Guide — ModUI',
-      description:
-        'Architecture principles, the copy-paste workflow, design tokens, theming and accessibility guidelines for ModUI components.',
       body: '<h1>Documentation</h1><p>Architecture, design tokens, theming and accessibility guidelines for ModUI.</p>',
     },
   ];
 
+  for (const cat of CATEGORY_META) {
+    const items = components.filter((c) => c.category === cat.name);
+    if (items.length === 0) continue;
+    routes.push({
+      path: `/categories/${cat.slug}`,
+      priority: '0.85',
+      changefreq: 'weekly',
+      body:
+        `<nav><a href="/">Home</a> / <a href="/components">Components</a> / ${esc(cat.name)}</nav>` +
+        `<h1>${esc(cat.h1)}</h1>` +
+        `<p>${esc(cat.description)}</p>` +
+        `<ul>${items.map((c) => `<li><a href="/components/${c.slug}">${esc(c.name)}</a> — ${esc(c.description)}</li>`).join('')}</ul>`,
+    });
+  }
+
   for (const c of components) {
+    const catMeta = CATEGORY_BY_NAME.get(c.category);
+    const related = components
+      .filter((other) => other.category === c.category && other.slug !== c.slug)
+      .slice(0, 6);
     routes.push({
       path: `/components/${c.slug}`,
       priority: '0.8',
       changefreq: 'monthly',
       lastmod: c.updatedAt,
-      title: `${c.name} — React Component | ModUI`,
-      description: c.description.length > 158 ? `${c.description.slice(0, 155).trimEnd()}…` : c.description,
-      keywords: [...c.tags, 'react component', 'typescript', 'copy paste ui'],
-      jsonLd: componentJsonLd(c),
       body:
-        `<nav><a href="/">Home</a> / <a href="/components">Components</a> / ${esc(c.name)}</nav>` +
+        `<nav><a href="/">Home</a> / <a href="/components">Components</a>` +
+        (catMeta ? ` / <a href="/categories/${catMeta.slug}">${esc(c.category)}</a>` : '') +
+        ` / ${esc(c.name)}</nav>` +
         `<h1>${esc(c.name)}</h1>` +
         `<p>${esc(c.description)}</p>` +
-        `<p>Category: ${esc(c.category)}</p>` +
+        `<p>Category: ${catMeta ? `<a href="/categories/${catMeta.slug}">${esc(c.category)}</a>` : esc(c.category)}</p>` +
         (c.features.length > 0 ? `<h2>Key Features</h2><ul>${c.features.map((ft) => `<li>${esc(ft)}</li>`).join('')}</ul>` : '') +
+        (related.length > 0 ? `<h2>Related ${esc(c.category)}</h2><ul>${related.map((r) => `<li><a href="/components/${r.slug}">${esc(r.name)}</a></li>`).join('')}</ul>` : '') +
         `<ul>${c.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` +
         `<p>React + TypeScript source you copy into your project. MIT licensed.</p>`,
     });
   }
 
-  return routes;
+  return routes.map(route => ({ ...route, ...routeSeo(route.path, components, SEO_DATA) }));
 }
 
 /* ---------------------------------------------------------------------------
@@ -196,6 +173,7 @@ function renderRoute(shell, route) {
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(route.title)}</title>`);
   setMeta('name', 'description', route.description);
   if (route.keywords) setMeta('name', 'keywords', route.keywords.join(', '));
+  else html = html.replace(/<meta\s+name="keywords"[^>]*>/, '');
 
   // The canonical is the whole ballgame: it used to say "/" on every page.
   const canonical = `<link rel="canonical" href="${url}" />`;
@@ -206,7 +184,7 @@ function renderRoute(shell, route) {
   setMeta('property', 'og:url', url);
   setMeta('property', 'og:title', route.title);
   setMeta('property', 'og:description', route.description);
-  setMeta('property', 'og:type', route.path.startsWith('/components/') ? 'article' : 'website');
+  setMeta('property', 'og:type', route.ogType || 'website');
   setMeta('name', 'twitter:url', url);
   setMeta('name', 'twitter:title', route.title);
   setMeta('name', 'twitter:description', route.description);
@@ -214,7 +192,7 @@ function renderRoute(shell, route) {
   if (route.jsonLd) {
     html = html.replace(
       '</head>',
-      `    <script type="application/ld+json" data-seo-build>${JSON.stringify(route.jsonLd)}</script>\n  </head>`,
+      `    <script type="application/ld+json" data-seo-build id="modui-jsonld-schema">${JSON.stringify(route.jsonLd).replace(/</g, '\\u003c')}</script>\n  </head>`,
     );
   }
 
@@ -265,7 +243,7 @@ if (components.length === 0) {
 // '/' route). Strip anything a previous run injected so re-running without a
 // rebuild can't compound its own output.
 const shell = readFileSync(join(DIST, 'index.html'), 'utf8')
-  .replace(/<script type="application\/ld\+json" data-seo-build>[\s\S]*?<\/script>\s*/g, '')
+  .replace(/<script type="application\/ld\+json" data-seo-build[^>]*>[\s\S]*?<\/script>\s*/g, '')
   .replace(/<div id="root">[\s\S]*?<\/div>\s*<\/body>/, '<div id="root"></div>\n  </body>');
 const routes = buildRoutes(components);
 const today = new Date().toISOString().slice(0, 10);

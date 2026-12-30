@@ -15,6 +15,7 @@ import {
   Type,
 } from 'lucide-react';
 import { COMPONENT_REGISTRY, COMPONENT_CATEGORIES } from '../registry/components';
+import { getCategoryHref } from '../lib/seo';
 import { PreviewCard } from './PreviewCard';
 import SandboxSection from '../components/home/SandboxSection';
 import { MotionStudy } from '../components/home/MotionStudy';
@@ -73,7 +74,7 @@ export function HomePage({onNavigate,theme}:Props) {
       <div className="category-index">{COMPONENT_CATEGORIES.map((category,index)=>{
         const count = COMPONENT_REGISTRY.filter(item=>item.category===category).length;
         const Icon = icons[index] ?? Box;
-        return count>0 && <a key={category} href={'/components?category='+encodeURIComponent(category)}>
+        return count>0 && <a key={category} href={getCategoryHref(category)}>
           <span><Icon size={21}/></span>{category}<small>{String(count).padStart(2,'0')}</small><ArrowUpRight size={20}/></a>;
       })}</div>
     </section>

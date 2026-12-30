@@ -4,17 +4,50 @@
  * Twitter cards, and Schema.org JSON-LD structured data for Google Search.
  */
 
+import { routeSeo } from './routeSeo.mjs';
+import seoData from './seoData.json';
+
+export interface CategorySeoMeta {
+  name: string;
+  slug: string;
+  h1: string;
+  title: string;
+  description: string;
+  keywords: string[];
+}
+
+export const SEO_BASE_URL = seoData.baseUrl;
+export const CATEGORY_SEO: CategorySeoMeta[] = seoData.categories;
+
+export function getCategorySeoByName(name: string): CategorySeoMeta | undefined {
+  return CATEGORY_SEO.find((c) => c.name === name);
+}
+
+export function getCategorySeoBySlug(slug: string): CategorySeoMeta | undefined {
+  return CATEGORY_SEO.find((c) => c.slug === slug);
+}
+
+export function getCategoryHref(name: string): string {
+  const found = getCategorySeoByName(name);
+  return found ? `/categories/${found.slug}` : `/components?category=${encodeURIComponent(name)}`;
+}
+
+export function getRouteSeo(path: string, items: Parameters<typeof routeSeo>[1]) {
+  return routeSeo(path, items, seoData);
+}
+
 export interface SeoConfig {
   title: string;
   description: string;
   canonicalPath?: string;
   keywords?: string[];
   ogType?: 'website' | 'article';
+  noindex?: boolean;
   ogImage?: string;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
-const BASE_URL = 'https://modui.online';
+const BASE_URL = SEO_BASE_URL;
 
 function setMetaTag(selector: string, attribute: 'name' | 'property', name: string, content: string) {
   let element = document.head.querySelector(selector) as HTMLMetaElement | null;
@@ -64,8 +97,11 @@ export function updatePageSeo(config: SeoConfig) {
   // Description
   setMetaTag('meta[name="description"]', 'name', 'description', config.description);
 
-  // Keywords
-  if (config.keywords && config.keywords.length > 0) {
+  setMetaTag('meta[name="robots"]', 'name', 'robots', config.noindex
+    ? 'noindex, follow'
+    : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1');
+  if (!config.keywords?.length) document.head.querySelector('meta[name="keywords"]')?.remove();
+  else {
     setMetaTag('meta[name="keywords"]', 'name', 'keywords', config.keywords.join(', '));
   }
 
@@ -82,6 +118,7 @@ export function updatePageSeo(config: SeoConfig) {
     setMetaTag('meta[property="og:image"]', 'property', 'og:image', config.ogImage);
   }
 
+  setMetaTag('meta[name="twitter:url"]', 'name', 'twitter:url', canonicalUrl);
   // Twitter Cards
   setMetaTag('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');
   setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', fullTitle);
@@ -91,66 +128,6 @@ export function updatePageSeo(config: SeoConfig) {
   }
 
   // Structured Data (JSON-LD)
-  if (config.jsonLd) {
-    setJsonLd(config.jsonLd);
-  }
-}
-
-/**
- * Generate Schema.org JSON-LD for a ModUI Component
- */
-export function generateComponentJsonLd(component: {
-  name: string;
-  slug: string;
-  description: string;
-  category: string;
-  tags?: string[];
-  version?: string;
-}) {
-  const componentUrl = `${BASE_URL}/components/${component.slug}`;
-
-  return [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'SoftwareSourceCode',
-      name: component.name,
-      programmingLanguage: ['TypeScript', 'React', 'CSS'],
-      codeRepository: 'https://github.com/ShakilUrRehman21/modui',
-      description: component.description,
-      runtimePlatform: 'Browser',
-      url: componentUrl,
-      keywords: component.tags ? component.tags.join(', ') : undefined,
-      license: 'https://opensource.org/licenses/MIT',
-      author: {
-        '@type': 'Organization',
-        name: 'ModUI Lab',
-        url: BASE_URL,
-      },
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Home',
-          item: BASE_URL,
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: 'Components',
-          item: `${BASE_URL}/components`,
-        },
-        {
-          '@type': 'ListItem',
-          position: 3,
-          name: component.name,
-          item: componentUrl,
-        },
-      ],
-    },
-  ];
+  setJsonLd(config.jsonLd);
 }
 

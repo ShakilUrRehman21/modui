@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useLayoutEffect, useRef, Suspense } from 'react';
-import { updatePageSeo, generateComponentJsonLd } from '../lib/seo';
 import { Badge } from '../components/ui/badge';
 import { COMPONENT_REGISTRY } from '../registry/components';
 import { loadComponentRawCode } from '../registry/rawCodeLoaders';
@@ -26,32 +25,6 @@ export const ComponentDetailPage: React.FC<ComponentDetailPageProps> = ({
   onNavigate,
 }) => {
   const component = COMPONENT_REGISTRY.find((c) => c.slug === slug);
-
-  // Dynamic SEO metadata & JSON-LD Rich Snippet for Google Search
-  useEffect(() => {
-    if (component) {
-      updatePageSeo({
-        title: `${component.name} — ModUI React Component`,
-        description: `${component.description} Drop-in React component with interactive live preview, TypeScript definitions, and zero external CSS dependencies.`,
-        canonicalPath: `/components/${component.slug}`,
-        keywords: [
-          'react ' + component.slug,
-          component.name,
-          component.category,
-          'react component',
-          'copy paste ui',
-          ...(component.tags || []),
-        ],
-        jsonLd: generateComponentJsonLd(component),
-      });
-    } else {
-      updatePageSeo({
-        title: 'Component Not Found — ModUI',
-        description: 'The requested ModUI component could not be found in the registry.',
-        canonicalPath: `/components/${slug}`,
-      });
-    }
-  }, [component, slug]);
 
   // File viewer state inside Code tab
   const [selectedFile, setSelectedFile] = useState<'tsx' | 'css' | 'usage'>('tsx');
