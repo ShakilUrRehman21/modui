@@ -73,6 +73,7 @@ import { flexCarouselItem } from './flex-carousel';
 import { silkRibbonsItem } from './silk-ribbons';
 import { acidSquaresItem } from './acid-squares';
 import { splitMonogramPreloaderItem } from './split-monogram-preloader';
+import { constellationPreloaderItem } from './constellation-preloader';
 
 export const allRegistryItems: ComponentRegistryItem[] = [
   animatedButtonItem,
@@ -149,4 +150,5 @@ export const allRegistryItems: ComponentRegistryItem[] = [
   silkRibbonsItem,
   acidSquaresItem,
   splitMonogramPreloaderItem,
+  constellationPreloaderItem,
 ];

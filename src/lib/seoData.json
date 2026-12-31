@@ -390,6 +390,10 @@
       "title": "React Liquid Silk Shader Background – WebGL | ModUI",
       "description": "Use a flowing silk shader as a React background. Explore the shifting fabric folds and trigger interactive ripples with WebGL."
     },
+    "constellation-preloader": {
+      "title": "React Constellation SVG Preloader – Geometric Reveal | ModUI",
+      "description": "Add a zero-dependency geometric SVG preloader to React. One dot bursts into a ring, weaves a star thread, rotates into a sunburst, and opens the page."
+    },
     "webgl-thermal-flow-hero": {
       "title": "React Thermal Gradient Shader Background – WebGL | ModUI",
       "description": "Add flowing heat-map colors to a React hero. Try the interactive WebGL gradient and trigger a thermal wave."

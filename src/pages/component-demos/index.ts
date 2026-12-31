@@ -84,6 +84,7 @@ export const DEMO_LOADERS = {
   'silk-ribbons': () => import('./InteractiveSilkRibbonsDemo'),
   'acid-squares': () => import('./InteractiveAcidSquaresDemo'),
   'split-monogram-preloader': () => import('./InteractiveSplitMonogramPreloaderDemo'),
+  'constellation-preloader': () => import('./ConstellationPreloaderDemo'),
 };
 
 type Demo = React.ComponentType<ComponentDemoProps>;
