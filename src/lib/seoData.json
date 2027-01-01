@@ -394,6 +394,10 @@
       "title": "React Constellation SVG Preloader – Geometric Reveal | ModUI",
       "description": "Add a zero-dependency geometric SVG preloader to React. One dot bursts into a ring, weaves a star thread, rotates into a sunburst, and opens the page."
     },
+    "prism-comet-preloader": {
+      "title": "React Prism Comet WebGL Preloader – Star Portal Reveal | ModUI",
+      "description": "Build a cinematic WebGL shader preloader in React. Morph an iridescent fractal-noise curtain into a comet and zoom through a 3D star portal reveal."
+    },
     "webgl-thermal-flow-hero": {
       "title": "React Thermal Gradient Shader Background – WebGL | ModUI",
       "description": "Add flowing heat-map colors to a React hero. Try the interactive WebGL gradient and trigger a thermal wave."
