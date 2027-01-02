@@ -75,6 +75,7 @@ import { acidSquaresItem } from './acid-squares';
 import { splitMonogramPreloaderItem } from './split-monogram-preloader';
 import { constellationPreloaderItem } from './constellation-preloader';
 import { prismCometPreloaderItem } from './prism-comet-preloader';
+import { particleAgentItem } from './particle-agent';
 
 export const allRegistryItems: ComponentRegistryItem[] = [
   animatedButtonItem,
@@ -153,4 +154,5 @@ export const allRegistryItems: ComponentRegistryItem[] = [
   splitMonogramPreloaderItem,
   constellationPreloaderItem,
   prismCometPreloaderItem,
+  particleAgentItem,
 ];

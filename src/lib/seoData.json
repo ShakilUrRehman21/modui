@@ -398,6 +398,10 @@
       "title": "React Prism Comet WebGL Preloader – Star Portal Reveal | ModUI",
       "description": "Build a cinematic WebGL shader preloader in React. Morph an iridescent fractal-noise curtain into a comet and zoom through a 3D star portal reveal."
     },
+    "particle-agent": {
+      "title": "React Particle AI Agent Bust – 12 WebGL States | ModUI",
+      "description": "Add a faceless 3D WebGL particle bust to React showing 12 AI agent states including listening, thinking, voice, research, review, reading, and speaking."
+    },
     "webgl-thermal-flow-hero": {
       "title": "React Thermal Gradient Shader Background – WebGL | ModUI",
       "description": "Add flowing heat-map colors to a React hero. Try the interactive WebGL gradient and trigger a thermal wave."

@@ -86,6 +86,7 @@ export const DEMO_LOADERS = {
   'split-monogram-preloader': () => import('./InteractiveSplitMonogramPreloaderDemo'),
   'constellation-preloader': () => import('./ConstellationPreloaderDemo'),
   'prism-comet-preloader': () => import('./InteractivePrismCometPreloaderDemo'),
+  'particle-agent': () => import('./InteractiveParticleAgentDemo'),
 };
 
 type Demo = React.ComponentType<ComponentDemoProps>;
